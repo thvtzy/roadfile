@@ -9,6 +9,8 @@
 
 const FIRST_READ = 26_000;
 const ATTEMPTS = 3;
+/** Milliseconds without any data before the first attempt is given up. */
+const PATIENCE = 6_000;
 
 /** No road near the start or the end, or no way to drive between them. */
 export class NoRoute extends Error {
@@ -21,6 +23,68 @@ export class NoRoute extends Error {
 }
 
 const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/**
+ * Fetches something completely. When nothing arrives for a while, the connection is given up
+ * and a new one is tried, because a phone that changes networks can leave one hanging for ever.
+ */
+async function load(url, { headers, cache, signal, length, check = () => {}, onBytes = () => {} } = {}) {
+  for (let attempt = 1; ; attempt++) {
+    const stop = new AbortController();
+    const cancel = () => stop.abort(signal.reason);
+    let timer;
+    // A connection may also just be slow, so every attempt is more patient than the last.
+    const wait = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => stop.abort(new Error("Nothing arrived for a while.")), PATIENCE * 2 ** (attempt - 1));
+    };
+    let hopeless = false;
+    try {
+      signal?.throwIfAborted();
+      signal?.addEventListener("abort", cancel);
+      wait();
+      const response = await fetch(url, { headers, cache, signal: stop.signal });
+      if (!response.ok) {
+        hopeless = response.status < 500 && response.status !== 429;
+        throw new Error(`${url} could not be read (HTTP ${response.status}).`);
+      }
+      const objection = check(response);
+      if (objection) {
+        hopeless = true;
+        throw objection;
+      }
+      const parts = [];
+      let size = 0;
+      for (const reader = response.body.getReader(); ; ) {
+        wait();
+        const { done, value } = await reader.read();
+        if (done) break;
+        parts.push(value);
+        size += value.length;
+        onBytes(value.length);
+      }
+      if (length !== undefined && size !== length) throw new Error(`${url} could not be read completely.`);
+      return join(parts, size);
+    } catch (error) {
+      stop.abort();
+      if (signal?.aborted || hopeless || attempt === ATTEMPTS) throw error;
+    } finally {
+      clearTimeout(timer);
+      signal?.removeEventListener("abort", cancel);
+    }
+    await pause(300 * attempt);
+  }
+}
+
+function join(parts, size) {
+  const all = new Uint8Array(size);
+  let position = 0;
+  for (const part of parts) {
+    all.set(part, position);
+    position += part.length;
+  }
+  return all;
+}
 
 export class RoadFile {
   #url;
@@ -47,7 +111,7 @@ export class RoadFile {
     roads.#onRead = options.onRead ?? (() => {});
     const program = options.wasm ?? new URL("roadfile.wasm", import.meta.url);
     const [module, first] = await Promise.all([
-      WebAssembly.instantiateStreaming(fetch(program)),
+      load(program).then((code) => WebAssembly.instantiate(code)),
       roads.#read(0, FIRST_READ),
     ]);
     roads.#wasm = module.instance.exports;
@@ -55,10 +119,7 @@ export class RoadFile {
     let answer = roads.#open(header);
     if (answer.header) {
       const rest = await roads.#read(header.length, answer.header - header.length);
-      const all = new Uint8Array(header.length + rest.length);
-      all.set(header);
-      all.set(rest, header.length);
-      header = all;
+      header = join([header, rest], header.length + rest.length);
       answer = roads.#open(header);
     }
     if (answer.error) throw new Error(`${url}: ${answer.error}`);
@@ -136,41 +197,24 @@ export class RoadFile {
   }
 
   async #read(start, length, signal) {
-    for (let attempt = 1; ; attempt++) {
-      try {
-        // Without "no-store", Chrome reads ranges of the same file one after the other.
-        const response = await fetch(this.#url, {
-          headers: { Range: `bytes=${start}-${start + length - 1}` },
-          cache: "no-store",
-          signal,
-        });
-        if (response.status === 200) {
-          await response.body?.cancel();
-          throw Object.assign(new Error("The host of the road file does not support byte ranges."), { final: true });
-        }
-        if (response.status !== 206) {
-          const final = response.status < 500 && response.status !== 429;
-          throw Object.assign(new Error(`The road file could not be read (HTTP ${response.status}).`), { final });
-        }
+    const bytes = await load(this.#url, {
+      headers: { Range: `bytes=${start}-${start + length - 1}` },
+      // Without this, Chrome reads ranges of the same file one after the other.
+      cache: "no-store",
+      signal,
+      // Only the first read may be longer than a small file.
+      length: start > 0 ? length : undefined,
+      check: (response) => {
+        if (response.status === 200) return new Error("The host of the road file does not support byte ranges.");
         const total = Number(response.headers.get("Content-Range")?.split("/")[1]);
-        if (total) {
-          if (this.size && this.size !== total) {
-            throw Object.assign(new Error("The road file changed while it was being read."), { final: true });
-          }
-          this.size = total;
-        }
-        const bytes = new Uint8Array(await response.arrayBuffer());
-        // Only the first read may be longer than a small file.
-        if (bytes.length !== length && start > 0) throw new Error("The road file could not be read completely.");
-        this.bytes += bytes.length;
-        this.reads += 1;
-        this.#onRead(this, start, bytes.length);
-        return bytes;
-      } catch (error) {
-        if (signal?.aborted || error.final || attempt === ATTEMPTS) throw error;
-        await pause(300 * attempt);
-      }
-    }
+        if (total && this.size && this.size !== total) return new Error("The road file changed while it was being read.");
+        if (total) this.size = total;
+      },
+      onBytes: (count) => (this.bytes += count),
+    });
+    this.reads += 1;
+    this.#onRead(this, start, bytes.length);
+    return bytes;
   }
 
   #open(header) {

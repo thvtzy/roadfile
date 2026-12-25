@@ -54,6 +54,7 @@ async function openTab(size, { dark = false, slow = 0, delay = 0, block = [] } =
     if (method === "Runtime.exceptionThrown") tab.problems.push(params.exceptionDetails.exception?.description ?? params.exceptionDetails.text);
     if (method === "Log.entryAdded" && params.entry.level === "error") tab.problems.push(`${params.entry.text} ${params.entry.url ?? ""}`);
     if (method === "Runtime.consoleAPICalled" && params.type === "error") tab.problems.push(params.args.map((a) => a.value ?? a.description).join(" "));
+    if (method === "Fetch.requestPaused") tab.onPaused(params);
     if (method === "Network.requestWillBeSent") tab.requests.push({ url: params.request.url, range: params.request.headers.Range });
   };
   tab.send = (method, params = {}) => new Promise((resolve, reject) => {
@@ -203,6 +204,19 @@ try {
   await tab.send("Network.setBlockedURLs", { urls: [] });
   await tab.run(`document.querySelector(".examples button").click()`);
   check("the next route tries to open it again", (await tab.until(done)) < Infinity);
+  await tab.close();
+
+  tab = await openTab(DESKTOP);
+  let held = 0;
+  // Two of the reads for the route never get an answer.
+  tab.onPaused = ({ requestId, request }) => {
+    if (!/=0-/.test(request.headers.Range) && held < 2 && ++held) return;
+    tab.send("Fetch.continueRequest", { requestId });
+  };
+  await tab.send("Fetch.enable", { patterns: [{ urlPattern: "*.road" }] });
+  await tab.send("Page.navigate", { url: `${address}?lang=en#-8.61000,41.15000;-7.93000,37.02000` });
+  const waited = await tab.until(done, 30_000);
+  check("reads that never get an answer are tried again", waited < Infinity && held === 2, `${(waited / 1000).toFixed(1)} s`);
   await tab.close();
 
   tab = await openTab(DESKTOP);
