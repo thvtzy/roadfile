@@ -1,0 +1,9 @@
+[package]
+name = "roadfile"
+description = "Computes driving routes from one static file, read in small pieces"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+flate2 = "1"

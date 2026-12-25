@@ -1,0 +1,992 @@
+{
+ "portugal": [
+  {
+   "id": "p-short-01",
+   "group": "short",
+   "from": [
+    -9.380034,
+    38.726465
+   ],
+   "to": [
+    -9.293554,
+    38.774024
+   ],
+   "from_name": "Quinta da Fonte",
+   "to_name": "Agualva",
+   "from_place": "neighbourhood",
+   "to_place": "suburb",
+   "straight_km": 9.18
+  },
+  {
+   "id": "p-short-02",
+   "group": "short",
+   "from": [
+    -8.44212,
+    40.573553
+   ],
+   "to": [
+    -8.47181,
+    40.557401
+   ],
+   "from_name": "Pessegueiro",
+   "to_name": "Ferreirós",
+   "from_place": "neighbourhood",
+   "to_place": "neighbourhood",
+   "straight_km": 3.08
+  },
+  {
+   "id": "p-short-03",
+   "group": "short",
+   "from": [
+    -8.636597,
+    41.609832
+   ],
+   "to": [
+    -8.664395,
+    41.637367
+   ],
+   "from_name": "Aborim",
+   "to_name": "Durrães",
+   "from_place": "village",
+   "to_place": "village",
+   "straight_km": 3.84
+  },
+  {
+   "id": "p-short-04",
+   "group": "short",
+   "from": [
+    -8.55852,
+    41.420273
+   ],
+   "to": [
+    -8.532287,
+    41.394512
+   ],
+   "from_name": "Outiz",
+   "to_name": "Cal de Cima",
+   "from_place": "village",
+   "to_place": "neighbourhood",
+   "straight_km": 3.6
+  },
+  {
+   "id": "p-short-05",
+   "group": "short",
+   "from": [
+    -8.147207,
+    40.181579
+   ],
+   "to": [
+    -8.049811,
+    40.224334
+   ],
+   "from_name": "Vila Nova do Ceira",
+   "to_name": "Bairro São Vicente de Paulo",
+   "from_place": "village",
+   "to_place": "neighbourhood",
+   "straight_km": 9.54
+  },
+  {
+   "id": "p-short-06",
+   "group": "short",
+   "from": [
+    -8.500093,
+    41.423126
+   ],
+   "to": [
+    -8.426021,
+    41.447199
+   ],
+   "from_name": "Ponte",
+   "to_name": "Romão",
+   "from_place": "neighbourhood",
+   "to_place": "neighbourhood",
+   "straight_km": 6.73
+  },
+  {
+   "id": "p-short-07",
+   "group": "short",
+   "from": [
+    -7.929643,
+    40.882253
+   ],
+   "to": [
+    -7.962965,
+    40.804874
+   ],
+   "from_name": "Ribolhos",
+   "to_name": "Pindelo dos Milagres",
+   "from_place": "village",
+   "to_place": "village",
+   "straight_km": 9.05
+  },
+  {
+   "id": "p-short-08",
+   "group": "short",
+   "from": [
+    -8.299456,
+    41.697948
+   ],
+   "to": [
+    -8.386411,
+    41.658057
+   ],
+   "from_name": "Pilatos",
+   "to_name": "Cruzeiro",
+   "from_place": "neighbourhood",
+   "to_place": "neighbourhood",
+   "straight_km": 8.48
+  },
+  {
+   "id": "p-short-09",
+   "group": "short",
+   "from": [
+    -9.341664,
+    38.69466
+   ],
+   "to": [
+    -9.308644,
+    38.770795
+   ],
+   "from_name": "Núcleo Urbano Histórico da Rebelva",
+   "to_name": "Cacém",
+   "from_place": "neighbourhood",
+   "to_place": "suburb",
+   "straight_km": 8.94
+  },
+  {
+   "id": "p-short-10",
+   "group": "short",
+   "from": [
+    -8.410481,
+    41.392746
+   ],
+   "to": [
+    -8.38007,
+    41.390441
+   ],
+   "from_name": "Rebolo",
+   "to_name": "Penedo",
+   "from_place": "neighbourhood",
+   "to_place": "neighbourhood",
+   "straight_km": 2.55
+  },
+  {
+   "id": "p-medium-01",
+   "group": "medium",
+   "from": [
+    -7.316863,
+    41.761496
+   ],
+   "to": [
+    -7.454996,
+    41.584207
+   ],
+   "from_name": "Bobadela",
+   "to_name": "São João da Corveira",
+   "from_place": "village",
+   "to_place": "village",
+   "straight_km": 22.81
+  },
+  {
+   "id": "p-medium-02",
+   "group": "medium",
+   "from": [
+    -9.343472,
+    38.722024
+   ],
+   "to": [
+    -9.12724,
+    38.845253
+   ],
+   "from_name": "Matos Cheirinhos",
+   "to_name": "Bairro do Olival Queimado",
+   "from_place": "suburb",
+   "to_place": "neighbourhood",
+   "straight_km": 23.22
+  },
+  {
+   "id": "p-medium-03",
+   "group": "medium",
+   "from": [
+    -7.930766,
+    40.674909
+   ],
+   "to": [
+    -7.476175,
+    40.296597
+   ],
+   "from_name": "Quinta de Santo Estevão",
+   "to_name": "Canhoso",
+   "from_place": "neighbourhood",
+   "to_place": "village",
+   "straight_km": 56.99
+  },
+  {
+   "id": "p-medium-04",
+   "group": "medium",
+   "from": [
+    -8.361685,
+    41.645613
+   ],
+   "to": [
+    -8.387107,
+    41.393597
+   ],
+   "from_name": "Soutelo e Ribeira",
+   "to_name": "Riba de Ave",
+   "from_place": "neighbourhood",
+   "to_place": "town",
+   "straight_km": 28.1
+  },
+  {
+   "id": "p-medium-05",
+   "group": "medium",
+   "from": [
+    -8.004826,
+    41.373191
+   ],
+   "to": [
+    -7.568529,
+    41.704011
+   ],
+   "from_name": "Tornadouro",
+   "to_name": "Redondelo",
+   "from_place": "neighbourhood",
+   "to_place": "village",
+   "straight_km": 51.69
+  },
+  {
+   "id": "p-medium-06",
+   "group": "medium",
+   "from": [
+    -8.325912,
+    41.665252
+   ],
+   "to": [
+    -8.432207,
+    41.386529
+   ],
+   "from_name": "Igreja, Assento e Linharelho",
+   "to_name": "Corredoura de Baixo",
+   "from_place": "neighbourhood",
+   "to_place": "neighbourhood",
+   "straight_km": 32.23
+  },
+  {
+   "id": "p-medium-07",
+   "group": "medium",
+   "from": [
+    -8.520638,
+    41.409014
+   ],
+   "to": [
+    -8.211838,
+    41.236184
+   ],
+   "from_name": "Matriz",
+   "to_name": "Portela",
+   "from_place": "neighbourhood",
+   "to_place": "neighbourhood",
+   "straight_km": 32.16
+  },
+  {
+   "id": "p-medium-08",
+   "group": "medium",
+   "from": [
+    -8.778579,
+    41.722678
+   ],
+   "to": [
+    -8.440931,
+    41.896946
+   ],
+   "from_name": "Perre",
+   "to_name": "Breia",
+   "from_place": "village",
+   "to_place": "village",
+   "straight_km": 34.04
+  },
+  {
+   "id": "p-medium-09",
+   "group": "medium",
+   "from": [
+    -7.63674,
+    41.898208
+   ],
+   "to": [
+    -7.556287,
+    41.411305
+   ],
+   "from_name": "Fonteíña",
+   "to_name": "Bairro de Santa Bárbara",
+   "from_place": "neighbourhood",
+   "to_place": "neighbourhood",
+   "straight_km": 54.55
+  },
+  {
+   "id": "p-medium-10",
+   "group": "medium",
+   "from": [
+    -8.380134,
+    42.032067
+   ],
+   "to": [
+    -8.472196,
+    41.526934
+   ],
+   "from_name": "Pereiras",
+   "to_name": "Sequeira",
+   "from_place": "neighbourhood",
+   "to_place": "village",
+   "straight_km": 56.68
+  },
+  {
+   "id": "p-long-01",
+   "group": "long",
+   "from": [
+    -7.89253,
+    38.16521
+   ],
+   "to": [
+    -9.134597,
+    38.607264
+   ],
+   "from_name": "Cuba",
+   "to_name": "Quinta da Charnequinha",
+   "from_place": "town",
+   "to_place": "neighbourhood",
+   "straight_km": 118.89
+  },
+  {
+   "id": "p-long-02",
+   "group": "long",
+   "from": [
+    -7.784329,
+    40.39549
+   ],
+   "to": [
+    -9.153155,
+    38.711033
+   ],
+   "from_name": "Várzea de Meruge",
+   "to_name": "São Bento",
+   "from_place": "village",
+   "to_place": "neighbourhood",
+   "straight_km": 221.02
+  },
+  {
+   "id": "p-long-03",
+   "group": "long",
+   "from": [
+    -7.591318,
+    40.613817
+   ],
+   "to": [
+    -7.160219,
+    38.875467
+   ],
+   "from_name": "Várzea de Tavares",
+   "to_name": "Bairro da Fonte Nova",
+   "from_place": "village",
+   "to_place": "neighbourhood",
+   "straight_km": 196.78
+  },
+  {
+   "id": "p-long-04",
+   "group": "long",
+   "from": [
+    -8.604124,
+    41.11372
+   ],
+   "to": [
+    -8.032858,
+    39.094181
+   ],
+   "from_name": "Mafamude",
+   "to_name": "Aldeia Velha",
+   "from_place": "suburb",
+   "to_place": "village",
+   "straight_km": 229.76
+  },
+  {
+   "id": "p-long-05",
+   "group": "long",
+   "from": [
+    -8.120289,
+    41.213104
+   ],
+   "to": [
+    -8.640362,
+    39.20117
+   ],
+   "from_name": "Ruival",
+   "to_name": "Quinta da Alorna",
+   "from_place": "neighbourhood",
+   "to_place": "neighbourhood",
+   "straight_km": 228.03
+  },
+  {
+   "id": "p-long-06",
+   "group": "long",
+   "from": [
+    -7.735984,
+    40.14256
+   ],
+   "to": [
+    -8.448109,
+    41.463971
+   ],
+   "from_name": "Aldeia de São Francisco de Assis",
+   "to_name": "Aldeia Nova",
+   "from_place": "village",
+   "to_place": "neighbourhood",
+   "straight_km": 158.69
+  },
+  {
+   "id": "p-long-07",
+   "group": "long",
+   "from": [
+    -7.917856,
+    41.153122
+   ],
+   "to": [
+    -7.717257,
+    40.108636
+   ],
+   "from_name": "Tresouras",
+   "to_name": "Barroca",
+   "from_place": "village",
+   "to_place": "village",
+   "straight_km": 117.37
+  },
+  {
+   "id": "p-long-08",
+   "group": "long",
+   "from": [
+    -9.169781,
+    38.718801
+   ],
+   "to": [
+    -8.517961,
+    40.113114
+   ],
+   "from_name": "Santo Condestável",
+   "to_name": "Urbanização Fornos de Castel",
+   "from_place": "neighbourhood",
+   "to_place": "neighbourhood",
+   "straight_km": 164.84
+  },
+  {
+   "id": "p-long-09",
+   "group": "long",
+   "from": [
+    -8.079634,
+    41.311513
+   ],
+   "to": [
+    -7.209881,
+    41.997148
+   ],
+   "from_name": "Vila Garcia",
+   "to_name": "O Tear",
+   "from_place": "village",
+   "to_place": "neighbourhood",
+   "straight_km": 105.04
+  },
+  {
+   "id": "p-long-10",
+   "group": "long",
+   "from": [
+    -7.501752,
+    40.140807
+   ],
+   "to": [
+    -8.730116,
+    40.66373
+   ],
+   "from_name": "Fundão",
+   "to_name": "São Jacinto",
+   "from_place": "city",
+   "to_place": "village",
+   "straight_km": 119.16
+  },
+  {
+   "id": "p-very-long-01",
+   "group": "very-long",
+   "from": [
+    -8.194932,
+    41.249161
+   ],
+   "to": [
+    -8.102259,
+    37.071272
+   ],
+   "from_name": "Ataíde",
+   "to_name": "Quarteira",
+   "from_place": "village",
+   "to_place": "city",
+   "straight_km": 464.63
+  },
+  {
+   "id": "p-very-long-02",
+   "group": "very-long",
+   "from": [
+    -8.855294,
+    38.518873
+   ],
+   "to": [
+    -8.245749,
+    42.115248
+   ],
+   "from_name": "Cabeço de Bolota",
+   "to_name": "Cavaleiros e Estar",
+   "from_place": "neighbourhood",
+   "to_place": "neighbourhood",
+   "straight_km": 403.22
+  },
+  {
+   "id": "p-very-long-03",
+   "group": "very-long",
+   "from": [
+    -7.87201,
+    37.970168
+   ],
+   "to": [
+    -8.411857,
+    41.829574
+   ],
+   "from_name": "Santa Clara de Louredo",
+   "to_name": "Paçô",
+   "from_place": "village",
+   "to_place": "village",
+   "straight_km": 431.61
+  },
+  {
+   "id": "p-very-long-04",
+   "group": "very-long",
+   "from": [
+    -8.209656,
+    41.657793
+   ],
+   "to": [
+    -8.415377,
+    37.121334
+   ],
+   "from_name": "Assento",
+   "to_name": "Lombos",
+   "from_place": "neighbourhood",
+   "to_place": "neighbourhood",
+   "straight_km": 504.74
+  },
+  {
+   "id": "p-very-long-05",
+   "group": "very-long",
+   "from": [
+    -8.207599,
+    41.912122
+   ],
+   "to": [
+    -9.151091,
+    38.797306
+   ],
+   "from_name": "O Porto",
+   "to_name": "Bairro Casal dos Cucos",
+   "from_place": "neighbourhood",
+   "to_place": "neighbourhood",
+   "straight_km": 355.45
+  },
+  {
+   "id": "p-very-long-06",
+   "group": "very-long",
+   "from": [
+    -7.327229,
+    40.87948
+   ],
+   "to": [
+    -7.962728,
+    37.062283
+   ],
+   "from_name": "Casteição",
+   "to_name": "Arneiro",
+   "from_place": "village",
+   "to_place": "neighbourhood",
+   "straight_km": 427.99
+  },
+  {
+   "id": "p-very-long-07",
+   "group": "very-long",
+   "from": [
+    -8.460455,
+    41.45425
+   ],
+   "to": [
+    -8.840452,
+    37.318499
+   ],
+   "from_name": "Cal de Cima",
+   "to_name": "Sector CL",
+   "from_place": "neighbourhood",
+   "to_place": "quarter",
+   "straight_km": 461.03
+  },
+  {
+   "id": "p-very-long-08",
+   "group": "very-long",
+   "from": [
+    -7.321562,
+    40.830456
+   ],
+   "to": [
+    -8.077224,
+    37.072318
+   ],
+   "from_name": "Moreira de Rei",
+   "to_name": "Fonte Santa",
+   "from_place": "village",
+   "to_place": "neighbourhood",
+   "straight_km": 422.96
+  },
+  {
+   "id": "p-very-long-09",
+   "group": "very-long",
+   "from": [
+    -8.593212,
+    37.9019
+   ],
+   "to": [
+    -7.288683,
+    41.875704
+   ],
+   "from_name": "Estradinha/Calçadinha",
+   "to_name": "O Campo",
+   "from_place": "neighbourhood",
+   "to_place": "neighbourhood",
+   "straight_km": 455.65
+  },
+  {
+   "id": "p-very-long-10",
+   "group": "very-long",
+   "from": [
+    -8.857039,
+    41.8475
+   ],
+   "to": [
+    -7.870462,
+    38.596093
+   ],
+   "from_name": "Moledo",
+   "to_name": "Quinta da Sizuda",
+   "from_place": "village",
+   "to_place": "neighbourhood",
+   "straight_km": 371.11
+  }
+ ],
+ "faro": [
+  {
+   "id": "f-short-01",
+   "group": "short",
+   "from": [
+    -8.652281,
+    37.143711
+   ],
+   "to": [
+    -8.677482,
+    37.102913
+   ],
+   "from_name": "Cascalhos",
+   "to_name": "Bairro Operário",
+   "from_place": "neighbourhood",
+   "to_place": "neighbourhood",
+   "straight_km": 5.06
+  },
+  {
+   "id": "f-short-02",
+   "group": "short",
+   "from": [
+    -7.817264,
+    37.333079
+   ],
+   "to": [
+    -7.728079,
+    37.384246
+   ],
+   "from_name": "Cachopo",
+   "to_name": "Vaqueiros",
+   "from_place": "village",
+   "to_place": "village",
+   "straight_km": 9.72
+  },
+  {
+   "id": "f-short-03",
+   "group": "short",
+   "from": [
+    -8.353901,
+    37.107438
+   ],
+   "to": [
+    -8.277592,
+    37.090576
+   ],
+   "from_name": "Urbanização Solário da Praia",
+   "to_name": "Cerro de Águia",
+   "from_place": "neighbourhood",
+   "to_place": "neighbourhood",
+   "straight_km": 7.02
+  },
+  {
+   "id": "f-short-04",
+   "group": "short",
+   "from": [
+    -8.229243,
+    37.122352
+   ],
+   "to": [
+    -8.306884,
+    37.099422
+   ],
+   "from_name": "Cortesões",
+   "to_name": "Vale da Parra",
+   "from_place": "neighbourhood",
+   "to_place": "neighbourhood",
+   "straight_km": 7.34
+  },
+  {
+   "id": "f-short-05",
+   "group": "short",
+   "from": [
+    -8.060515,
+    37.054999
+   ],
+   "to": [
+    -8.044429,
+    37.10071
+   ],
+   "from_name": "Vale de Lobo",
+   "to_name": "Vale de Éguas",
+   "from_place": "neighbourhood",
+   "to_place": "neighbourhood",
+   "straight_km": 5.28
+  },
+  {
+   "id": "f-short-06",
+   "group": "short",
+   "from": [
+    -7.987187,
+    37.198783
+   ],
+   "to": [
+    -8.023324,
+    37.139953
+   ],
+   "from_name": "Querença",
+   "to_name": "Loulé",
+   "from_place": "village",
+   "to_place": "city",
+   "straight_km": 7.28
+  },
+  {
+   "id": "f-medium-01",
+   "group": "medium",
+   "from": [
+    -8.691848,
+    37.11549
+   ],
+   "to": [
+    -8.302252,
+    37.120136
+   ],
+   "from_name": "Falfeira",
+   "to_name": "Barrancos",
+   "from_place": "neighbourhood",
+   "to_place": "neighbourhood",
+   "straight_km": 34.55
+  },
+  {
+   "id": "f-medium-02",
+   "group": "medium",
+   "from": [
+    -8.859125,
+    37.31878
+   ],
+   "to": [
+    -8.690457,
+    37.144575
+   ],
+   "from_name": "Sector J",
+   "to_name": "Montes Juntos",
+   "from_place": "quarter",
+   "to_place": "neighbourhood",
+   "straight_km": 24.46
+  },
+  {
+   "id": "f-medium-03",
+   "group": "medium",
+   "from": [
+    -8.783319,
+    37.395999
+   ],
+   "to": [
+    -8.235503,
+    37.09652
+   ],
+   "from_name": "Maria Vinagre",
+   "to_name": "Correeira",
+   "from_place": "neighbourhood",
+   "to_place": "neighbourhood",
+   "straight_km": 58.82
+  },
+  {
+   "id": "f-medium-04",
+   "group": "medium",
+   "from": [
+    -8.390272,
+    37.09896
+   ],
+   "to": [
+    -8.84452,
+    37.089529
+   ],
+   "from_name": "Crastos",
+   "to_name": "Parque da Floresta",
+   "from_place": "neighbourhood",
+   "to_place": "neighbourhood",
+   "straight_km": 40.3
+  },
+  {
+   "id": "f-medium-05",
+   "group": "medium",
+   "from": [
+    -7.501495,
+    37.184262
+   ],
+   "to": [
+    -8.037486,
+    37.067694
+   ],
+   "from_name": "Cevadeiras",
+   "to_name": "Corgo da Zorra",
+   "from_place": "neighbourhood",
+   "to_place": "neighbourhood",
+   "straight_km": 49.26
+  },
+  {
+   "id": "f-medium-06",
+   "group": "medium",
+   "from": [
+    -7.78929,
+    37.153719
+   ],
+   "to": [
+    -8.214257,
+    37.091474
+   ],
+   "from_name": "Santa Catarina da Fonte do Bispo",
+   "to_name": "Santa Eulália",
+   "from_place": "village",
+   "to_place": "neighbourhood",
+   "straight_km": 38.31
+  },
+  {
+   "id": "f-long-01",
+   "group": "long",
+   "from": [
+    -7.88252,
+    37.163926
+   ],
+   "to": [
+    -8.844524,
+    37.338546
+   ],
+   "from_name": "Campina",
+   "to_name": "Espartal",
+   "from_place": "neighbourhood",
+   "to_place": "neighbourhood",
+   "straight_km": 87.33
+  },
+  {
+   "id": "f-long-02",
+   "group": "long",
+   "from": [
+    -7.917757,
+    37.154654
+   ],
+   "to": [
+    -8.862471,
+    37.316195
+   ],
+   "from_name": "Chibeira",
+   "to_name": "Sector L",
+   "from_place": "neighbourhood",
+   "to_place": "quarter",
+   "straight_km": 85.54
+  },
+  {
+   "id": "f-long-03",
+   "group": "long",
+   "from": [
+    -8.70424,
+    37.112625
+   ],
+   "to": [
+    -7.520621,
+    37.16666
+   ],
+   "from_name": "Funchal",
+   "to_name": "Manta Rota",
+   "from_place": "neighbourhood",
+   "to_place": "neighbourhood",
+   "straight_km": 105.09
+  },
+  {
+   "id": "f-long-04",
+   "group": "long",
+   "from": [
+    -8.562933,
+    37.325225
+   ],
+   "to": [
+    -7.44571,
+    37.217937
+   ],
+   "from_name": "Portela das Eiras",
+   "to_name": "Castro Marim",
+   "from_place": "neighbourhood",
+   "to_place": "town",
+   "straight_km": 99.58
+  },
+  {
+   "id": "f-long-05",
+   "group": "long",
+   "from": [
+    -8.425956,
+    37.088366
+   ],
+   "to": [
+    -7.499071,
+    37.174207
+   ],
+   "from_name": "Benagil",
+   "to_name": "Altura",
+   "from_place": "neighbourhood",
+   "to_place": "village",
+   "straight_km": 82.72
+  },
+  {
+   "id": "f-long-06",
+   "group": "long",
+   "from": [
+    -8.855216,
+    37.313969
+   ],
+   "to": [
+    -7.899143,
+    37.157395
+   ],
+   "from_name": "Sector G",
+   "to_name": "Poço dos Ferreiros",
+   "from_place": "quarter",
+   "to_place": "neighbourhood",
+   "straight_km": 86.41
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+[package]
+name = "roadfile-cli"
+description = "Builds road files from OpenStreetMap extracts, and tests them"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "roadfile"
+path = "src/main.rs"
+# The library has the same name, and its documentation is the interesting one.
+doc = false
+
+[dependencies]
+roadfile = { path = "../roadfile" }
+osmpbf = "0.3.8"
+fast_paths = "1.0.0"
+serde = { version = "1", features = ["derive"] }
+bincode = "1.3"

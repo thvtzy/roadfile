@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>RoadFile: driving directions from one static file</title>
+    <meta name="description" content="Click two places and get driving directions. Your browser works out the route itself from one static file. No routing server, no API key." />
+    <meta name="color-scheme" content="light dark" />
+    <!-- The browser itself enforces that this page only talks to its own host and to the background map. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob: https://tiles.openfreemap.org; connect-src 'self' https://tiles.openfreemap.org; base-uri 'none'; form-action 'none'" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="vendor/maplibre-gl.css" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="modulepreload" href="roadfile.js" />
+    <link rel="modulepreload" href="vendor/maplibre-gl.mjs" />
+  </head>
+  <body>
+    <div id="map" aria-label="Map"></div>
+
+    <main id="panel" data-state="loading">
+      <section id="intro">
+        <h1 id="title">Click two places</h1>
+        <p id="explain"></p>
+        <div class="examples" id="examples"></div>
+        <p class="more" id="more"></p>
+      </section>
+
+      <section id="result" hidden>
+        <div class="summary">
+          <p class="time"><strong id="time"></strong> <span id="distance"></span></p>
+          <div class="tools">
+            <button type="button" id="swap">Swap</button>
+            <button type="button" id="clear">Clear</button>
+          </div>
+        </div>
+        <p id="proof"></p>
+        <ol id="legs"></ol>
+      </section>
+
+      <p id="status" role="status" aria-live="polite"></p>
+
+      <footer id="note"></footer>
+    </main>
+
+    <noscript>This page needs JavaScript to work out the route.</noscript>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
