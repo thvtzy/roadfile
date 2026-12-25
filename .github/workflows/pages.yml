@@ -1,12 +1,11 @@
 # Publishes the demo. The road files are too big for git, so they live in the release
-# named "data" and are fetched here.
+# named "data" and are fetched here. After replacing files in that release, run this by hand:
+# GitHub only lets the main branch deploy, so a release cannot trigger it.
 name: pages
 on:
   push:
     branches: [main]
     paths: ["web/**", "crates/roadfile/**", "crates/roadfile-web/**", ".github/workflows/pages.yml"]
-  release:
-    types: [published, edited]
   workflow_dispatch:
 permissions:
   contents: read
