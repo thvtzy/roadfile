@@ -171,6 +171,7 @@ try {
     ["roads without a connection are pointed out", "#-8.20000,41.80000;-7.93000,37.02000", "not connected to the main road network"],
     ["an island is explained", "#-16.91000,32.65000;-7.93000,37.02000", "no way to drive"],
     ["a damaged link is ignored", "#hello;world", ""],
+    ["a link to a place that cannot exist is ignored", "#-8.61000,95.00000;-7.93000,37.02000", ""],
   ]) {
     tab = await openTab(DESKTOP);
     await tab.send("Page.navigate", { url: `${address}?lang=en${hash}` });
@@ -182,6 +183,39 @@ try {
     }
     await tab.close();
   }
+
+  tab = await openTab(DESKTOP);
+  await tab.send("Page.navigate", { url: `${address}?lang=en#-8.61000,41.15000;-7.93000,37.02000` });
+  await tab.until(done);
+  const first = await tab.run(text("time"));
+  await tab.run(`location.hash = "#-9.13930,38.72230;-8.93950,37.00860"`);
+  check("another link in the same tab opens its route", (await tab.until(`${done} && ${text("time")} !== "${first}"`)) < Infinity, `${first}, then ${await tab.run(text("time"))}`);
+  await tab.send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: "dark" }] });
+  await wait(3000);
+  await tab.shot("switched-to-dark");
+  check("the route stays when the page turns dark", (await tab.run(`document.querySelectorAll("#legs li").length`)) > 1 && tab.problems.length === 0, tab.problems.join(" | "));
+  await tab.close();
+
+  tab = await openTab(DESKTOP, { block: ["*.road"] });
+  await tab.send("Page.navigate", { url: `${address}?lang=en` });
+  await tab.until(ready);
+  check("a road file that cannot be read is explained", (await tab.run(text("status"))).includes("could not be opened"), await tab.run(text("status")));
+  await tab.send("Network.setBlockedURLs", { urls: [] });
+  await tab.run(`document.querySelector(".examples button").click()`);
+  check("the next route tries to open it again", (await tab.until(done)) < Infinity);
+  await tab.close();
+
+  tab = await openTab(DESKTOP);
+  await tab.send("Page.addScriptToEvaluateOnNewDocument", {
+    source: `const get = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function (kind, ...rest) { return /webgl/.test(kind) ? null : get.call(this, kind, ...rest); };`,
+  });
+  await tab.send("Page.navigate", { url: `${address}?lang=en` });
+  await tab.until(ready);
+  await tab.run(`document.querySelector(".examples button").click()`);
+  check("routes work in a browser without WebGL", (await tab.until(done)) < Infinity, await tab.run(text("map")));
+  await tab.shot("no-webgl");
+  await tab.close();
 } finally {
   chrome.kill();
   await wait(500);

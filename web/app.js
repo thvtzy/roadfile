@@ -1,18 +1,23 @@
 import * as maplibre from "./vendor/maplibre-gl.mjs";
+import { repaint } from "./look.js";
 import { example, region, regions } from "./regions.js";
 import { NoRoute, RoadFile } from "./roadfile.js";
+import { Squares } from "./squares.js";
 import { language, parts, say as fillIn, strings } from "./strings.js";
 
-const MAPS = "https://tiles.openfreemap.org/styles/";
+const MAP_STYLE = "https://tiles.openfreemap.org/styles/positron";
 const EMPTY = { type: "FeatureCollection", features: [] };
 
 const $ = (id) => document.getElementById(id);
 const dark = matchMedia("(prefers-color-scheme: dark)");
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 const narrow = matchMedia("(max-width: 720px)");
+const press = strings.press[matchMedia("(pointer: coarse)").matches ? 1 : 0];
+const pressing = { click: press, Click: press[0].toUpperCase() + press.slice(1) };
 
 /** Start and end as [longitude, latitude], once chosen. */
 const places = [null, null];
+const squares = new Squares($("squares"));
 const pins = [pin("start", 0), pin("end", 1)];
 let roads;
 let route;
@@ -24,49 +29,69 @@ let styled = false;
 const plainMap = () => ({
   version: 8,
   sources: {},
-  layers: [{ id: "ground", type: "background", paint: { "background-color": dark.matches ? "#151b21" : "#e9edf0" } }],
+  layers: [{ id: "ground", type: "background", paint: { "background-color": dark.matches ? "#1a2229" : "#e9edf0" } }],
 });
 
-const map = new maplibre.Map({
-  container: "map",
-  style: MAPS + (dark.matches ? "dark" : "positron"),
-  bounds: region.view,
-  fitBoundsOptions: { padding: room() },
-  attributionControl: { compact: true },
-  dragRotate: false,
-  pitchWithRotate: false,
-  // A computer without the graphics features the map needs still gets routing.
-  failIfMajorPerformanceCaveat: false,
-});
-try {
-  // Drawing needs WebGL. Without it, MapLibre can stop before the map exists.
-  if (!document.createElement("canvas").getContext("webgl2")) throw new Error("WebGL2 is not available");
-} catch {
-  map.setStyle(plainMap());
-  styled = true;
-}
-map.touchZoomRotate.disableRotation();
-map.addControl(new maplibre.NavigationControl({ showCompass: false }), "top-right");
-map.on("click", (event) => choose([event.lngLat.lng, event.lngLat.lat]));
-map.on("style.load", () => {
-  styled = true;
-  drawRoute();
-});
-map.on("error", ({ error }) => {
-  // Routing does not need the background map, so carry on without it.
-  if (!styled && String(error?.url).includes("/styles/")) {
-    map.setStyle(plainMap());
+/** Undefined in browsers without WebGL2. Routes work there too, only without a map. */
+const map = createMap();
+
+function createMap() {
+  try {
+    return new maplibre.Map({
+      container: "map",
+      bounds: region.view,
+      fitBoundsOptions: { padding: room() },
+      attributionControl: { compact: true },
+      dragRotate: false,
+      pitchWithRotate: false,
+    });
+  } catch (error) {
+    console.warn(error);
+    $("map").replaceChildren(Object.assign(document.createElement("p"), { textContent: strings.noMap }));
   }
-});
-dark.addEventListener("change", () => {
+}
+
+/** Loads the background map in the colours of the moment. */
+function dress() {
   styled = false;
-  map.setStyle(MAPS + (dark.matches ? "dark" : "positron"));
+  map.setStyle(MAP_STYLE, { diff: false, transformStyle: (before, style) => repaint(style, dark.matches, language) });
+}
+
+if (map) {
+  dress();
+  map.touchZoomRotate.disableRotation();
+  map.addControl(new maplibre.NavigationControl({ showCompass: false }), "top-right");
+  map.on("click", (event) => choose([event.lngLat.lng, event.lngLat.lat]));
+  map.on("style.load", () => {
+    styled = true;
+    drawRoute();
+  });
+  map.on("error", ({ error }) => {
+    // Routing does not need the background map, so carry on without it.
+    if (!styled && String(error?.url).includes("/styles/")) map.setStyle(plainMap());
+  });
+}
+dark.addEventListener("change", () => {
+  if (map) dress();
+  squares.draw();
 });
+
+function svg(name, attributes) {
+  const element = document.createElementNS("http://www.w3.org/2000/svg", name);
+  for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
+  return element;
+}
 
 function pin(kind, index) {
   const element = document.createElement("div");
   element.className = `pin ${kind}`;
-  const marker = new maplibre.Marker({ element, draggable: true });
+  element.title = strings.drag;
+  const start = kind === "start";
+  const shape = svg("svg", { viewBox: start ? "0 0 28 28" : "0 0 32 42" });
+  if (start) shape.append(svg("circle", { class: "body", cx: 14, cy: 14, r: 12 }), svg("circle", { class: "hole", cx: 14, cy: 14, r: 5 }));
+  else shape.append(svg("path", { class: "body", d: "M16 2C8.3 2 2 8.2 2 15.9 2 26 16 40 16 40s14-14 14-24.1C30 8.2 23.7 2 16 2z" }), svg("circle", { class: "hole", cx: 16, cy: 16, r: 5 }));
+  element.append(shape);
+  const marker = new maplibre.Marker({ element, draggable: true, anchor: start ? "center" : "bottom" });
   marker.on("dragend", () => {
     const { lng, lat } = marker.getLngLat();
     places[index] = [lng, lat];
@@ -82,8 +107,8 @@ new ResizeObserver(() => {
 
 /** Space around a route that the panel does not cover. */
 function room() {
-  if (narrow.matches) return { top: 50, right: 30, bottom: Math.round(innerHeight * 0.52) + 50, left: 30 };
-  return { top: 50, right: 60, bottom: 50, left: 372 + 16 + 50 };
+  if (narrow.matches) return { top: 50, right: 30, bottom: Math.round(innerHeight * 0.54) + 60, left: 30 };
+  return { top: 50, right: 60, bottom: 50, left: 380 + 16 + 50 };
 }
 
 function choose(place) {
@@ -106,12 +131,34 @@ function show(state) {
   $("panel").dataset.state = state;
   $("intro").hidden = state === "route";
   $("result").hidden = state !== "route";
+  // The picture of the file belongs to whichever part is on show.
+  if (state === "route") $("legs").before($("file"));
+  else {
+    $("intro").append($("file"));
+    if (roads) tellFile(strings.soFar, roads.bytes);
+  }
+}
+
+/** Says how much of the file was read, and explains the squares. */
+function tellFile(text, bytes) {
+  const read = document.createElement("b");
+  read.textContent = megabytes(bytes);
+  $("proof").replaceChildren(...parts(text, { read, size: megabytes(roads.size) }));
+  $("squares").setAttribute("aria-label", $("proof").textContent);
+  const swatch = (kind) => {
+    const element = document.createElement("span");
+    element.className = kind;
+    element.textContent = strings[kind];
+    return element;
+  };
+  const size = `${number(squares.each / 1000, 0)} KB`;
+  $("key").replaceChildren(...(text === strings.proof ? [swatch("now")] : []), swatch("before"), fillIn(strings.square, { size }));
 }
 
 async function update({ keepView = false } = {}) {
   current?.abort();
   const mine = (current = new AbortController());
-  places.forEach((place, i) => (place ? pins[i].setLngLat(place).addTo(map) : pins[i].remove()));
+  if (map) places.forEach((place, i) => (place ? pins[i].setLngLat(place).addTo(map) : pins[i].remove()));
   const [from, to] = places;
   const short = (place) => place.map((x) => x.toFixed(5)).join(",");
   history.replaceState(null, "", from && to ? `#${short(from)};${short(to)}` : location.pathname + location.search);
@@ -119,14 +166,16 @@ async function update({ keepView = false } = {}) {
   if (!from || !to) {
     route = undefined;
     drawRoute();
+    squares.settle();
     show("choose");
-    say(from ? strings.next : "");
+    say(from ? fillIn(strings.next, pressing) : "");
     return;
   }
   say(strings.working);
+  squares.settle();
   let framed = keepView;
   try {
-    roads ??= await opened;
+    await open();
     const found = await roads.route(from, to, {
       signal: mine.signal,
       onLine(line) {
@@ -167,8 +216,8 @@ function farFromRoad({ ends }) {
 
 function problem(error) {
   if (!(error instanceof NoRoute)) return fillIn(strings.failed, { why: error.message });
-  if (error.end === 0) return strings.noRoadStart;
-  if (error.end === 1) return strings.noRoadEnd;
+  if (error.end === 0) return fillIn(strings.noRoadStart, pressing);
+  if (error.end === 1) return fillIn(strings.noRoadEnd, pressing);
   return strings.noRoute;
 }
 
@@ -191,7 +240,7 @@ function drawRoute() {
 function frame({ coordinates }) {
   const bounds = new maplibre.LngLatBounds();
   for (const point of coordinates) bounds.extend(point);
-  map.fitBounds(bounds, { padding: room(), maxZoom: 15, duration: calm.matches ? 0 : 600 });
+  map?.fitBounds(bounds, { padding: room(), maxZoom: 15, duration: calm.matches ? 0 : 600 });
 }
 
 const number = (value, digits) => value.toLocaleString(language, { minimumFractionDigits: digits, maximumFractionDigits: digits });
@@ -208,14 +257,28 @@ function fill(found) {
   show("route");
   $("time").textContent = duration(found.seconds);
   $("distance").textContent = metres(found.metres);
-  const read = document.createElement("b");
-  read.textContent = megabytes(found.bytes);
-  $("proof").replaceChildren(...parts(strings.proof, { read, size: megabytes(roads.size) }));
+  $("ends").replaceChildren(...ends(found));
+  tellFile(strings.proof, found.bytes);
   const rows = found.legs.map((leg, i) => row(leg, found.legs[i - 1], found));
   if (rows.length) rows.push(arrival(found));
   $("legs").replaceChildren(...rows);
-  $("legs").scrollTop = 0;
+  $("legs").scrollTop = $("result").scrollTop = 0;
 }
+
+/** Where the drive goes: the names of example places, otherwise the first and last street. */
+function ends(found) {
+  const streets = found.legs.map((leg) => leg.name || leg.number.split(";")[0]).filter(Boolean);
+  const names = places.map((place, i) => region.known.find(({ point }) => point.every((x, k) => Math.abs(x - place[k]) < 1e-5))?.name[language] ?? streets.at(i ? -1 : 0));
+  if (!names[0] || !names[1]) return [];
+  const [from, to] = names.map((name) => Object.assign(document.createElement("span"), { textContent: name }));
+  return [from, rightArrow(), to];
+}
+
+const rightArrow = () => {
+  const icon = svg("svg", { viewBox: "0 0 18 18", "aria-hidden": "true" });
+  icon.append(svg("path", { d: "M2 9h14M10.5 3.5 16 9l-5.5 5.5" }));
+  return icon;
+};
 
 const ANGLES = { "keep-right": 25, "keep-left": -25, "slight-right": 40, right: 90, "sharp-right": 140, "sharp-left": -140, left: -90, "slight-left": -40 };
 /** At a roundabout only the overall direction matters. */
@@ -276,7 +339,7 @@ function entry(icon, words, far, place) {
   distance.textContent = far;
   button.append(icon, words, distance);
   button.addEventListener("click", () => {
-    map.easeTo({ center: place, zoom: Math.max(map.getZoom(), 15.5), padding: room(), duration: calm.matches ? 0 : 500 });
+    map?.easeTo({ center: place, zoom: Math.max(map.getZoom(), 15.5), padding: room(), duration: calm.matches ? 0 : 500 });
   });
   const item = document.createElement("li");
   item.append(button);
@@ -285,11 +348,6 @@ function entry(icon, words, far, place) {
 
 /** A road sign arrow: up to the junction, then off at an angle. */
 function arrow({ turn, roundabout }) {
-  const svg = (name, attributes) => {
-    const element = document.createElementNS("http://www.w3.org/2000/svg", name);
-    for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
-    return element;
-  };
   const icon = svg("svg", { class: "arrow", viewBox: "0 0 32 32", "aria-hidden": "true" });
   if (turn === "arrive" || turn === "start") {
     icon.append(svg("circle", { cx: 16, cy: 16, r: turn === "start" ? 5 : 7 }));
@@ -311,8 +369,16 @@ function arrow({ turn, roundabout }) {
   const barb = (side) => [tip[0] - 5.5 * Math.sin(angle + side), tip[1] + 5.5 * Math.cos(angle + side)];
   const p = (point) => point.map((x) => x.toFixed(1)).join(" ");
   const stem = roundabout ? `M16 27V${centre[1] + 4.5}` : `M16 27V${centre[1]}`;
-  icon.append(svg("path", { d: `${stem}M${p(from)}L${p(tip)}M${p(barb(0.7))}L${p(tip)}L${p(barb(-0.7))}` }));
-  if (roundabout) icon.append(svg("circle", { cx: centre[0], cy: centre[1], r: 4.5 }));
+  // An arrow to one side is not symmetrical, so move the whole of it to the middle of the sign.
+  const points = [[16, 27], centre, tip, barb(0.7), barb(-0.7), ...(roundabout ? [[11.5, 15], [20.5, 15], [16, 10.5]] : [])];
+  const shift = [0, 1].map((axis) => {
+    const values = points.map((point) => point[axis]);
+    return 16 - (Math.min(...values) + Math.max(...values)) / 2;
+  });
+  const all = svg("g", { transform: `translate(${p(shift)})` });
+  all.append(svg("path", { d: `${stem}M${p(from)}L${p(tip)}M${p(barb(0.7))}L${p(tip)}L${p(barb(-0.7))}` }));
+  if (roundabout) all.append(svg("circle", { cx: centre[0], cy: centre[1], r: 4.5 }));
+  icon.append(all);
   return icon;
 }
 
@@ -324,65 +390,86 @@ $("swap").addEventListener("click", () => {
 
 /** Puts the texts of the page in place. */
 function write() {
-  const link = document.createElement("a");
-  link.href = "https://www.openstreetmap.org/copyright";
-  link.textContent = strings.contributors;
+  const link = (href, text) => Object.assign(document.createElement("a"), { href, textContent: text });
   document.documentElement.lang = language;
-  $("title").textContent = fillIn(strings.title, { place: region.name[language] });
+  document.title = strings.page;
+  $("title").textContent = fillIn(strings.title, { place: region.name[language], ...pressing });
   $("explain").textContent = strings.intro;
-  $("swap").textContent = strings.swap;
-  $("clear").textContent = strings.clear;
-  $("note").replaceChildren(strings.note, " ", ...parts(strings.source, { link }));
+  for (const id of ["swap", "clear"]) {
+    $(id).title = strings[id];
+    $(id).setAttribute("aria-label", strings[id]);
+  }
+  const credit = link("https://www.openstreetmap.org/copyright", strings.contributors);
+  $("note").replaceChildren(strings.note, " ", ...parts(strings.source, { link: credit }), " ", link("https://github.com/thvtzy/roadfile", strings.code));
   $("examples").replaceChildren(
     ...region.examples.map((keys) => {
-      const [from, to] = keys.map((key) => example(key, language));
+      const [from, to] = keys.map(example);
       const button = document.createElement("button");
       button.type = "button";
-      button.textContent = fillIn(strings.to, { from: from.name, to: to.name });
-      button.addEventListener("click", () => {
-        places[0] = from.point;
-        places[1] = to.point;
-        update();
-      });
+      button.setAttribute("aria-label", fillIn(strings.to, { from: from.name[language], to: to.name[language] }));
+      const line = (kind, { name }) => Object.assign(document.createElement("span"), { className: kind, textContent: name[language] });
+      button.append(line("from", from), line("to", to), rightArrow());
+      button.addEventListener("click", () => go(from.point, to.point));
       return button;
     }),
   );
-  const elsewhere = Object.entries(regions)
-    .filter(([, other]) => other !== region)
-    .map(([key, other]) => {
-      const area = document.createElement("a");
+  $("areas").replaceChildren(
+    ...Object.entries(regions).map(([key, area]) => {
       const address = new URL(location.pathname, location.href);
       address.searchParams.set("region", key);
       if (new URLSearchParams(location.search).has("lang")) address.searchParams.set("lang", language);
-      area.href = address.href;
-      area.textContent = other.name[language];
-      return area;
-    });
-  const code = document.createElement("a");
-  code.href = "https://github.com/thvtzy/roadfile";
-  code.textContent = strings.code;
-  $("more").replaceChildren(...parts(strings.other, { area: elsewhere[0] }), " · ", code);
+      const tab = link(address.href, area.name[language]);
+      if (area === region) tab.setAttribute("aria-current", "page");
+      return tab;
+    }),
+  );
+}
+
+function go(from, to) {
+  places[0] = from;
+  places[1] = to;
+  update();
+}
+
+/** The two places in the address of the page, if it holds two real ones. */
+function shared() {
+  const pair = location.hash.slice(1).split(";").map((place) => place.split(",").map(Number));
+  const real = ([lng, lat, ...rest]) => !rest.length && Math.abs(lng) <= 180 && Math.abs(lat) <= 90;
+  return pair.length === 2 && pair.every(real) ? pair : undefined;
+}
+
+/** Opens the road file. After a failure, the next route tries again. */
+let opening;
+function open() {
+  opening ??= RoadFile.open(region.roads, { onRead: (file, start, length) => squares.add(start, length, file.size) }).then(
+    (file) => (roads = file),
+    (error) => {
+      opening = undefined;
+      throw new Error(fillIn(strings.notOpened, { why: error.message.replace(/\.?$/, ".") }));
+    },
+  );
+  return opening;
 }
 
 write();
 say(strings.opening);
-const opened = RoadFile.open(region.roads);
-opened.then(
-  (file) => {
-    roads = file;
+open().then(
+  () => {
+    squares.settle();
     if (places[0] || places[1]) return;
-    const shared = location.hash.slice(1).split(";").map((place) => place.split(",").map(Number));
-    if (shared.length === 2 && shared.every((place) => place.length === 2 && place.every(Number.isFinite))) {
-      places[0] = shared[0];
-      places[1] = shared[1];
-      update();
-    } else {
-      show("choose");
-      say("");
-    }
+    const pair = shared();
+    if (pair) return go(...pair);
+    show("choose");
+    say("");
   },
   (error) => {
+    if (places[0] && places[1]) return;
     show("choose");
-    say(fillIn(strings.notOpened, { why: error.message }), true);
+    say(error.message, true);
   },
 );
+// Somebody may paste another link into the same tab.
+addEventListener("hashchange", () => {
+  const pair = shared();
+  if (pair) go(...pair);
+});

@@ -27,6 +27,7 @@ export class RoadFile {
   #wasm;
   #turn = Promise.resolve();
   #onRead;
+  #damaged = false;
   /** Everything read so far, for this page view. */
   bytes = 0;
   reads = 0;
@@ -37,7 +38,8 @@ export class RoadFile {
 
   /**
    * @param {string | URL} url Address of the road file. Its host must support byte ranges.
-   * @param {{ wasm?: string | URL, onRead?: (roads: RoadFile) => void }} [options]
+   * @param {{ wasm?: string | URL, onRead?: (roads: RoadFile, start: number, length: number) => void }} [options]
+   *   onRead is called after every read, with the part of the file that was read.
    */
   static async open(url, options = {}) {
     const roads = new RoadFile();
@@ -78,7 +80,20 @@ export class RoadFile {
     return result;
   }
 
-  async #route(from, to, { directions = true, onLine, signal }) {
+  async #route(from, to, options) {
+    if (!this.#damaged) {
+      try {
+        return await this.#work(from, to, options);
+      } catch (error) {
+        if (!(error instanceof WebAssembly.RuntimeError)) throw error;
+        // The reader stops at data that cannot be right, and cannot be used after that.
+        this.#damaged = true;
+      }
+    }
+    throw new Error("The road file is damaged.");
+  }
+
+  async #work(from, to, { directions = true, onLine, signal }) {
     const before = { bytes: this.bytes, reads: this.reads };
     let shown = false;
     for (;;) {
@@ -149,7 +164,7 @@ export class RoadFile {
         if (bytes.length !== length && start > 0) throw new Error("The road file could not be read completely.");
         this.bytes += bytes.length;
         this.reads += 1;
-        this.#onRead(this);
+        this.#onRead(this, start, bytes.length);
         return bytes;
       } catch (error) {
         if (signal?.aborted || error.final || attempt === ATTEMPTS) throw error;
@@ -159,8 +174,13 @@ export class RoadFile {
   }
 
   #open(header) {
-    this.#put([header]);
-    return this.#answer(this.#wasm.open_file());
+    try {
+      this.#put([header]);
+      return this.#answer(this.#wasm.open_file());
+    } catch (error) {
+      if (error instanceof WebAssembly.RuntimeError) return { error: "The road file is damaged." };
+      throw error;
+    }
   }
 
   #put(parts) {

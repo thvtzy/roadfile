@@ -31,8 +31,11 @@ export const regions = {
 const asked = new URLSearchParams(location.search).get("region");
 export const region = regions[Object.hasOwn(regions, asked ?? "") ? asked : "portugal"];
 
-/** Name and [longitude, latitude] of an example place. */
-export function example(key, language) {
+/** Names per language and [longitude, latitude] of an example place. */
+export function example(key) {
   const [name, lon, lat] = places[key];
-  return { name: name[language] ?? name, point: [lon, lat] };
+  return { name: typeof name === "string" ? { en: name, id: name } : name, point: [lon, lat] };
 }
+
+/** The example places of this region. */
+region.known = region.examples.flat().map(example);

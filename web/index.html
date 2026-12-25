@@ -6,34 +6,62 @@
     <title>RoadFile: driving directions from one static file</title>
     <meta name="description" content="Click two places and get driving directions. Your browser works out the route itself from one static file. No routing server, no API key." />
     <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#131a21" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://thvtzy.github.io/roadfile/" />
+    <meta property="og:title" content="RoadFile: driving directions from one static file" />
+    <meta property="og:description" content="Your browser works out the route itself from one static file. No routing server, no API key." />
+    <meta property="og:image" content="https://thvtzy.github.io/roadfile/social.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A route from Porto to Faro on a map, next to a grid that shows the few parts of the road file that were read for it." />
+    <meta name="twitter:card" content="summary_large_image" />
     <!-- The browser itself enforces that this page only talks to its own host and to the background map. -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob: https://tiles.openfreemap.org; connect-src 'self' https://tiles.openfreemap.org; base-uri 'none'; form-action 'none'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; font-src 'self'; img-src 'self' data: blob: https://tiles.openfreemap.org; connect-src 'self' https://tiles.openfreemap.org; base-uri 'none'; form-action 'none'" />
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="vendor/overpass-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="vendor/maplibre-gl.css" />
     <link rel="stylesheet" href="style.css" />
     <link rel="modulepreload" href="roadfile.js" />
     <link rel="modulepreload" href="vendor/maplibre-gl.mjs" />
   </head>
   <body>
-    <div id="map" aria-label="Map"></div>
+    <div id="map"></div>
 
     <main id="panel" data-state="loading">
+      <header>
+        <img src="icon.svg" alt="" width="26" height="26" />
+        <span class="brand">RoadFile</span>
+        <nav id="areas"></nav>
+      </header>
+
+      <noscript><p>This page needs JavaScript to work out the route.</p></noscript>
+
       <section id="intro">
         <h1 id="title">Click two places</h1>
         <p id="explain"></p>
         <div class="examples" id="examples"></div>
-        <p class="more" id="more"></p>
+        <figure id="file">
+          <p id="proof"></p>
+          <canvas id="squares" role="img"></canvas>
+          <figcaption id="key"></figcaption>
+        </figure>
       </section>
 
       <section id="result" hidden>
         <div class="summary">
           <p class="time"><strong id="time"></strong> <span id="distance"></span></p>
           <div class="tools">
-            <button type="button" id="swap">Swap</button>
-            <button type="button" id="clear">Clear</button>
+            <button type="button" id="swap">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 16V4M2.5 7.5 6 4l3.5 3.5M14 4v12M10.5 12.5 14 16l3.5-3.5" /></svg>
+            </button>
+            <button type="button" id="clear">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" /></svg>
+            </button>
           </div>
+          <p id="ends"></p>
         </div>
-        <p id="proof"></p>
         <ol id="legs"></ol>
       </section>
 
@@ -42,7 +70,6 @@
       <footer id="note"></footer>
     </main>
 
-    <noscript>This page needs JavaScript to work out the route.</noscript>
     <script type="module" src="app.js"></script>
   </body>
 </html>

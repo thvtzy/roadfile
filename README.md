@@ -11,7 +11,7 @@
 | Road file | 104.5 MB | 14.5 MB |
 | Read for one route (median) | 0.39 MB | 0.30 MB |
 | HTTP requests for one route | median 27, worst 39 of 16,000 | median 19, worst 33 of 4,800 |
-| Route with directions, 100 ms per request | median 0.83 s | not measured |
+| Route with directions, 100 ms per request | median 0.84 s | not measured |
 | Route with directions, 300 ms per request | median 2.0 s | not measured |
 | Browser code | 84 KB gzipped, plus the map library | same |
 
@@ -44,10 +44,10 @@ These open projects also route from files in a browser. The comparison used the 
 
 | Route length | RoadFile | [Atlas](https://github.com/zeSchlausKwab/atlas) | [Valhalla](https://github.com/valhalla/valhalla) in the browser, gzipped tiles |
 |---|---|---|---|
-| 2–10 km | 0.18 MB | 0.97 MB | 16.9 MB |
-| 20–60 km | 0.24 MB | 5.6 MB | 20.9 MB |
-| 100–250 km | 0.31 MB | 18.0 MB | 31.6 MB |
-| 350 km and more | 0.64 MB | 32.3 MB | 33.8 MB |
+| 2–10 km | 0.27 MB | 0.97 MB | 16.9 MB |
+| 20–60 km | 0.36 MB | 5.6 MB | 20.9 MB |
+| 100–250 km | 0.39 MB | 18.0 MB | 31.6 MB |
+| 350 km and more | 0.59 MB | 32.3 MB | 33.8 MB |
 
 Both do much more than RoadFile, including walking, cycling and reachable areas, and this compares only one thing. Method, versions and raw numbers are in [docs/benchmark.md](docs/benchmark.md).
 
@@ -56,7 +56,7 @@ Both do much more than RoadFile, including walking, cycling and reachable areas,
 - Cars only, at usual speeds. There is no traffic, no road works, no avoiding tolls and no voice guidance. **Do not rely on it in an emergency.**
 - The routes are only as good as [OpenStreetMap](https://www.openstreetmap.org)'s data, and missing roads are missing.
 - A new map means a new file, and visitors read whole blocks of it.
-- GitHub rejects files over 100 MiB, so larger countries have to be split. That is not supported yet.
+- Portugal is the largest area tried so far. Git on GitHub rejects files over 100 MiB, so this demo keeps its road files in a [release](https://github.com/thvtzy/roadfile/releases/tag/data) and copies them to GitHub Pages, where a whole site may take up 1 GB.
 
 ## Use it on your own site
 
@@ -93,4 +93,4 @@ To see the result, put the file in `web/data/`, add it to [`web/regions.js`](web
 
 - **Code:** MIT or Apache 2.0, at your option.
 - **`.road` files:** these are derived from OpenStreetMap data, © OpenStreetMap contributors, and are available under the [Open Database License](https://opendatacommons.org/licenses/odbl/). Anyone who shows routes from them must credit OpenStreetMap.
-- **Demo:** the background map comes from [OpenFreeMap](https://openfreemap.org) and is drawn with [MapLibre GL JS](https://maplibre.org) (BSD-3-Clause).
+- **Demo:** the background map comes from [OpenFreeMap](https://openfreemap.org) and is drawn with [MapLibre GL JS](https://maplibre.org) (BSD-3-Clause). The lettering is [Overpass](https://github.com/RedHatOfficial/Overpass) (SIL Open Font License).
