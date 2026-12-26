@@ -1,6 +1,6 @@
-//! Reads an OpenStreetMap extract and keeps what matters for cars.
+//! Reads an OpenStreetMap extract and keeps what matters for one vehicle.
 
-use super::profile::{self, Delay, Speeds};
+use super::profile::{self, Delay, Rules, Vehicle};
 use osmpbf::{Element, ElementReader, RelMemberType};
 use std::collections::{HashMap, HashSet};
 use std::ops::Range;
@@ -41,14 +41,14 @@ pub struct Extract {
     pub ignored_restrictions: usize,
     node_ids: Vec<i64>,
     positions: Vec<Position>,
-    /// Nodes that cars cannot pass.
+    /// Nodes that the vehicle cannot pass.
     pub barriers: HashSet<u32>,
     delays: HashMap<u32, Vec<Delay>>,
 }
 
 impl Extract {
     /// Without `with_delays`, traffic lights and the like take no time.
-    pub fn read(path: &str, speeds: Speeds, with_delays: bool) -> osmpbf::Result<Extract> {
+    pub fn read(path: &str, rules: Rules, with_delays: bool) -> osmpbf::Result<Extract> {
         let mut extract = Extract {
             names: vec![String::new()],
             ..Extract::default()
@@ -58,8 +58,8 @@ impl Extract {
         let mut name_ids = HashMap::new();
         let mut node_ids: Vec<i64> = vec![];
         ElementReader::from_path(path)?.for_each(|element| match element {
-            Element::Way(way) => extract.add_way(&way, speeds, &mut node_ids, &mut name_ids),
-            Element::Relation(relation) => extract.add_restriction(&relation),
+            Element::Way(way) => extract.add_way(&way, rules, &mut node_ids, &mut name_ids),
+            Element::Relation(relation) => extract.add_restriction(&relation, rules.vehicle),
             _ => {}
         })?;
         drop(name_ids);
@@ -75,7 +75,8 @@ impl Extract {
 
         extract.positions = vec![MISSING; extract.node_ids.len()];
         let mut add_node = |id, latitude, longitude, tags: Vec<(&str, &str)>| {
-            extract.add_node(id, (latitude, longitude), &tags, with_delays)
+            let effect = profile::node(&tags, rules.vehicle);
+            extract.add_node(id, (latitude, longitude), effect, with_delays)
         };
         ElementReader::from_path(path)?.for_each(|element| match element {
             Element::DenseNode(n) => add_node(n.id(), n.lat(), n.lon(), n.tags().collect()),
@@ -88,12 +89,12 @@ impl Extract {
     fn add_way(
         &mut self,
         way: &osmpbf::Way,
-        speeds: Speeds,
+        rules: Rules,
         node_ids: &mut Vec<i64>,
         name_ids: &mut HashMap<String, u32>,
     ) {
         let tags: Vec<_> = way.tags().collect();
-        let Some(mut profile) = profile::way(&tags, speeds) else {
+        let Some(mut profile) = profile::way(&tags, rules) else {
             return;
         };
         let start = node_ids.len();
@@ -117,18 +118,18 @@ impl Extract {
         })
     }
 
-    fn add_restriction(&mut self, relation: &osmpbf::Relation) {
+    fn add_restriction(&mut self, relation: &osmpbf::Relation, vehicle: Vehicle) {
         let tags: Vec<_> = relation.tags().collect();
         let get = |key: &str| profile::get(&tags, key);
         if get("type") != Some("restriction") {
             return;
         }
-        let is_car = |vehicle: &str| ["motorcar", "motor_vehicle", "vehicle"].contains(&vehicle);
+        let is_ours = |name: &str| [vehicle.key(), "motor_vehicle", "vehicle"].contains(&name);
         let exceptions = get("except").unwrap_or("");
-        if exceptions.split(';').any(|item| is_car(item.trim())) {
+        if exceptions.split(';').any(|item| is_ours(item.trim())) {
             return;
         }
-        let kind = get("restriction:motorcar")
+        let kind = get(&format!("restriction:{}", vehicle.key()))
             .or(get("restriction:motor_vehicle"))
             .or(get("restriction:vehicle"))
             .or(get("restriction"))
@@ -165,13 +166,12 @@ impl Extract {
         }
     }
 
-    fn add_node(&mut self, id: i64, place: (f64, f64), tags: &profile::Tags, with_delays: bool) {
+    fn add_node(&mut self, id: i64, place: (f64, f64), effect: profile::Node, with_delays: bool) {
         let Some(node) = self.node(id) else {
             return;
         };
         let round = |degrees: f64| (degrees * 1e7).round() as i32;
         self.positions[node as usize] = (round(place.0), round(place.1));
-        let effect = profile::node(tags);
         if effect.is_barrier {
             self.barriers.insert(node);
         }

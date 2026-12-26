@@ -1,6 +1,6 @@
 // Tests the demo page in a real browser, with a temporary profile.
 //
-//   node tests/page.mjs <address of the page> <folder for screenshots> [views | links | trouble | search | offline | update]
+//   node tests/page.mjs <address of the page> <folder for screenshots> [views | links | vehicles | trouble | search | offline | update | nomap]
 //
 // Without the last word it runs all parts. They can also run at the same time.
 //
@@ -203,6 +203,45 @@ async function links() {
   await wait(3000);
   await tab.shot("switched-to-dark");
   check("the route stays when the page turns dark", (await tab.run(`document.querySelectorAll("#legs li").length`)) > 1 && tab.problems.length === 0, tab.problems.join(" | "));
+  await tab.close();
+}
+
+/** Changing between car and motorbike. */
+async function vehicles() {
+  console.log("\nvehicles");
+  const vehicle = (kind) => `document.querySelector('#vehicles [value="${kind}"]')`;
+  const names = `[...document.querySelectorAll("#legs li")].map((li) => li.innerText).join(" ")`;
+  for (const [name, size] of [["vehicles", DESKTOP], ["vehicles-phone", PHONE]]) {
+    const tab = await openTab(size);
+    await tab.send("Page.navigate", { url: `${address}?region=east-kalimantan&lang=id` });
+    await tab.until(ready);
+    check(`${name}: starts with the car`, await tab.run(`${vehicle("car")}.getAttribute("aria-pressed") === "true"`));
+    await tab.run(`document.querySelector(".examples button").click()`);
+    await tab.until(done);
+    const car = await tab.run(text("time"));
+    check(`${name}: the car takes the toll road`, /Jalan Tol/.test(await tab.run(names)), car);
+    await tab.run(`${vehicle("motorcycle")}.click()`);
+    check(`${name}: the motorbike gets a route of its own`, (await tab.until(`${done} && ${text("time")} !== "${car}"`)) < Infinity && !/Jalan Tol/.test(await tab.run(names)), await tab.run(`${text("time")} + ", " + ${text("ends")} + ", " + ${text("proof")}`));
+    await wait(2000);
+    await tab.shot(`${name}-route`);
+    check(`${name}: nothing is wider than the screen`, !(await tab.run(wide)));
+    check(`${name}: both names fit`, await tab.run(`[...document.querySelectorAll("#ends button")].every((button) => button.scrollWidth <= button.clientWidth)`));
+    check(`${name}: the address says so`, await tab.run(`location.search.includes("by=motorcycle") && location.hash.length > 10`), await tab.run("location.href"));
+    await tab.send("Page.reload");
+    await tab.until(`!${text("time")}`, 2000);
+    check(`${name}: the link leads to the same route`, (await tab.until(`${done} && !/Jalan Tol/.test(${names})`)) < Infinity && (await tab.run(`${vehicle("motorcycle")}.getAttribute("aria-pressed") === "true"`)));
+    await tab.run(`${vehicle("car")}.click()`);
+    check(`${name}: and back`, (await tab.until(`${done} && ${text("time")} === "${car}"`)) < Infinity);
+    await tab.run(`document.getElementById("clear").click()`);
+    await wait(500);
+    await tab.shot(`${name}-start`);
+    check(`${name}: no errors in the console`, tab.problems.length === 0, tab.problems.join(" | "));
+    await tab.close();
+  }
+  const tab = await openTab(DESKTOP);
+  await tab.send("Page.navigate", { url: `${address}?lang=en&by=motorcycle` });
+  await tab.until(ready);
+  check("an area with one vehicle has no choice", await tab.run(`document.getElementById("vehicles").hidden`));
   await tab.close();
 }
 
@@ -454,6 +493,20 @@ async function update() {
   await tab.until(`${box}.startsWith("Save East")`);
   await pressSave(tab);
   check("the area can be saved", (await tab.until(`${box}.startsWith("Saved")`, 90_000)) < Infinity);
+  const choose = (kind) => tab.run(`document.querySelector('#vehicles [value="${kind}"]').click()`);
+  await choose("motorcycle");
+  check("the motorbike is saved separately", (await tab.until(`/^Save East Kalimantan .motorbike./.test(${box})`)) < Infinity, await tab.run(box));
+  await pressSave(tab);
+  await tab.until(`${box}.startsWith("Saving")`);
+  await choose("car");
+  check("saving goes on while the other one is shown", (await tab.until(`${box}.startsWith("Saved")`)) < Infinity);
+  await choose("motorcycle");
+  check("and shows up again", (await tab.until(`${box}.startsWith("Saved")`, 60_000)) < Infinity, await tab.run(stores));
+  check("it is what opens next time", (await tab.run(`localStorage.getItem("roadfile-region")`)) === "east-kalimantan/motorcycle");
+  await pressSave(tab);
+  check("removing it keeps the car", (await tab.until(`/^Save East/.test(${box})`)) < Infinity && (await tab.run(`localStorage.getItem("roadfile-region")`)) === "east-kalimantan/car" && !(await tab.run(stores)).includes("motorcycle"));
+  await choose("car");
+  await tab.until(`${box}.startsWith("Saved")`);
   await tab.run(`caches.keys().then(async (names) => {
     const cache = await caches.open(names.find((name) => name.startsWith("roadfile-roads-")));
     const url = (await cache.keys()).find(({ url }) => url.endsWith("?part=0"));
@@ -481,14 +534,37 @@ async function update() {
   await tab.close();
 }
 
-const all = { views, links, trouble, search, offline, update };
+/** Saving an area while the background map does not answer. */
+async function nomap() {
+  console.log("\nnomap");
+  const tab = await openTab(PHONE);
+  // Blocking requests from here would not reach those of the service worker.
+  await tab.send("Page.addScriptToEvaluateOnNewDocument", {
+    source: `const get = window.fetch;
+      window.fetch = (url, options) => String(url).includes("openfreemap")
+        ? new Promise((_, reject) => options?.signal?.addEventListener("abort", () => reject(options.signal.reason)))
+        : get(url, options);`,
+  });
+  await tab.send("Page.navigate", { url: address + query });
+  await tab.until(`${box}.startsWith("Save East")`);
+  await pressSave(tab);
+  const took = await tab.until(`${box}.startsWith("Saved")`, 80_000);
+  check("an area can be saved without the background map", took > 25_000 && took < Infinity, `${(took / 1000).toFixed(0)} s`);
+  await cut(tab, true);
+  await tab.send("Page.reload");
+  await tab.until(ready);
+  await drive(tab, "and its routes work without internet");
+  await tab.close();
+}
+
+const all = { views, links, vehicles, trouble, search, offline, update, nomap };
 try {
   if (only && !all[only]) throw new Error(`There is no part called ${only}.`);
   for (const part of only ? [all[only]] : Object.values(all)) await part();
 } finally {
   chrome.kill();
   await wait(500);
-  rmSync(profile, { recursive: true, force: true });
+  rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
 }
 console.log(failures ? `\n${failures} checks failed` : "\nall checks passed");
 process.exit(failures ? 1 : 0);

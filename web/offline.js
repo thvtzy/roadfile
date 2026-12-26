@@ -10,22 +10,47 @@ const MAP = "https://tiles.openfreemap.org/";
 /** The overview of the background map gets as detailed as this many tiles allow. */
 const MOST_TILES = 200;
 const FARTHEST = 4;
+/** Milliseconds after which saving goes on without the rest of the background map. */
+const MAP_PATIENCE = 30_000;
 const REMEMBERED = "roadfile-region";
 
 /**
  * @param {object} options
- * @param {{ key: string, name: object, roads: string, places: string, view: number[][], extra: number }} options.region
+ * @param {{ key: string, name: object, roads: object, places: string, view: number[][], extra: number }} options.region
+ * @param {string} options.vehicle Each vehicle is saved separately.
  * @param {(bytes: number) => string} options.megabytes
  * @param {(text: string, problem?: boolean) => void} options.say
  */
-export function createOffline({ region, megabytes, say }) {
+export function createOffline({ region, vehicle, megabytes, say }) {
+  if (!("serviceWorker" in navigator) || !("caches" in window)) return { opened() {}, use() {} };
+  const areas = {};
+  const area = (kind) => (areas[kind] ??= createArea({ region, vehicle: kind, megabytes, say, isShown: () => kind === vehicle }));
+  area(vehicle).draw();
+  return {
+    /** Tells how big a road file is, once that is known. */
+    opened(kind, bytes) {
+      area(kind).opened(bytes);
+    },
+    /** Shows what is saved for another vehicle. */
+    use(kind) {
+      vehicle = kind;
+      area(kind).draw();
+    },
+  };
+}
+
+function createArea({ region, vehicle, megabytes, say, isShown }) {
   const box = document.getElementById("offline");
-  if (!("serviceWorker" in navigator) || !("caches" in window)) return { opened() {} };
-  const road = new URL(region.roads, document.baseURI).href;
+  const kinds = Object.keys(region.roads);
+  const road = new URL(region.roads[vehicle], document.baseURI).href;
   const places = new URL(region.places, document.baseURI).href;
-  const start = `roadfile-roads-${region.key}-`;
+  const startOf = (kind) => `roadfile-roads-${kind === kinds[0] ? "" : `${kind}-`}${region.key}-`;
+  const start = startOf(vehicle);
+  const place = region.name[language] + (kinds.length > 1 ? ` (${strings.vehicles[vehicle].toLowerCase()})` : "");
   let size;
   let saving;
+  let progress = 0;
+  let words;
   let outdated = false;
 
   const mine = async () => (await caches.keys()).filter((name) => name.startsWith(start));
@@ -42,22 +67,31 @@ export function createOffline({ region, megabytes, say }) {
   }
 
   async function draw() {
-    if (saving) return;
+    if (saving) return showProgress();
     const { complete, share } = await state();
-    if (saving) return;
+    if (saving || !isShown()) return;
     const remove = [strings.remove, removeArea];
     if (complete) show(outdated ? strings.outdated : strings.saved, ...(outdated ? [[strings.renew, save]] : []), remove);
     else if (!size) box.hidden = true;
     else if (share) show(fillIn(strings.halfSaved, { share: percent(share) }), [strings.resume, save], remove);
-    else show("", [fillIn(strings.save, { place: region.name[language], size: megabytes(size + region.extra) }), save]);
+    else show("", [fillIn(strings.save, { place, size: megabytes(size + region.extra) }), save]);
     box.classList.toggle("saved", !!complete && !outdated);
+  }
+
+  function showProgress(share = progress) {
+    progress = share;
+    if (!isShown()) return;
+    const text = fillIn(strings.saving, { share: percent(share) });
+    if (words?.isConnected) return void (words.textContent = text);
+    box.classList.remove("saved");
+    words = show(text, [strings.stop, () => saving.abort()]);
   }
 
   function show(text, ...buttons) {
     const focused = box.contains(document.activeElement);
-    const words = Object.assign(document.createElement("span"), { textContent: text });
+    const line = Object.assign(document.createElement("span"), { textContent: text });
     box.replaceChildren(
-      ...(text ? [words] : []),
+      ...(text ? [line] : []),
       ...buttons.map(([textContent, act]) => {
         const button = Object.assign(document.createElement("button"), { type: "button", textContent });
         button.addEventListener("click", act);
@@ -66,21 +100,20 @@ export function createOffline({ region, megabytes, say }) {
     );
     box.hidden = false;
     if (focused) box.querySelector("button")?.focus();
-    return words;
+    return line;
   }
 
   async function save() {
     if (saving) return;
     const stop = (saving = new AbortController());
     say("");
-    box.classList.remove("saved");
-    const words = show(fillIn(strings.saving, { share: percent(0) }), [strings.stop, () => stop.abort()]);
+    showProgress(0);
     // Asks the browser not to clear this when space runs low. It works without, so do not wait.
     navigator.storage?.persist?.().catch(() => {});
     try {
       await preparePage();
-      await saveArea(stop.signal, (share) => (words.textContent = fillIn(strings.saving, { share: percent(share) })));
-      remember(region.key);
+      await saveArea(stop.signal, showProgress);
+      remember(region.key, vehicle);
       // The page still holds parts of the old file.
       if (outdated) return location.reload();
     } catch (error) {
@@ -163,7 +196,10 @@ export function createOffline({ region, megabytes, say }) {
 
   async function removeArea() {
     for (const name of await mine()) await caches.delete(name);
-    remember(undefined, region.key);
+    const names = await caches.keys();
+    const other = kinds.find((kind) => names.some((name) => name.startsWith(startOf(kind))));
+    if (other) remember(region.key, other);
+    else forget(region.key);
     await tidy();
     if (outdated) return location.reload();
     await draw();
@@ -193,12 +229,11 @@ export function createOffline({ region, megabytes, say }) {
   }
 
   const quietly = (promise) => promise.catch((error) => console.warn(error));
-  quietly(draw());
   // Everything the visitor waits for goes first.
   setTimeout(() => navigator.onLine && !saving && quietly(look()), 8_000);
 
   return {
-    /** Tells how big the road file is, once that is known. */
+    draw: () => quietly(draw()),
     opened(bytes) {
       size = bytes;
       quietly(draw());
@@ -208,13 +243,20 @@ export function createOffline({ region, megabytes, say }) {
 
 const percent = (share) => share.toLocaleString(language, { style: "percent" });
 
-/** Remembers which area to open when the address does not say. regions.js reads this. */
-function remember(key, only) {
+/** Remembers what to open when the address does not say. regions.js reads this. */
+function remember(key, vehicle) {
   try {
-    if (key) localStorage.setItem(REMEMBERED, key);
-    else if (localStorage.getItem(REMEMBERED) === only) localStorage.removeItem(REMEMBERED);
+    localStorage.setItem(REMEMBERED, `${key}/${vehicle}`);
   } catch {
     // Then people have to choose the area themselves.
+  }
+}
+
+function forget(key) {
+  try {
+    if (localStorage.getItem(REMEMBERED)?.split("/")[0] === key) localStorage.removeItem(REMEMBERED);
+  } catch {
+    // Then nothing was remembered either.
   }
 }
 
@@ -245,11 +287,15 @@ function refresh(worker) {
   });
 }
 
-/** Saves an overview of the background map. Routes work without it, so parts of it may fail. */
+/** Saves an overview of the background map. Routes work without it, so parts of it may fail or take too long. */
 async function saveMap(view, signal) {
+  const limit = new AbortController();
+  const cancel = () => limit.abort(signal.reason);
+  signal.addEventListener("abort", cancel);
+  const timer = setTimeout(() => limit.abort(new Error("The background map took too long.")), MAP_PATIENCE);
   const cache = await caches.open("roadfile-map");
   const get = async (url, key = url) => {
-    const bytes = await load(url, { signal });
+    const bytes = await load(url, { signal: limit.signal });
     await cache.put(key, new Response(bytes));
     return bytes;
   };
@@ -276,7 +322,7 @@ async function saveMap(view, signal) {
     }
     const work = async () => {
       for (let next; (next = wanted.shift()); ) {
-        signal.throwIfAborted();
+        limit.signal.throwIfAborted();
         await get(...next).catch((error) => console.warn(error));
       }
     };
@@ -284,6 +330,9 @@ async function saveMap(view, signal) {
   } catch (error) {
     if (signal.aborted) throw error;
     console.warn(error);
+  } finally {
+    clearTimeout(timer);
+    signal.removeEventListener("abort", cancel);
   }
 }
 

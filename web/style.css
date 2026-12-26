@@ -223,16 +223,38 @@ header {
 }
 
 #areas {
+  margin-left: auto;
+}
+
+#areas,
+#vehicles {
   display: flex;
   gap: 2px;
-  margin-left: auto;
   padding: 2px;
   font-size: 0.8125rem;
   background: var(--press);
   border-radius: 8px;
 }
 
-#areas a {
+#vehicles {
+  width: fit-content;
+  margin-top: 14px;
+}
+
+.summary #vehicles {
+  margin: 0;
+}
+
+#ends:has(+ #vehicles[hidden]) {
+  grid-column: 1 / -1;
+}
+
+.summary .tools {
+  justify-self: end;
+}
+
+#areas a,
+#vehicles button {
   padding: 5px 9px;
   color: var(--quiet);
   text-decoration: none;
@@ -240,11 +262,23 @@ header {
   border-radius: 6px;
 }
 
-#areas a:hover {
+#vehicles button {
+  padding: 7px 14px;
+  background: none;
+  border: 0;
+}
+
+.summary #vehicles button {
+  padding: 5px 10px;
+}
+
+#areas a:hover,
+#vehicles button:hover {
   color: var(--ink);
 }
 
-#areas a[aria-current] {
+#areas a[aria-current],
+#vehicles button[aria-pressed="true"] {
   color: var(--ink);
   font-weight: 600;
   background: var(--ground);
@@ -409,7 +443,7 @@ button svg {
 }
 
 /* Suggestions take the place of the examples. */
-#panel.listing :is(#explain, .examples, #offline, #file) {
+#panel.listing :is(#explain, #vehicles, .examples, #offline, #file) {
   display: none;
 }
 
@@ -543,11 +577,10 @@ button svg {
 }
 
 .summary {
-  display: flex;
+  display: grid;
   flex: none;
-  flex-wrap: wrap;
+  grid-template-columns: 1fr auto;
   align-items: center;
-  justify-content: space-between;
   gap: 4px 8px;
   padding: 14px var(--side) 10px;
   background: var(--ground);
@@ -585,7 +618,7 @@ button svg {
   display: flex;
   align-items: center;
   gap: 7px;
-  width: 100%;
+  min-width: 0;
   min-height: 1.45em;
   font-size: 0.875rem;
 }

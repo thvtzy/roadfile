@@ -1,7 +1,7 @@
 import { createFields } from "./fields.js";
 import { repaint } from "./look.js";
 import { createOffline } from "./offline.js";
-import { example, region, regions } from "./regions.js";
+import { example, firstVehicle, region, regions, showInAddress } from "./regions.js";
 import { NoRoute, RoadFile } from "./roadfile.js";
 import { Squares } from "./squares.js";
 import { language, parts, say as fillIn, strings } from "./strings.js";
@@ -21,6 +21,9 @@ const places = [null, null];
 /** What people chose them by, if it was a name. */
 const labels = [null, null];
 const squares = new Squares($("squares"));
+/** The open road file of each vehicle. */
+const files = {};
+let vehicle = firstVehicle;
 let roads;
 let route;
 let current;
@@ -183,9 +186,12 @@ function show(state) {
   $("intro").hidden = state === "route";
   $("result").hidden = state !== "route";
   // The picture of the file belongs to whichever part is on show.
-  if (state === "route") $("legs").before($("file"));
-  else {
+  if (state === "route") {
+    $("legs").before($("file"));
+    $("ends").after($("vehicles"));
+  } else {
     $("intro").append($("file"));
+    document.querySelector(".fields").before($("vehicles"));
     if (roads) tellFile(strings.soFar, roads.bytes);
   }
 }
@@ -227,8 +233,9 @@ async function update({ keepView = false } = {}) {
   squares.settle();
   let framed = keepView;
   try {
-    await open();
-    const found = await roads.route(from, to, {
+    const file = await open();
+    mine.signal.throwIfAborted();
+    const found = await file.route(from, to, {
       signal: mine.signal,
       onLine(line) {
         if (mine.signal.aborted) return;
@@ -467,6 +474,17 @@ function write() {
     $(id).title = strings[id];
     $(id).setAttribute("aria-label", strings[id]);
   }
+  const kinds = Object.keys(region.roads);
+  $("vehicles").hidden = kinds.length < 2;
+  $("vehicles").setAttribute("aria-label", strings.vehicle);
+  $("vehicles").replaceChildren(
+    ...kinds.map((kind) => {
+      const button = Object.assign(document.createElement("button"), { type: "button", value: kind, textContent: strings.vehicles[kind] });
+      button.addEventListener("click", () => drive(kind));
+      return button;
+    }),
+  );
+  markVehicle();
   const credit = link("https://www.openstreetmap.org/copyright", strings.contributors);
   $("note").replaceChildren(strings.note, " ", ...parts(strings.source, { link: credit }), " ", link("https://github.com/thvtzy/roadfile", strings.code));
   $("examples").replaceChildren(
@@ -507,16 +525,56 @@ function shared() {
 }
 
 /** Opens the road file. After a failure, the next route tries again. */
-let opening;
 function open() {
-  opening ??= RoadFile.open(region.roads, { onRead: (file, start, length) => squares.add(start, length, file.size) }).then(
-    (file) => (roads = file),
+  const mine = vehicle;
+  files[mine] ??= RoadFile.open(region.roads[mine], { onRead: (file, start, length) => squares.add(mine, start, length, file.size) }).then(
+    (file) => {
+      if (mine === vehicle) roads = file;
+      offline.opened(mine, file.size);
+      return file;
+    },
     (error) => {
-      opening = undefined;
+      delete files[mine];
       throw new Error(fillIn(strings.notOpened, { why: error.message.replace(/\.?$/, ".") }));
     },
   );
-  return opening;
+  return files[mine];
+}
+
+/** Opens the road file while nobody waits for a route yet. */
+async function prepare() {
+  const mine = vehicle;
+  // A route may have been chosen meanwhile. It then says everything itself.
+  const late = () => mine !== vehicle || (places[0] && places[1]);
+  say(strings.opening);
+  try {
+    roads = await open();
+  } catch (error) {
+    if (late()) return;
+    show("choose");
+    return say(error.message, true);
+  }
+  squares.settle();
+  if (late()) return;
+  show("choose");
+  say(places[0] ? fillIn(strings.next, pressing) : "");
+}
+
+/** Changes the vehicle and keeps the places. */
+function drive(kind) {
+  if (kind === vehicle) return;
+  vehicle = kind;
+  roads = undefined;
+  showInAddress("by", kind);
+  squares.show(kind);
+  offline.use(kind);
+  markVehicle();
+  if (places[0] && places[1]) update({ keepView: true });
+  else prepare();
+}
+
+function markVehicle() {
+  for (const button of $("vehicles").children) button.setAttribute("aria-pressed", button.value === vehicle);
 }
 
 const fields = createFields({
@@ -534,27 +592,14 @@ const fields = createFields({
   },
 });
 
-const offline = createOffline({ region, megabytes, say });
+const offline = createOffline({ region, vehicle, megabytes, say });
 
 write();
-say(strings.opening);
+squares.show(vehicle);
 addMap();
-open().then(
-  () => {
-    squares.settle();
-    offline.opened(roads.size);
-    if (places[0] || places[1]) return;
-    const pair = shared();
-    if (pair) return go(...pair);
-    show("choose");
-    say("");
-  },
-  (error) => {
-    if (places[0] && places[1]) return;
-    show("choose");
-    say(error.message, true);
-  },
-);
+const pair = shared();
+if (pair) go(...pair);
+else prepare();
 // Somebody may paste another link into the same tab.
 addEventListener("hashchange", () => {
   const pair = shared();

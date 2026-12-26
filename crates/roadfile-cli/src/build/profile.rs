@@ -1,6 +1,7 @@
-//! Which ways a car may use, how fast, and what the nodes on them cost.
+//! Which ways a car or a motorcycle may use, how fast, and what the nodes on them cost.
 //!
-//! A port of OSRM's `car.lua` (v26.11.0), so that routes can be compared with those of OSRM.
+//! For cars this is a port of OSRM's `car.lua` (v26.11.0), so that routes can be compared with
+//! those of OSRM. Motorcycles differ only where [`Vehicle`] is asked.
 
 pub type Tags<'a> = [(&'a str, &'a str)];
 
@@ -42,11 +43,50 @@ pub struct Way {
     pub can_snap: bool,
 }
 
-/// Keys that say who may use a road, the most specific one first.
-const ACCESS_KEYS: &[&str] = &["motorcar", "motor_vehicle", "vehicle", "access"];
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Vehicle {
+    Car,
+    Motorcycle,
+}
+
+impl Vehicle {
+    /// What OpenStreetMap calls it in keys such as "oneway:motorcar".
+    pub fn key(self) -> &'static str {
+        match self {
+            Vehicle::Car => "motorcar",
+            Vehicle::Motorcycle => "motorcycle",
+        }
+    }
+
+    /// Keys that say who may use a road, the most specific one first.
+    pub fn access_keys(self) -> [&'static str; 4] {
+        [self.key(), "motor_vehicle", "vehicle", "access"]
+    }
+}
+
+/// What a road file is made for.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub struct Rules {
+    pub vehicle: Vehicle,
+    pub speeds: Speeds,
+}
+
+impl Rules {
+    /// Indonesian toll roads are closed to motorcycles by law, but not every part of them says
+    /// so in OpenStreetMap. The few with a lane for motorcycles do say that.
+    fn is_closed_toll_road(self, tags: &Tags) -> bool {
+        self.vehicle == Vehicle::Motorcycle
+            && self.speeds == Speeds::Indonesia
+            && (is_in(&["motorway", "motorway_link"], get(tags, "highway"))
+                || get(tags, "toll") == Some("yes"))
+            && !is_in(ALLOWED, get(tags, "motorcycle"))
+    }
+}
+
 const ALLOWED: &[&str] = &[
     "yes",
     "motorcar",
+    "motorcycle",
     "motor_vehicle",
     "vehicle",
     "permissive",
@@ -132,7 +172,10 @@ const PASSABLE_BARRIERS: &[&str] = &[
     "arch",
 ];
 
-/// Speed on ways that have no usual speed but are explicitly open to cars.
+/// Things on a road that stop cars, but have room for a motorcycle.
+const MOTORCYCLE_GAPS: &[&str] = &["bollard", "block"];
+
+/// Speed on ways that have no usual speed but are explicitly open to the vehicle.
 const OPENED_SPEED: f32 = 10.;
 /// Speed of ferries, and of bridges that open for ships, when no duration is given.
 const FERRY_SPEED: f32 = 5.;
@@ -400,23 +443,28 @@ fn is_closed(tags: &Tags) -> bool {
         || is("service", "emergency_access")
 }
 
-/// Whether a limit on height, width, length or weight keeps out a normal car.
-fn is_too_small(tags: &Tags, direction: usize) -> bool {
+/// Whether a limit on height, width, length or weight keeps out a normal car or motorcycle.
+fn is_too_small(tags: &Tags, vehicle: Vehicle, direction: usize) -> bool {
+    let (tallest, widest, longest, heaviest) = match vehicle {
+        Vehicle::Car => (2., 1.9, 4.8, 2000.),
+        Vehicle::Motorcycle => (1.7, 0.8, 2.2, 300.),
+    };
     let limit = |keys: &[&str], parse: fn(&str) -> Option<f64>| {
         get_directed(tags, keys, direction).and_then(parse)
     };
     let widths = ["maxwidth:physical", "maxwidth", "width", "est_width"];
-    limit(&["maxheight:physical", "maxheight"], height).is_some_and(|x| x < 2.)
-        || limit(&widths, metres).is_some_and(|x| x <= 1.9)
-        || limit(&["maxlength"], metres).is_some_and(|x| x < 4.8)
-        || limit(&["maxweightrating", "maxweight"], kilograms).is_some_and(|x| x < 2000.)
+    limit(&["maxheight:physical", "maxheight"], height).is_some_and(|x| x < tallest)
+        || limit(&widths, metres).is_some_and(|x| x <= widest)
+        || limit(&["maxlength"], metres).is_some_and(|x| x < longest)
+        || limit(&["maxweightrating", "maxweight"], kilograms).is_some_and(|x| x < heaviest)
 }
 
 /// See [`Direction::rate`].
-fn rates(tags: &Tags, both_open: bool, oneway: Option<&str>) -> [f32; 2] {
+fn rates(tags: &Tags, rules: Rules, both_open: bool, oneway: Option<&str>) -> [f32; 2] {
     let is = |key: &str, value: &str| get(tags, key) == Some(value);
     let mut narrowness = 1f32;
-    if both_open {
+    // Motorcycles can pass each other on any road.
+    if both_open && rules.vehicle == Vehicle::Car {
         if is("lane_markings", "no") {
             narrowness = 0.75
         }
@@ -429,7 +477,14 @@ fn rates(tags: &Tags, both_open: bool, oneway: Option<&str>) -> [f32; 2] {
         }
         let lanes = get(tags, "lanes").unwrap_or("");
         let digits: String = lanes.chars().take_while(|c| c.is_ascii_digit()).collect();
-        if digits.parse::<u32>().is_ok_and(|lanes| lanes <= 1) {
+        // In Indonesia, "1" on a main road means one lane for each direction: even the national
+        // road from Samarinda to Bontang has it.
+        let is_per_direction = rules.speeds == Speeds::Indonesia
+            && is_in(
+                &["trunk", "primary", "secondary", "tertiary"],
+                get(tags, "highway"),
+            );
+        if !is_per_direction && digits.parse::<u32>().is_ok_and(|lanes| lanes <= 1) {
             narrowness = 0.5
         }
     }
@@ -459,21 +514,25 @@ fn rates(tags: &Tags, both_open: bool, oneway: Option<&str>) -> [f32; 2] {
     ]
 }
 
-/// What the tags of a way mean for a car. None when no car can use it.
-pub fn way(tags: &Tags, speeds: Speeds) -> Option<Way> {
+/// What the tags of a way mean for a vehicle. None when it cannot be used.
+pub fn way(tags: &Tags, rules: Rules) -> Option<Way> {
+    let Rules { vehicle, speeds } = rules;
     let is = |key: &str, value: &str| get(tags, key) == Some(value);
     let highway = get(tags, "highway").unwrap_or("");
     let route = get(tags, "route").unwrap_or("");
     if (highway.is_empty() && route.is_empty()) || is_closed(tags) {
         return None;
     }
+    if rules.is_closed_toll_road(tags) {
+        return None;
+    }
 
-    let access = [0, 1].map(|d| most_open(get_directed(tags, ACCESS_KEYS, d)));
+    let access = [0, 1].map(|d| most_open(get_directed(tags, &vehicle.access_keys(), d)));
     let mut local_access =
         access.map(|value| LOCAL_ACCESS_HIGHWAYS.contains(&highway) && is_in(LOCAL_ACCESS, value));
     let mut open = [0, 1].map(|d| {
         let forbidden = is_in(FORBIDDEN, access[d]) && !local_access[d];
-        !forbidden && !is_too_small(tags, d)
+        !forbidden && !is_too_small(tags, vehicle, d)
     });
     if open == [false; 2] {
         return None;
@@ -483,7 +542,7 @@ pub fn way(tags: &Tags, speeds: Speeds) -> Option<Way> {
     }
 
     let roundabout = is("junction", "roundabout") || is("junction", "circular");
-    let oneway = get(tags, "oneway:motorcar")
+    let oneway = get(tags, &format!("oneway:{}", vehicle.key()))
         .or(get(tags, "oneway:motor_vehicle"))
         .or(get(tags, "oneway:vehicle"))
         .or(get(tags, "oneway"));
@@ -554,7 +613,7 @@ pub fn way(tags: &Tags, speeds: Speeds) -> Option<Way> {
         }
     }
 
-    let rates = rates(tags, open == [true; 2], oneway);
+    let rates = rates(tags, rules, open == [true; 2], oneway);
     let directions = [0, 1].map(|d| Direction {
         open: open[d] && (speed[d] > 0. || duration > 0.),
         speed: speed[d],
@@ -600,7 +659,7 @@ impl Delay {
 /// What a node does to traffic.
 #[derive(Clone, Default, PartialEq, Debug)]
 pub struct Node {
-    /// Cars cannot pass.
+    /// The vehicle cannot pass.
     pub is_barrier: bool,
     pub delays: Vec<Delay>,
 }
@@ -609,16 +668,17 @@ const GATE_TIME: u32 = 600;
 const STOP_TIME: u32 = 20;
 const GIVE_WAY_TIME: u32 = 10;
 
-pub fn node(tags: &Tags) -> Node {
+pub fn node(tags: &Tags, vehicle: Vehicle) -> Node {
     let mut node = Node::default();
     let is = |key: &str, value: &str| get(tags, key) == Some(value);
-    let access = most_open(ACCESS_KEYS.iter().find_map(|key| get(tags, key)));
+    let access = most_open(vehicle.access_keys().iter().find_map(|key| get(tags, key)));
     if access.is_some() {
         node.is_barrier = is_in(FORBIDDEN, access) && !is_in(LOCAL_ACCESS, access)
     } else if let Some(barrier) = get(tags, "barrier") {
         let is_gate = barrier == "gate" || barrier == "lift_gate";
         let is_passable = is_gate
             || PASSABLE_BARRIERS.contains(&barrier)
+            || (vehicle == Vehicle::Motorcycle && MOTORCYCLE_GAPS.contains(&barrier))
             || is("bollard", "rising")
             || is("kerb", "lowered")
             || is("kerb", "flush")
@@ -663,6 +723,19 @@ pub fn node(tags: &Tags) -> Node {
 mod tests {
     use super::*;
 
+    const CAR: Rules = Rules {
+        vehicle: Vehicle::Car,
+        speeds: Speeds::Osrm,
+    };
+    const INDONESIAN_CAR: Rules = Rules {
+        vehicle: Vehicle::Car,
+        speeds: Speeds::Indonesia,
+    };
+    const MOTORCYCLE: Rules = Rules {
+        vehicle: Vehicle::Motorcycle,
+        speeds: Speeds::Indonesia,
+    };
+
     #[test]
     fn reads_units() {
         assert_eq!(first_number("ca. 3,5 m"), Some(3.5));
@@ -687,7 +760,7 @@ mod tests {
     #[test]
     fn oneway_streets() {
         let open = |tags: &Tags| {
-            let way = way(tags, Speeds::Osrm).unwrap();
+            let way = way(tags, CAR).unwrap();
             way.directions.map(|direction| direction.open)
         };
         assert_eq!(open(&[("highway", "primary")]), [true, true]);
@@ -705,31 +778,87 @@ mod tests {
     #[test]
     fn access() {
         let private = [("highway", "service"), ("access", "private")];
-        let way_private = way(&private, Speeds::Osrm).unwrap();
+        let way_private = way(&private, CAR).unwrap();
         assert!(way_private.directions[0].local_access && !way_private.can_snap);
-        assert!(way(&[("highway", "track"), ("access", "private")], Speeds::Osrm).is_none());
-        assert!(way(&[("highway", "footway")], Speeds::Osrm).is_none());
-        assert!(way(&[("highway", "primary"), ("access", "no")], Speeds::Osrm).is_none());
+        assert!(way(&[("highway", "track"), ("access", "private")], CAR).is_none());
+        assert!(way(&[("highway", "footway")], CAR).is_none());
+        assert!(way(&[("highway", "primary"), ("access", "no")], CAR).is_none());
     }
 
     #[test]
     fn signs_only_slow_down_traffic_in_indonesia() {
-        let speed = |limit, speeds| {
+        let speed = |limit, rules| {
             let tags = [("highway", "trunk"), ("maxspeed", limit)];
-            way(&tags, speeds).unwrap().directions[0].speed
+            way(&tags, rules).unwrap().directions[0].speed
         };
-        assert_eq!(speed("80", Speeds::Osrm), 64.);
-        assert_eq!(speed("80", Speeds::Indonesia), 45.);
-        assert_eq!(speed("30", Speeds::Indonesia), 30.);
+        assert_eq!(speed("80", CAR), 64.);
+        assert_eq!(speed("80", INDONESIAN_CAR), 45.);
+        assert_eq!(speed("30", INDONESIAN_CAR), 30.);
     }
 
     #[test]
     fn nodes() {
-        assert!(node(&[("barrier", "bollard")]).is_barrier);
-        assert!(!node(&[("barrier", "bollard"), ("access", "yes")]).is_barrier);
-        let gate = node(&[("barrier", "gate")]);
+        assert!(node(&[("barrier", "bollard")], Vehicle::Car).is_barrier);
+        assert!(!node(&[("barrier", "bollard"), ("access", "yes")], Vehicle::Car).is_barrier);
+        let gate = node(&[("barrier", "gate")], Vehicle::Car);
         assert!(!gate.is_barrier && gate.delays[0].time == 600);
-        let stop = node(&[("highway", "stop"), ("direction", "backward")]);
+        let stop = node(
+            &[("highway", "stop"), ("direction", "backward")],
+            Vehicle::Car,
+        );
         assert!(!stop.delays[0].applies_to(0) && stop.delays[0].applies_to(1));
+    }
+
+    #[test]
+    fn main_roads_with_one_lane_are_not_narrow_in_indonesia() {
+        let rate = |highway, rules| {
+            let tags = [("highway", highway), ("lanes", "1")];
+            way(&tags, rules).unwrap().directions[0].rate
+        };
+        assert_eq!(rate("trunk", CAR), 0.5);
+        assert_eq!(rate("trunk", INDONESIAN_CAR), 1.);
+        assert_eq!(rate("residential", INDONESIAN_CAR), 0.5);
+    }
+
+    #[test]
+    fn motorcycles_stay_off_toll_roads_in_indonesia() {
+        let toll = [("highway", "motorway"), ("motor_vehicle", "yes")];
+        assert!(way(&toll, INDONESIAN_CAR).is_some());
+        assert!(way(&toll, MOTORCYCLE).is_none());
+        assert!(way(&[("highway", "motorway_link")], MOTORCYCLE).is_none());
+        assert!(way(&[("highway", "trunk"), ("toll", "yes")], MOTORCYCLE).is_none());
+        let with_lane = [("highway", "motorway"), ("motorcycle", "designated")];
+        assert!(way(&with_lane, MOTORCYCLE).is_some());
+        let elsewhere = Rules {
+            speeds: Speeds::Osrm,
+            ..MOTORCYCLE
+        };
+        assert!(way(&toll, elsewhere).is_some());
+    }
+
+    #[test]
+    fn motorcycles_have_tags_of_their_own() {
+        let alley = [
+            ("highway", "living_street"),
+            ("motorcar", "no"),
+            ("width", "1.5"),
+        ];
+        assert!(way(&alley, INDONESIAN_CAR).is_none());
+        assert_eq!(way(&alley, MOTORCYCLE).unwrap().directions[0].rate, 1.);
+        let no_motorcycles = [("highway", "residential"), ("motorcycle", "no")];
+        assert!(way(&no_motorcycles, INDONESIAN_CAR).is_some());
+        assert!(way(&no_motorcycles, MOTORCYCLE).is_none());
+        let against = [
+            ("highway", "residential"),
+            ("oneway", "yes"),
+            ("oneway:motorcycle", "no"),
+        ];
+        assert!(way(&against, MOTORCYCLE).unwrap().directions[1].open);
+        let path = [("highway", "path"), ("motorcycle", "yes")];
+        assert!(way(&path, MOTORCYCLE).is_some() && way(&path, INDONESIAN_CAR).is_none());
+        assert!(way(&[("highway", "path")], MOTORCYCLE).is_none());
+        assert!(!node(&[("barrier", "bollard")], Vehicle::Motorcycle).is_barrier);
+        let closed = [("barrier", "gate"), ("motorcycle", "no")];
+        assert!(node(&closed, Vehicle::Motorcycle).is_barrier);
     }
 }

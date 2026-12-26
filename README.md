@@ -8,11 +8,11 @@
 
 | | Portugal | East Kalimantan |
 |---|---|---|
-| Road file | 104.5 MB | 14.5 MB |
-| Read for one route (median) | 0.39 MB | 0.30 MB |
-| HTTP requests for one route | median 27, worst 39 of 16,000 | median 19, worst 33 of 4,800 |
+| Road file | 104.5 MB | 14.4 MB for cars, 14.6 MB for motorbikes |
+| Read for one route (median) | 0.39 MB | 0.29 MB |
+| HTTP requests for one route | median 27, worst 39 of 16,000 | median 19, worst 31 of 2,000 |
 | Route with directions, 100 ms per request | median 0.84 s | median 0.65 s |
-| Route with directions, 300 ms per request | median 2.0 s | median 1.5 s |
+| Route with directions, 300 ms per request | median 2.0 s | median 1.8 s |
 | Browser code | 84 KB gzipped, plus the map library | same |
 
 The times were measured in Chrome against a local server that adds the delay to every request, with an empty cache for each route. They do not include setting up the connection. There were 40 fixed routes per area ([`bench/pairs.json`](bench/pairs.json)); in East Kalimantan 4 of them have no road between the two places on the map, and the times are for the other 36.
@@ -36,11 +36,13 @@ The reader does no input or output itself, so the same Rust code runs in the bro
 - **The shipped file:** against OSRM's standard car profile, the median difference is 0.23%. In 0.34% of routes it is more than 5%, mostly because turn costs are simplified to keep the file small.
 - **Directions:** compared with OSRM's steps on 248 routes, roundabouts and motorway exits match in about 97% of cases, clear turns in 89% and forks in 60%.
 
-Travel times assume free-flowing traffic at usual speeds. Portugal uses OSRM's speed table. Indonesia uses its own table ([`profile.rs`](crates/roadfile-cli/src/build/profile.rs)), based on the average 2.15 hours per 100 km that the Ministry of Public Works reports for national roads. Speeds on smaller roads there are estimates.
+Travel times assume free-flowing traffic at usual speeds. Portugal uses OSRM's speed table. Indonesia uses its own table ([`profile.rs`](crates/roadfile-cli/src/build/profile.rs)), based on the average 2.15 hours per 100 km that the Ministry of Public Works reports for national roads. Speeds on smaller roads there are estimates, and motorbikes use the same table.
+
+**Motorbikes** have a road file of their own, because Indonesian toll roads are closed to them. From Balikpapan to Samarinda that means 121 km on the old road instead of 110 km on the toll road. Alleys and paths count only where OpenStreetMap says that motorbikes may use them.
 
 ## Without internet
 
-People can save an area on their device with one button: 18 MB for East Kalimantan, 115 MB for Portugal. After that the page opens, finds places and works out routes there without any connection. An interrupted download continues where it stopped.
+People can save an area on their device with one button: 18 MB for East Kalimantan by car or by motorbike, 115 MB for Portugal. After that the page opens, finds places and works out routes there without any connection. An interrupted download continues where it stopped.
 
 The saved background map is only an overview with towns and main roads. Smaller streets show up where the map was looked at before, but routes and directions always cover every street. Visitors who do not press the button get no service worker, and nothing is stored on their device. Browsers may clear saved data when space runs low. The code is in [`web/offline.js`](web/offline.js) and [`web/sw.js`](web/sw.js).
 
@@ -59,7 +61,7 @@ Both do much more than RoadFile, including walking, cycling and reachable areas,
 
 ## Limits
 
-- Cars only, at usual speeds. There is no traffic, no road works, no avoiding tolls and no voice guidance. **Do not rely on it in an emergency.**
+- Cars and motorbikes only, at usual speeds. There is no traffic, no road works, no choice to avoid tolls by car and no voice guidance. **Do not rely on it in an emergency.**
 - The routes are only as good as [OpenStreetMap](https://www.openstreetmap.org)'s data, and missing roads are missing.
 - A new map means a new file, and visitors read whole blocks of it.
 - Portugal is the largest area tried so far. Git on GitHub rejects files over 100 MiB, so this demo keeps its road files in a [release](https://github.com/thvtzy/roadfile/releases/tag/data) and copies them to GitHub Pages, where a whole site may take up 1 GB.
@@ -89,6 +91,7 @@ You need [Rust](https://rustup.rs) and an extract, for example from [Geofabrik](
 ```sh
 cargo run --release -p roadfile-cli --bin roadfile -- build portugal-latest.osm.pbf portugal.road
 cargo run --release -p roadfile-cli --bin roadfile -- build east-kalimantan.osm.pbf east-kalimantan.road --drive left --speeds indonesia
+cargo run --release -p roadfile-cli --bin roadfile -- build east-kalimantan.osm.pbf east-kalimantan-motorcycle.road --drive left --speeds indonesia --vehicle motorcycle
 ```
 
 Portugal takes about two minutes and 1.6 GB of memory.

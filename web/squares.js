@@ -5,9 +5,9 @@ const STEP = SQUARE + 1;
 
 export class Squares {
   #canvas;
-  #size = 0;
-  /** [first byte, byte after the last, read for the current route?] */
-  #reads = [];
+  /** Per file: its size, and its reads as [first byte, byte after the last, read for the current route?]. */
+  #files = {};
+  #shown = "";
   #waiting = false;
 
   /** @param {HTMLCanvasElement} canvas Its CSS size decides how many squares there are. */
@@ -19,18 +19,29 @@ export class Squares {
   /** Bytes per square, or 0 while that is unknown. */
   get each() {
     const { columns, rows } = this.#grid();
-    return columns * rows ? this.#size / (columns * rows) : 0;
+    return columns * rows ? this.#file(this.#shown).size / (columns * rows) : 0;
   }
 
-  add(start, length, size) {
-    this.#size = size;
-    this.#reads.push([start, start + length, true]);
+  #file(name) {
+    return (this.#files[name] ??= { size: 0, reads: [] });
+  }
+
+  add(name, start, length, size) {
+    const file = this.#file(name);
+    file.size = size;
+    file.reads.push([start, start + length, true]);
+    this.draw();
+  }
+
+  /** Changes which file is drawn. */
+  show(name) {
+    this.#shown = name;
     this.draw();
   }
 
   /** Everything read until now belongs to the past. */
   settle() {
-    for (const read of this.#reads) read[2] = false;
+    for (const { reads } of Object.values(this.#files)) for (const read of reads) read[2] = false;
     this.draw();
   }
 
@@ -53,10 +64,11 @@ export class Squares {
     const count = columns * rows;
     if (!count) return;
     const state = new Uint8Array(count);
-    if (this.#size) {
-      for (const [start, end, now] of this.#reads) {
-        const last = Math.min(count - 1, Math.floor(((end - 1) / this.#size) * count));
-        for (let i = Math.floor((start / this.#size) * count); i <= last; i++) state[i] = Math.max(state[i], now ? 2 : 1);
+    const { size, reads } = this.#file(this.#shown);
+    if (size) {
+      for (const [start, end, now] of reads) {
+        const last = Math.min(count - 1, Math.floor(((end - 1) / size) * count));
+        for (let i = Math.floor((start / size) * count); i <= last; i++) state[i] = Math.max(state[i], now ? 2 : 1);
       }
     }
     const scale = devicePixelRatio || 1;

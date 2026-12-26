@@ -1,6 +1,6 @@
 //! Builds a road file from an OpenStreetMap extract. The steps, in this order:
 //!
-//! - [`osm`] and [`profile`] read the ways that cars can use.
+//! - [`osm`] and [`profile`] read the ways that the vehicle can use.
 //! - [`streets`] cuts them at junctions, and [`turns`] adds turn costs and restrictions. The
 //!   result is a [`graph`].
 //! - [`network`] leaves out what no route can use.
@@ -33,7 +33,7 @@ use layout::Layout;
 use network::Network;
 use numbering::Numbering;
 use osm::Extract;
-use profile::Speeds;
+use profile::{Rules, Speeds, Vehicle};
 use roadfile::fmt::rss_mb;
 use stats::Stats;
 use std::path::Path;
@@ -45,6 +45,8 @@ Makes a road file from an OpenStreetMap extract.
 usage: roadfile build <extract.osm.pbf> <out.road> [options]
 
   --drive right|left         side of the road that traffic keeps to (default right)
+  --vehicle car|motorcycle   who the routes are for (default car). A file is for one of them.
+                             With --speeds indonesia, motorcycles stay off toll roads
   --speeds osrm|indonesia    usual speeds: those of OSRM's car profile, which fit Europe, or
                              slower ones for Indonesia (default osrm)
   --threads N                threads to use where possible (default 6)
@@ -62,7 +64,7 @@ struct Options<'a> {
     extract: &'a str,
     out: &'a str,
     keep_left: bool,
-    speeds: Speeds,
+    rules: Rules,
     threads: usize,
     checks: usize,
     with_turn_costs: bool,
@@ -79,17 +81,23 @@ struct Plan {
 }
 
 pub fn run(words: &[String]) -> Result<(), Failure> {
-    let options = ["--drive", "--speeds", "--threads", "--checks"];
+    let options = ["--drive", "--vehicle", "--speeds", "--threads", "--checks"];
     let args = Args::parse(words, &options, &["--no-turn-costs"])?;
     let [extract, out] = args.positions(["<extract.osm.pbf>", "<out.road>"])?;
     let options = Options {
         extract,
         out,
         keep_left: args.choice("--drive", &[("right", false), ("left", true)])?,
-        speeds: args.choice(
-            "--speeds",
-            &[("osrm", Speeds::Osrm), ("indonesia", Speeds::Indonesia)],
-        )?,
+        rules: Rules {
+            vehicle: args.choice(
+                "--vehicle",
+                &[("car", Vehicle::Car), ("motorcycle", Vehicle::Motorcycle)],
+            )?,
+            speeds: args.choice(
+                "--speeds",
+                &[("osrm", Speeds::Osrm), ("indonesia", Speeds::Indonesia)],
+            )?,
+        },
         threads: args.number("--threads", 6)?,
         checks: args.number("--checks", 0)?,
         with_turn_costs: !args.has("--no-turn-costs"),
@@ -116,7 +124,7 @@ fn build(options: &Options) -> Result<(), Failure> {
     };
     let mut stats = Stats::default();
 
-    let mut extract = Extract::read(options.extract, options.speeds, options.with_turn_costs)
+    let mut extract = Extract::read(options.extract, options.rules, options.with_turn_costs)
         .map_err(|e| Failure::Other(format!("{}: {e}", options.extract)))?;
     stats.report(
         "restrictions through a way (ignored)",
@@ -132,7 +140,7 @@ fn build(options: &Options) -> Result<(), Failure> {
 
     let network = Network::new(graph, &mut stats);
     if network.states.is_empty() {
-        let message = format!("{} has no roads for cars", options.extract);
+        let message = format!("{} has no roads for this vehicle", options.extract);
         return Err(Failure::Other(message));
     }
     let steps = network.steps();
