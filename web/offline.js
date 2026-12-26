@@ -178,13 +178,17 @@ function createArea({ region, vehicle, megabytes, say, isShown }) {
       await Promise.allSettled(works);
       throw error;
     }
-    const names = await load(`${places}?fresh`, { cache: "no-store", signal });
-    await cache.put(places, new Response(names, { headers: { "Content-Type": "text/plain; charset=utf-8" } }));
+    await savePlaces(cache, signal);
     await saveMap(region.view, signal);
     signal.throwIfAborted();
     // This makes it count, so it comes last.
     await cache.put(`${road}?info`, Response.json({ size, part: PART }));
     for (const old of await mine()) if (old !== name) await caches.delete(old);
+  }
+
+  async function savePlaces(cache, signal) {
+    const names = await load(`${places}?fresh`, { cache: "no-cache", signal });
+    await cache.put(places, new Response(names, { headers: { "Content-Type": "text/plain; charset=utf-8" } }));
   }
 
   async function clean() {
@@ -213,12 +217,13 @@ function createArea({ region, vehicle, megabytes, say, isShown }) {
     await (await navigator.serviceWorker.getRegistration())?.unregister();
   }
 
-  /** Looks for a newer road file, and a newer version of the page for the next visit. */
+  /** Looks for a newer road file, and fetches newer versions of the page and the names for the next visit. */
   async function look() {
     const { complete } = await state();
     if (!complete) return;
     const registration = await navigator.serviceWorker.getRegistration();
     if (registration?.active) await refresh(registration.active);
+    await savePlaces(complete);
     const info = await (await complete.match(`${road}?info`)).json();
     const saved = new Uint8Array(await (await complete.match(`${road}?part=0`)).arrayBuffer());
     let total;

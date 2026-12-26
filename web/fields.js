@@ -11,14 +11,17 @@ const $ = (id) => document.getElementById(id);
  * @param {(index: number, point: [number, number], name: string) => void} options.onPick
  * @param {(text: string) => void} options.onProblem
  * @param {(point: [number, number]) => boolean} options.inside Whether the map covers a place.
+ * @param {(index: number) => void} options.onMap Someone wants to choose this place on the map.
+ * @param {(index: number) => [number, number] | undefined} options.near Suggestions close to this come first.
  */
-export function createFields({ list, onPick, onProblem, inside }) {
+export function createFields({ list, onPick, onProblem, inside, onMap, near }) {
   const inputs = [$("from"), $("to")];
   const box = $("found");
   const panel = $("panel");
   let names = ["", ""];
   let index = 0;
-  let matches = [];
+  /** The suggestions as { act, … }, in the order of the list. */
+  let entries = [];
   let active = -1;
   let places;
   let loading;
@@ -38,32 +41,64 @@ export function createFields({ list, onPick, onProblem, inside }) {
 
   function draw() {
     const typed = inputs[index].value.trim();
-    const listing = places !== undefined && typed !== "" && document.activeElement === inputs[index] && typed !== names[index];
-    matches = listing ? find(places, typed, 40).filter(({ point }) => inside(point)).slice(0, 7) : [];
+    const open = document.activeElement === inputs[index];
+    const searching = open && typed !== "" && typed !== names[index];
+    const listing = searching && places !== undefined;
+    const matches = listing ? find(places, typed, 40, near(index)).filter(({ point }) => inside(point)).slice(0, 7) : [];
+    entries = matches.map((place) => ({ name: place.name, about: about(place), act: () => pick(place) }));
     active = matches.length ? 0 : -1;
-    box.replaceChildren(...matches.map(option));
-    if (listing && !matches.length) box.append(Object.assign(document.createElement("li"), { className: "none", textContent: strings.notFound }));
-    box.hidden = !listing;
+    // Other ways to choose, for as long as there is nothing better to offer.
+    if (open && !matches.length && (listing || !searching)) entries = ways();
+    box.replaceChildren(...entries.map(option));
+    if (listing && !matches.length) box.prepend(Object.assign(document.createElement("li"), { className: "none", textContent: strings.notFound }));
+    box.hidden = !box.children.length;
     panel.classList.toggle("listing", listing);
-    for (const input of inputs) input.setAttribute("aria-expanded", listing && input === inputs[index]);
+    for (const input of inputs) input.setAttribute("aria-expanded", !box.hidden && input === inputs[index]);
     mark();
   }
 
-  function option(place, i) {
-    const item = Object.assign(document.createElement("li"), { id: `found-${i}`, role: "option" });
+  function about(place) {
     const town = townNear(places, place);
-    const line = (className, textContent) => Object.assign(document.createElement("span"), { className, textContent });
     const kind = strings.kinds[place.kind];
-    item.append(line("name", place.name), line("kind", town ? fillIn(strings.near, { kind, town }) : kind));
-    item.addEventListener("click", () => pick(place));
+    return town ? fillIn(strings.near, { kind, town }) : kind;
+  }
+
+  /** Choosing without a name. */
+  function ways() {
+    const mine = index;
+    const onTheMap = {
+      name: strings.pickOnMap,
+      act() {
+        inputs[mine].blur();
+        onMap(mine);
+      },
+    };
+    const here = {
+      name: strings.useHere,
+      act() {
+        inputs[mine].blur();
+        locate(mine);
+      },
+    };
+    return navigator.geolocation ? [here, onTheMap] : [onTheMap];
+  }
+
+  function option({ name, about, act }, i) {
+    const item = Object.assign(document.createElement("li"), { id: `found-${i}`, role: "option" });
+    const line = (className, textContent) => Object.assign(document.createElement("span"), { className, textContent });
+    item.append(line("name", name));
+    if (about) item.append(line("kind", about));
+    else item.classList.add("way");
+    item.addEventListener("click", act);
     return item;
   }
 
   function mark() {
-    [...box.children].forEach((item, i) => item.setAttribute("aria-selected", i === active));
+    const options = [...box.querySelectorAll("[role=option]")];
+    options.forEach((item, i) => item.setAttribute("aria-selected", i === active));
     if (active < 0) return inputs[index].removeAttribute("aria-activedescendant");
     inputs[index].setAttribute("aria-activedescendant", `found-${active}`);
-    box.children[active].scrollIntoView({ block: "nearest" });
+    options[active].scrollIntoView({ block: "nearest" });
   }
 
   function pick({ point, name }) {
@@ -98,12 +133,12 @@ export function createFields({ list, onPick, onProblem, inside }) {
     input.addEventListener("keydown", (event) => {
       if (event.isComposing) return;
       const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
-      if (step && matches.length) {
+      if (step && entries.length) {
         event.preventDefault();
-        active = (active + step + matches.length) % matches.length;
+        active = active < 0 && step < 0 ? entries.length - 1 : (active + step + entries.length) % entries.length;
         mark();
       }
-      if (event.key === "Enter" && matches[active]) pick(matches[active]);
+      if (event.key === "Enter") entries[active]?.act();
       if (event.key === "Escape") input.blur();
     });
   });
@@ -112,7 +147,9 @@ export function createFields({ list, onPick, onProblem, inside }) {
   $("stop").addEventListener("click", () => document.activeElement.blur());
 
   $("here").hidden = !navigator.geolocation;
-  $("here").addEventListener("click", () => {
+  $("here").addEventListener("click", () => locate(0));
+
+  function locate(i) {
     $("here").disabled = true;
     const end = (act) => (answer) => {
       $("here").disabled = false;
@@ -122,12 +159,12 @@ export function createFields({ list, onPick, onProblem, inside }) {
       end(({ coords }) => {
         const point = [coords.longitude, coords.latitude];
         if (!inside(point)) return onProblem(strings.outside);
-        onPick(0, point, strings.here);
+        onPick(i, point, strings.here);
       }),
       end(() => onProblem(strings.noLocation)),
       { enableHighAccuracy: true, timeout: 15_000, maximumAge: 60_000 },
     );
-  });
+  }
 
   return {
     /** Shows what is chosen now. */

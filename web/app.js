@@ -20,6 +20,8 @@ const pressing = { click: press, Click: press[0].toUpperCase() + press.slice(1) 
 const places = [null, null];
 /** What people chose them by, if it was a name. */
 const labels = [null, null];
+/** The end that the next click on the map is for, if somebody said so. */
+let wanted;
 const squares = new Squares($("squares"));
 /** The open road file of each vehicle. */
 const files = {};
@@ -164,7 +166,7 @@ function room() {
 
 function choose(place) {
   if (places[0] && places[1]) clear();
-  const index = places[0] ? 1 : 0;
+  const index = wanted ?? (places[0] ? 1 : 0);
   places[index] = place;
   labels[index] = null;
   update();
@@ -213,6 +215,7 @@ function tellFile(text, bytes) {
 }
 
 async function update({ keepView = false } = {}) {
+  wanted = undefined;
   current?.abort();
   const mine = (current = new AbortController());
   movePins();
@@ -226,7 +229,7 @@ async function update({ keepView = false } = {}) {
     drawRoute();
     squares.settle();
     show("choose");
-    say(from ? fillIn(strings.next, pressing) : "");
+    say(from ? fillIn(strings.next, pressing) : to ? fillIn(strings.nextStart, pressing) : "");
     return;
   }
   say(strings.working);
@@ -585,6 +588,17 @@ const fields = createFields({
     update();
   },
   onProblem: (text) => say(text, true),
+  onMap(index) {
+    wanted = index;
+    say(fillIn(index ? strings.next : strings.nextStart, pressing));
+  },
+  near(index) {
+    if (places[1 - index]) return places[1 - index];
+    // Without another place, what the map shows counts, unless that is nearly everything.
+    if (!map || map.getZoom() < 9) return undefined;
+    const { lng, lat } = map.getCenter();
+    return [lng, lat];
+  },
   inside([lng, lat]) {
     if (!roads) return true;
     const [west, south, east, north] = roads.bounds;

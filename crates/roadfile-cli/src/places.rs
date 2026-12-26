@@ -9,17 +9,25 @@ use std::io::Write;
 pub const HELP: &str = "\
 Lists named places from an OpenStreetMap extract, for searching by name.
 
-usage: roadfile places <extract.osm.pbf> <places.txt>
+usage: roadfile places <extract.osm.pbf> <places.txt> [--detailed]
+
+  --detailed     also list streets, shops, schools, places of worship, offices and the like.
+                 For a country the size of Portugal the list then gets too big for a web page
 
 Writes one line per place, the most important kinds first. Separated by tabs:
   kind, name, longitude, latitude, and other names if there are any
 
 Kinds: c city, t town, v village, s part of a town, h hamlet, a airport,
 f ferry terminal, r railway station, m hospital, u university, g shopping mall.
+Detailed: S street, i mosque, j church, w other place of worship, e school, d clinic,
+q pharmacy, k market, b shop, x place to eat, l hotel, n bank, y filling station, p police,
+o office, B bus station, z sight, park or sports ground, H housing estate, O other building.
 ";
 
 /// In the order of the file. Similar matches are shown in this order too.
-const ORDER: &str = "ctafmrvsugh";
+const ORDER: &str = "ctafmrvsughBkdpSHeijwoyqnlzxbO";
+
+const STREET: char = 'S';
 
 const SETTLEMENTS: &str = "ctvsh";
 
@@ -33,7 +41,10 @@ struct Place {
 }
 
 pub fn run(words: &[String]) -> Result<(), Failure> {
-    let args = Args::parse(words, &[], &[])?;
+    let args = Args::parse(words, &[], &["--detailed"])?;
+    let detailed = args.has("--detailed");
+    let place =
+        |tags: &[(&str, &str)]| place(tags).or_else(|| detailed.then(|| detail(tags)).flatten());
     let [extract, out] = args.positions(["<extract.osm.pbf>", "<places.txt>"])?;
     let problem =
         |path: &str, error: &dyn std::fmt::Display| Failure::Other(format!("{path}: {error}"));
@@ -113,8 +124,16 @@ pub fn run(words: &[String]) -> Result<(), Failure> {
             .or_default()
             .push((*lon, *lat));
     }
+    let mut streets = vec![];
     for (place, nodes) in outlines {
         let points: Vec<_> = nodes.iter().filter_map(|id| corners[id]).collect();
+        if place.kind == STREET {
+            // The middle of the box around a bent street can be off the street.
+            if let Some(&(lon, lat)) = points.get(points.len() / 2) {
+                streets.push((place, lon, lat, points.len()));
+            }
+            continue;
+        }
         if let Some((lon, lat)) = middle(&points) {
             let near = |c: &(f64, f64)| (c.0 - lon).abs() < 0.5 && (c.1 - lat).abs() < 0.5;
             let has_centre = centres.get(&place.name).is_some_and(|c| c.iter().any(near));
@@ -125,6 +144,7 @@ pub fn run(words: &[String]) -> Result<(), Failure> {
         }
     }
 
+    found.extend(whole_streets(streets));
     let lines = lines(to_terminals(found));
     std::fs::File::create(out)
         .and_then(|mut file| file.write_all(lines.concat().as_bytes()))
@@ -165,6 +185,76 @@ fn place(tags: &[(&str, &str)]) -> Option<Place> {
         (_, _, _, _, Some("mall")) => 'g',
         _ => return None,
     };
+    named(kind, tags)
+}
+
+/// The things that only a detailed list has.
+fn detail(tags: &[(&str, &str)]) -> Option<Place> {
+    let get = |key: &str| tags.iter().find(|tag| tag.0 == key).map(|tag| tag.1);
+    if let Some(highway) = get("highway") {
+        const NO_STREETS: &[&str] = &[
+            "construction",
+            "proposed",
+            "planned",
+            "footway",
+            "steps",
+            "corridor",
+            "bus_stop",
+            "platform",
+            "traffic_signals",
+            "motorway_junction",
+        ];
+        return named(STREET, tags).filter(|_| !NO_STREETS.contains(&highway));
+    }
+    let by_amenity = |amenity| {
+        Some(match amenity {
+            "place_of_worship" => match get("religion") {
+                Some("muslim") => 'i',
+                Some("christian") => 'j',
+                _ => 'w',
+            },
+            "school" | "kindergarten" | "college" => 'e',
+            "clinic" | "doctors" | "dentist" => 'd',
+            "pharmacy" => 'q',
+            "marketplace" => 'k',
+            "restaurant" | "cafe" | "fast_food" | "food_court" => 'x',
+            "bank" | "atm" => 'n',
+            "fuel" => 'y',
+            "police" => 'p',
+            "townhall" | "courthouse" | "post_office" | "fire_station" => 'o',
+            "bus_station" => 'B',
+            "community_centre" | "social_facility" | "library" | "events_venue" => 'O',
+            _ => return None,
+        })
+    };
+    let kind = get("amenity")
+        .and_then(by_amenity)
+        .or(get("healthcare").map(|_| 'd'))
+        .or(get("shop").map(|_| 'b'))
+        .or(get("office").map(|_| 'o'))
+        .or(get("tourism").and_then(|tourism| match tourism {
+            "hotel" | "guest_house" | "motel" | "hostel" | "apartment" => Some('l'),
+            "information" => None,
+            _ => Some('z'),
+        }))
+        .or(get("leisure").map(|_| 'z'))
+        .or(get("natural").filter(|x| *x == "beach").map(|_| 'z'))
+        .or(get("landuse").and_then(|landuse| match landuse {
+            "residential" => Some('H'),
+            "industrial" | "commercial" | "retail" | "cemetery" => Some('O'),
+            _ => None,
+        }))
+        // Homes can carry the names of the people who live there, so they stay out.
+        .or(get("building")
+            .filter(|building| {
+                !["house", "residential", "detached", "terrace", "hut"].contains(building)
+            })
+            .map(|_| 'O'))?;
+    named(kind, tags)
+}
+
+fn named(kind: char, tags: &[(&str, &str)]) -> Option<Place> {
+    let get = |key: &str| tags.iter().find(|tag| tag.0 == key).map(|tag| tag.1);
     let clean = |text: &str| text.split_whitespace().collect::<Vec<_>>().join(" ");
     let name = clean(get("name")?);
     if name.is_empty() {
@@ -197,6 +287,25 @@ fn to_terminals(found: Vec<(Place, f64, f64)>) -> Vec<(Place, f64, f64)> {
     places
 }
 
+/// Streets consist of many ways. Lists a name once for every 4 kilometres or so, in the middle
+/// of the way with the most points.
+fn whole_streets(mut ways: Vec<(Place, f64, f64, usize)>) -> Vec<(Place, f64, f64)> {
+    const APART: f64 = 0.04;
+    ways.sort_by(|a, b| (&a.0.name, b.3).cmp(&(&b.0.name, a.3)));
+    let mut streets: Vec<(Place, f64, f64)> = vec![];
+    for (place, lon, lat, _) in ways {
+        let same = streets
+            .iter()
+            .rev()
+            .take_while(|street| street.0.name == place.name);
+        let mut same = same.map(|street| (street.1 - lon).hypot(street.2 - lat));
+        if !same.any(|away| away < APART) {
+            streets.push((place, lon, lat));
+        }
+    }
+    streets
+}
+
 /// The middle of the box around some points.
 fn middle(points: &[(f64, f64)]) -> Option<(f64, f64)> {
     let &(mut west, mut south) = points.first()?;
@@ -216,7 +325,13 @@ fn lines(mut found: Vec<(Place, f64, f64)>) -> Vec<String> {
     });
     // A place that is mapped both as a point and as an outline should appear once.
     found.dedup_by(|(b, bx, by), (a, ax, ay)| {
-        a.kind == b.kind && a.name == b.name && (*ax - *bx).abs() < 0.02 && (*ay - *by).abs() < 0.02
+        // Two branches of a shop can be close to each other.
+        let same = if "ctafmrvsugh".contains(a.kind) {
+            0.02
+        } else {
+            0.001
+        };
+        a.kind == b.kind && a.name == b.name && (*ax - *bx).abs() < same && (*ay - *by).abs() < same
     });
     let line = |(Place { kind, name, others }, lon, lat): &(Place, f64, f64)| {
         let mut line = format!("{kind}\t{name}\t{lon:.4}\t{lat:.4}");
@@ -249,6 +364,40 @@ mod tests {
         assert!(place(&[("place", "city")]).is_none());
         assert!(place(&[("aeroway", "aerodrome"), ("name", "Strip")]).is_none());
         assert!(place(&[("shop", "bakery"), ("name", "Roti")]).is_none());
+    }
+
+    #[test]
+    fn lists_details_but_no_homes() {
+        let kind = |tags: &[(&str, &str)]| {
+            let mut tags = tags.to_vec();
+            tags.push(("name", "X"));
+            detail(&tags).map(|place| place.kind)
+        };
+        let mosque = [("amenity", "place_of_worship"), ("religion", "muslim")];
+        assert_eq!(kind(&mosque), Some('i'));
+        assert_eq!(kind(&[("highway", "residential")]), Some('S'));
+        assert_eq!(kind(&[("highway", "proposed")]), None);
+        assert_eq!(kind(&[("shop", "bakery")]), Some('b'));
+        assert_eq!(kind(&[("building", "yes")]), Some('O'));
+        assert_eq!(kind(&[("building", "house")]), None);
+        assert_eq!(kind(&[("man_made", "survey_point")]), None);
+    }
+
+    #[test]
+    fn lists_a_street_once_per_neighbourhood() {
+        let way = |name: &str, lon, points| {
+            let tags = [("highway", "residential"), ("name", name)];
+            (detail(&tags).unwrap(), lon, 0.0, points)
+        };
+        let ways = vec![
+            way("A", 0.0, 2),
+            way("A", 0.01, 9),
+            way("A", 1.0, 3),
+            way("B", 0.0, 2),
+        ];
+        let streets = whole_streets(ways);
+        let found: Vec<_> = streets.iter().map(|s| (s.0.name.as_str(), s.1)).collect();
+        assert_eq!(found, [("A", 0.01), ("A", 1.0), ("B", 0.0)]);
     }
 
     #[test]

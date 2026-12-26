@@ -428,6 +428,11 @@ button svg {
   background: var(--press);
 }
 
+#found .way {
+  color: var(--now);
+  font-weight: 600;
+}
+
 #found .name {
   overflow-wrap: anywhere;
 }
@@ -799,7 +804,7 @@ footer a {
     border-radius: 0;
   }
 
-  #panel.searching :is(header, h1, #explain, .examples, #file, #status:not(.problem), footer) {
+  #panel.searching :is(header, h1, #explain, #vehicles, .examples, #offline, #file, #status:not(.problem), footer) {
     display: none;
   }
 

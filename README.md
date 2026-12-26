@@ -96,7 +96,7 @@ cargo run --release -p roadfile-cli --bin roadfile -- build east-kalimantan.osm.
 
 Portugal takes about two minutes and 1.6 GB of memory.
 
-The search box uses a list of towns, hospitals, airports and other named places. It is a text file that the browser loads when somebody starts typing, so what people type stays on their device:
+The search box uses a list of towns, hospitals, airports and other named places. With `--detailed` it also has streets, shops, schools, places of worship and more, as in East Kalimantan (24,000 names, 300 KB gzipped); for Portugal that list would be too big. It is a text file that the browser loads when somebody starts typing, so what people type stays on their device:
 
 ```sh
 cargo run --release -p roadfile-cli --bin roadfile -- places portugal-latest.osm.pbf web/places/portugal.txt

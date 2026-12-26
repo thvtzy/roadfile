@@ -326,7 +326,7 @@ async function search() {
   console.log("\nsearch");
   const type = async (tab, words) => {
     await tab.send("Input.insertText", { text: words });
-    await tab.until(`!document.getElementById("found").hidden`, 5000);
+    await tab.until(`document.getElementById("panel").classList.contains("listing")`, 5000);
   };
   const press = async (tab, key, windowsVirtualKeyCode) => {
     for (const type of ["keyDown", "keyUp"]) await tab.send("Input.dispatchKeyEvent", { type, key, code: key, windowsVirtualKeyCode });
@@ -361,6 +361,37 @@ async function search() {
     await press(tab, "Escape", 27);
     check(`${name}: escape ends the search`, await tab.run(`document.getElementById("found").hidden && document.getElementById("to").value === ""`));
     check(`${name}: no errors in the console`, tab.problems.length === 0, tab.problems.join(" | "));
+    await tab.close();
+  }
+
+  {
+    const tab = await openTab(PHONE);
+    await tab.send("Browser.grantPermissions", { permissions: ["geolocation"], origin: new URL(address).origin });
+    await tab.send("Emulation.setGeolocationOverride", { latitude: -0.5, longitude: 117.15, accuracy: 20 });
+    await tab.send("Page.navigate", { url: `${address}?region=east-kalimantan&lang=id` });
+    await tab.until(`${ready} && !!document.querySelector("#map canvas")`);
+    await tab.run(`document.getElementById("to").focus()`);
+    await tab.until(`document.querySelectorAll("#found li").length === 2`, 3000);
+    check("an empty field offers the location and the map", (await tab.run(options)) === "Pakai lokasiku sekarang | Pilih di peta", await tab.run(options));
+    await tab.shot("search-ways");
+    await tab.run(`document.querySelectorAll("#found li")[1].click()`);
+    await wait(1500);
+    await tab.click(150, 200);
+    check("the map then sets the destination", (await tab.until(`document.getElementById("to").value === "Titik di peta" && !document.getElementById("from").value`)) < Infinity, await tab.run(text("status")));
+    await tab.run(`document.getElementById("from").focus()`);
+    await tab.until(`document.querySelectorAll("#found li").length === 2`, 3000);
+    await tab.run(`document.querySelectorAll("#found li")[0].click()`);
+    check("and the location the start", (await tab.until(done)) < Infinity, await tab.run(text("ends")));
+    await tab.run(`document.querySelectorAll("#ends button")[1].click()`);
+    for (const [words, expected] of [["masjid", /^(.*?: Masjid dekat [^|]*Samarinda( \| |$)){7}/], ["jl pahlawan", /^Jalan Pahlawan.*: Jalan dekat .*Samarinda/], ["spbu", /SPBU dekat .*Samarinda/], ["pasar", /^(.*?: Pasar dekat [^|]*Samarinda( \| |$)){7}/]]) {
+      await tab.run(`document.getElementById("to").value = ""`);
+      await type(tab, words);
+      await wait(300);
+      check(`"${words}" takes the place of the other choices`, !(await tab.run(options)).includes("Pilih di peta"));
+      check(`"${words}" finds what is close to the start`, expected.test(await tab.run(options)), await tab.run(options));
+      if (words === "masjid") await tab.shot("search-near");
+    }
+    check("no errors in the console", tab.problems.length === 0, tab.problems.join(" | "));
     await tab.close();
   }
 
@@ -401,6 +432,8 @@ const query = "?region=east-kalimantan&lang=en";
 /** Cuts off a tab, its workers and the service worker, which all have connections of their own. */
 const cut = async (tab, off) => {
   const conditions = { offline: off, latency: 0, downloadThroughput: -1, uploadThroughput: -1 };
+  // The browser stops service workers that have nothing to do, and one that is stopped cannot be cut off.
+  await tab.run(`fetch("style.css").then(() => true)`);
   await tab.send("Network.emulateNetworkConditions", conditions);
   for (const target of await (await fetch(`${tab.base}/json/list`)).json()) {
     if (target.type !== "service_worker") continue;
@@ -513,10 +546,12 @@ async function update() {
     const bytes = new Uint8Array(await (await cache.match(url)).arrayBuffer());
     bytes[4000] ^= 1;
     await cache.put(url, new Response(bytes));
+    await cache.put((await cache.keys()).find(({ url }) => url.endsWith(".txt")), new Response("old"));
   })`);
   await tab.send("Page.reload");
   await wait(1000);
   check("newer roads are offered", (await tab.until(`${box}.startsWith("Newer roads")`)) < Infinity, await tab.run(box));
+  check("newer names come by themselves", await tab.run(`caches.match(new URL("places/east-kalimantan.txt", location.href).href).then((saved) => saved.text()).then((names) => names.length > 100000)`));
   await tab.shot("update-newer");
   await pressSave(tab);
   check("and can be loaded", (await tab.until(`${box}.startsWith("Saved") && ${ready}`, 90_000)) < Infinity, await tab.run(box));
