@@ -1,4 +1,6 @@
+import { createFields } from "./fields.js";
 import { repaint } from "./look.js";
+import { createOffline } from "./offline.js";
 import { example, region, regions } from "./regions.js";
 import { NoRoute, RoadFile } from "./roadfile.js";
 import { Squares } from "./squares.js";
@@ -16,6 +18,8 @@ const pressing = { click: press, Click: press[0].toUpperCase() + press.slice(1) 
 
 /** Start and end as [longitude, latitude], once chosen. */
 const places = [null, null];
+/** What people chose them by, if it was a name. */
+const labels = [null, null];
 const squares = new Squares($("squares"));
 let roads;
 let route;
@@ -138,6 +142,7 @@ function pin(kind, index) {
   marker.on("dragend", () => {
     const { lng, lat } = marker.getLngLat();
     places[index] = [lng, lat];
+    labels[index] = null;
     update({ keepView: true });
   });
   return marker;
@@ -156,12 +161,15 @@ function room() {
 
 function choose(place) {
   if (places[0] && places[1]) clear();
-  places[places[0] ? 1 : 0] = place;
+  const index = places[0] ? 1 : 0;
+  places[index] = place;
+  labels[index] = null;
   update();
 }
 
 function clear() {
   places.fill(null);
+  labels.fill(null);
   update();
 }
 
@@ -202,6 +210,7 @@ async function update({ keepView = false } = {}) {
   current?.abort();
   const mine = (current = new AbortController());
   movePins();
+  fields.show(places.map((place, i) => place && (labels[i] ?? strings.onMap)));
   const [from, to] = places;
   const short = (place) => place.map((x) => x.toFixed(5)).join(",");
   history.replaceState(null, "", from && to ? `#${short(from)};${short(to)}` : location.pathname + location.search);
@@ -312,9 +321,18 @@ function fill(found) {
 /** Where the drive goes: the names of example places, otherwise the first and last street. */
 function ends(found) {
   const streets = found.legs.map((leg) => leg.name || leg.number.split(";")[0]).filter(Boolean);
-  const names = places.map((place, i) => region.known.find(({ point }) => point.every((x, k) => Math.abs(x - place[k]) < 1e-5))?.name[language] ?? streets.at(i ? -1 : 0));
-  if (!names[0] || !names[1]) return [];
-  const [from, to] = names.map((name) => Object.assign(document.createElement("span"), { textContent: name }));
+  const known = (place) => region.known.find(({ point }) => point.every((x, k) => Math.abs(x - place[k]) < 1e-5))?.name[language];
+  const [from, to] = places.map((place, i) => {
+    const name = labels[i] ?? known(place) ?? streets.at(i ? -1 : 0) ?? strings.onMap;
+    const button = Object.assign(document.createElement("button"), { type: "button", textContent: name });
+    button.title = fillIn(strings.change, { name });
+    button.addEventListener("click", () => {
+      places[i] = labels[i] = null;
+      update();
+      fields.edit(i);
+    });
+    return button;
+  });
   return [from, rightArrow(), to];
 }
 
@@ -429,6 +447,7 @@ function arrow({ turn, roundabout }) {
 $("clear").addEventListener("click", clear);
 $("swap").addEventListener("click", () => {
   places.reverse();
+  labels.reverse();
   update({ keepView: true });
 });
 
@@ -437,9 +456,14 @@ function write() {
   const link = (href, text) => Object.assign(document.createElement("a"), { href, textContent: text });
   document.documentElement.lang = language;
   document.title = strings.page;
-  $("title").textContent = fillIn(strings.title, { place: region.name[language], ...pressing });
+  $("title").textContent = fillIn(strings.title, { place: region.name[language] });
   $("explain").textContent = strings.intro;
-  for (const id of ["swap", "clear"]) {
+  for (const [id, text] of [["from", fillIn(strings.from, pressing)], ["to", strings.destination]]) {
+    $(id).placeholder = text;
+    $(id).setAttribute("aria-label", text);
+  }
+  $("stop").textContent = strings.stop;
+  for (const id of ["swap", "clear", "here"]) {
     $(id).title = strings[id];
     $(id).setAttribute("aria-label", strings[id]);
   }
@@ -453,7 +477,7 @@ function write() {
       button.setAttribute("aria-label", fillIn(strings.to, { from: from.name[language], to: to.name[language] }));
       const line = (kind, { name }) => Object.assign(document.createElement("span"), { className: kind, textContent: name[language] });
       button.append(line("from", from), line("to", to), rightArrow());
-      button.addEventListener("click", () => go(from.point, to.point));
+      button.addEventListener("click", () => go(from.point, to.point, [from.name[language], to.name[language]]));
       return button;
     }),
   );
@@ -469,9 +493,9 @@ function write() {
   );
 }
 
-function go(from, to) {
-  places[0] = from;
-  places[1] = to;
+function go(from, to, names = [null, null]) {
+  places.splice(0, 2, from, to);
+  labels.splice(0, 2, ...names);
   update();
 }
 
@@ -495,12 +519,30 @@ function open() {
   return opening;
 }
 
+const fields = createFields({
+  list: region.places,
+  onPick(index, point, name) {
+    places[index] = point;
+    labels[index] = name;
+    update();
+  },
+  onProblem: (text) => say(text, true),
+  inside([lng, lat]) {
+    if (!roads) return true;
+    const [west, south, east, north] = roads.bounds;
+    return lng >= west && lng <= east && lat >= south && lat <= north;
+  },
+});
+
+const offline = createOffline({ region, megabytes, say });
+
 write();
 say(strings.opening);
 addMap();
 open().then(
   () => {
     squares.settle();
+    offline.opened(roads.size);
     if (places[0] || places[1]) return;
     const pair = shared();
     if (pair) return go(...pair);

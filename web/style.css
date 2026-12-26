@@ -11,6 +11,7 @@
   --ink: #14202b;
   --quiet: #52606d;
   --line: #dde3e8;
+  --field: #84919d;
   --press: #eef2f5;
   --sign: #0b4ea2;
   --sign-press: #093f84;
@@ -32,6 +33,7 @@
     --ink: #e8edf1;
     --quiet: #a3b0bc;
     --line: #2b3640;
+    --field: #6b7986;
     --press: #1f2931;
     --sign: #1f62b8;
     --sign-press: #2a70c9;
@@ -257,6 +259,8 @@ noscript p {
   min-height: 0;
   padding: 18px var(--side);
   overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
 }
 
 h1 {
@@ -290,6 +294,123 @@ button svg {
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+/* The start and the destination */
+
+.fields {
+  position: relative;
+  margin-top: 14px;
+  border: 1px solid var(--field);
+  border-radius: 10px;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  padding-left: 13px;
+}
+
+.field + .field {
+  border-top: 1px solid var(--line);
+}
+
+.fields:focus-within {
+  border-color: var(--now);
+  box-shadow: 0 0 0 1px var(--now);
+}
+
+.dot {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border: 3.5px solid var(--start);
+  border-radius: 50%;
+}
+
+.dot.end {
+  border-color: var(--end);
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+}
+
+.field input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 12px;
+  font: inherit;
+  color: var(--ink);
+  text-overflow: ellipsis;
+  background: none;
+  border: 0;
+  outline: 0;
+}
+
+.field input::placeholder {
+  color: var(--quiet);
+  opacity: 1;
+}
+
+#here {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: var(--now);
+  background: none;
+  border: 0;
+}
+
+#here:disabled {
+  opacity: 0.45;
+}
+
+#here svg {
+  width: 20px;
+}
+
+#stop {
+  display: none;
+}
+
+#found {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+#found li {
+  display: grid;
+  padding: 7px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#found li[aria-selected="true"],
+#found li[role="option"]:hover {
+  background: var(--press);
+}
+
+#found .name {
+  overflow-wrap: anywhere;
+}
+
+#found .kind,
+#found .none {
+  color: var(--quiet);
+  font-size: 0.8125rem;
+}
+
+#found .none {
+  cursor: default;
+}
+
+/* Suggestions take the place of the examples. */
+#panel.listing :is(#explain, .examples, #offline, #file) {
+  display: none;
 }
 
 /* Example routes look like direction signs. */
@@ -333,6 +454,42 @@ button svg {
   width: 18px;
   margin-top: -4px;
   stroke-width: 2.6;
+}
+
+/* Saving the area on the device */
+
+#offline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin: 0 0 18px;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+#offline span {
+  flex: 1;
+}
+
+#offline button {
+  padding: 8px 12px;
+  text-align: left;
+}
+
+#offline button:only-child {
+  flex: 1;
+}
+
+#offline.saved span::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 10px;
+  margin: 0 9px 1px 4px;
+  border: solid var(--start);
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg);
 }
 
 /* The road file, and the parts of it that were read */
@@ -433,7 +590,15 @@ button svg {
   font-size: 0.875rem;
 }
 
-#ends span {
+#ends button {
+  min-width: 0;
+  max-width: 62%;
+  padding: 4px 0;
+  text-decoration: underline;
+  text-decoration-color: var(--field);
+  text-underline-offset: 3px;
+  background: none;
+  border: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -586,6 +751,40 @@ footer a {
 
   .examples {
     margin: 11px 0 12px;
+  }
+
+  .fields {
+    margin-top: 10px;
+  }
+
+  /* While typing, the keyboard covers the lower half, so the fields go to the top. */
+  #panel.searching {
+    /* Above the buttons of the map. */
+    z-index: 3;
+    top: 0;
+    max-height: none;
+    border-radius: 0;
+  }
+
+  #panel.searching :is(header, h1, #explain, .examples, #file, #status:not(.problem), footer) {
+    display: none;
+  }
+
+  #panel.searching .fields {
+    margin: 0 76px 0 0;
+  }
+
+  #panel.searching #stop {
+    position: absolute;
+    top: 0;
+    right: -76px;
+    display: block;
+    width: 68px;
+    height: 44px;
+    padding: 0;
+    color: var(--now);
+    background: none;
+    border: 0;
   }
 
   #squares {

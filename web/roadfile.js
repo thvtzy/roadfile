@@ -28,7 +28,7 @@ const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
  * Fetches something completely. When nothing arrives for a while, the connection is given up
  * and a new one is tried, because a phone that changes networks can leave one hanging for ever.
  */
-async function load(url, { headers, cache, signal, length, check = () => {}, onBytes = () => {} } = {}) {
+export async function load(url, { headers, cache, signal, length, check = () => {}, onBytes = () => {} } = {}) {
   for (let attempt = 1; ; attempt++) {
     const stop = new AbortController();
     const cancel = () => stop.abort(signal.reason);

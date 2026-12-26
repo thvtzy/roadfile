@@ -11,11 +11,11 @@
 | Road file | 104.5 MB | 14.5 MB |
 | Read for one route (median) | 0.39 MB | 0.30 MB |
 | HTTP requests for one route | median 27, worst 39 of 16,000 | median 19, worst 33 of 4,800 |
-| Route with directions, 100 ms per request | median 0.84 s | not measured |
-| Route with directions, 300 ms per request | median 2.0 s | not measured |
+| Route with directions, 100 ms per request | median 0.84 s | median 0.65 s |
+| Route with directions, 300 ms per request | median 2.0 s | median 1.5 s |
 | Browser code | 84 KB gzipped, plus the map library | same |
 
-The times were measured in Chrome against a local server that adds the delay to every request, with an empty cache for each route. They do not include setting up the connection.
+The times were measured in Chrome against a local server that adds the delay to every request, with an empty cache for each route. They do not include setting up the connection. There were 40 fixed routes per area ([`bench/pairs.json`](bench/pairs.json)); in East Kalimantan 4 of them have no road between the two places on the map, and the times are for the other 36.
 
 ## How it works
 
@@ -37,6 +37,12 @@ The reader does no input or output itself, so the same Rust code runs in the bro
 - **Directions:** compared with OSRM's steps on 248 routes, roundabouts and motorway exits match in about 97% of cases, clear turns in 89% and forks in 60%.
 
 Travel times assume free-flowing traffic at usual speeds. Portugal uses OSRM's speed table. Indonesia uses its own table ([`profile.rs`](crates/roadfile-cli/src/build/profile.rs)), based on the average 2.15 hours per 100 km that the Ministry of Public Works reports for national roads. Speeds on smaller roads there are estimates.
+
+## Without internet
+
+People can save an area on their device with one button: 18 MB for East Kalimantan, 115 MB for Portugal. After that the page opens, finds places and works out routes there without any connection. An interrupted download continues where it stopped.
+
+The saved background map is only an overview with towns and main roads. Smaller streets show up where the map was looked at before, but routes and directions always cover every street. Visitors who do not press the button get no service worker, and nothing is stored on their device. Browsers may clear saved data when space runs low. The code is in [`web/offline.js`](web/offline.js) and [`web/sw.js`](web/sw.js).
 
 ## Compared with other routers that run without a server
 
@@ -87,10 +93,16 @@ cargo run --release -p roadfile-cli --bin roadfile -- build east-kalimantan.osm.
 
 Portugal takes about two minutes and 1.6 GB of memory.
 
-To see the result, put the file in `web/data/`, add it to [`web/regions.js`](web/regions.js), and run `./build-web.sh` and `./try.sh <region>`.
+The search box uses a list of towns, hospitals, airports and other named places. It is a text file that the browser loads when somebody starts typing, so what people type stays on their device:
+
+```sh
+cargo run --release -p roadfile-cli --bin roadfile -- places portugal-latest.osm.pbf web/places/portugal.txt
+```
+
+To see the result, put the road file in `web/data/`, add both files to [`web/regions.js`](web/regions.js), and run `./build-web.sh` and `./try.sh <region>`.
 
 ## License
 
 - **Code:** MIT or Apache 2.0, at your option.
-- **`.road` files:** these are derived from OpenStreetMap data, © OpenStreetMap contributors, and are available under the [Open Database License](https://opendatacommons.org/licenses/odbl/). Anyone who shows routes from them must credit OpenStreetMap.
+- **`.road` files and the lists in `web/places`:** these are derived from OpenStreetMap data, © OpenStreetMap contributors, and are available under the [Open Database License](https://opendatacommons.org/licenses/odbl/). Anyone who shows routes from them must credit OpenStreetMap.
 - **Demo:** the background map comes from [OpenFreeMap](https://openfreemap.org) and is drawn with [MapLibre GL JS](https://maplibre.org) (BSD-3-Clause). The lettering is [Overpass](https://github.com/RedHatOfficial/Overpass) (SIL Open Font License).

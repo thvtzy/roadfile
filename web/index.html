@@ -18,8 +18,10 @@
     <meta property="og:image:alt" content="A route from Porto to Faro on a map, next to a grid that shows the few parts of the road file that were read for it." />
     <meta name="twitter:card" content="summary_large_image" />
     <!-- The browser itself enforces that this page only talks to its own host and to the background map. -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; font-src 'self'; img-src 'self' data: blob: https://tiles.openfreemap.org; connect-src 'self' https://tiles.openfreemap.org; base-uri 'none'; form-action 'none'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; font-src 'self'; img-src 'self' data: blob: https://tiles.openfreemap.org; connect-src 'self' https://tiles.openfreemap.org; manifest-src 'self'; base-uri 'none'; form-action 'none'" />
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icon-180.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
     <link rel="preload" href="vendor/overpass-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="vendor/maplibre-gl.css" />
     <link rel="stylesheet" href="style.css" />
@@ -41,7 +43,23 @@
       <section id="intro">
         <h1 id="title">Click two places</h1>
         <p id="explain"></p>
+        <div class="fields">
+          <div class="field">
+            <span class="dot start" aria-hidden="true"></span>
+            <input id="from" type="text" role="combobox" aria-controls="found" aria-expanded="false" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" />
+            <button type="button" id="here">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="5" /><path d="M10 1.5v3M10 15.5v3M1.5 10h3M15.5 10h3" /></svg>
+            </button>
+          </div>
+          <div class="field">
+            <span class="dot end" aria-hidden="true"></span>
+            <input id="to" type="text" role="combobox" aria-controls="found" aria-expanded="false" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" />
+          </div>
+          <button type="button" id="stop"></button>
+        </div>
+        <ul id="found" role="listbox" hidden></ul>
         <div class="examples" id="examples"></div>
+        <div id="offline" hidden></div>
         <figure id="file">
           <p id="proof"></p>
           <canvas id="squares" role="img"></canvas>

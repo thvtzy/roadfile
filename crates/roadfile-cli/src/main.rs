@@ -3,6 +3,7 @@
 mod args;
 mod build;
 mod check;
+mod places;
 mod serve;
 
 use std::process::ExitCode;
@@ -14,6 +15,7 @@ usage: roadfile <command> ...
 
 commands:
   build    make a road file from an OpenStreetMap extract
+  places   list the named places of an extract, for searching
   check    compute many routes from a road file on this computer
   serve    serve a folder like GitHub Pages does, for trying things out
 
@@ -44,6 +46,7 @@ fn main() -> ExitCode {
     };
     let (help, run): (&str, Command) = match command.as_str() {
         "build" => (build::HELP, build::run),
+        "places" => (places::HELP, places::run),
         "check" => (check::HELP, check::run),
         "serve" => (serve::HELP, serve::run),
         "help" | "--help" | "-h" => {

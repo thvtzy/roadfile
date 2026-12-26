@@ -988,5 +988,687 @@
    "to_place": "neighbourhood",
    "straight_km": 86.41
   }
+ ],
+ "east-kalimantan": [
+  {
+   "id": "k-short-01",
+   "group": "short",
+   "from": [
+    115.642605,
+    -0.070117
+   ],
+   "to": [
+    115.602399,
+    -0.055264
+   ],
+   "from_name": "Tering Lama Ulu",
+   "to_name": "Linggang Muara Mujan",
+   "from_place": "village",
+   "to_place": "village",
+   "straight_km": 4.77
+  },
+  {
+   "id": "k-short-02",
+   "group": "short",
+   "from": [
+    116.514885,
+    -1.52169
+   ],
+   "to": [
+    116.455531,
+    -1.566885
+   ],
+   "from_name": "Babulu Laut",
+   "to_name": "Sri Raharja",
+   "from_place": "village",
+   "to_place": "village",
+   "straight_km": 8.29
+  },
+  {
+   "id": "k-short-03",
+   "group": "short",
+   "from": [
+    116.241947,
+    -1.961044
+   ],
+   "to": [
+    116.195073,
+    -1.914923
+   ],
+   "from_name": "Suliliran",
+   "to_name": "Tanah Grogot",
+   "from_place": "village",
+   "to_place": "village",
+   "straight_km": 7.31
+  },
+  {
+   "id": "k-short-04",
+   "group": "short",
+   "from": [
+    117.144254,
+    -0.488739
+   ],
+   "to": [
+    117.160783,
+    -0.507074
+   ],
+   "from_name": "Dadi Mulya",
+   "to_name": "Sungai Dama",
+   "from_place": "village",
+   "to_place": "village",
+   "straight_km": 2.74
+  },
+  {
+   "id": "k-short-05",
+   "group": "short",
+   "from": [
+    115.643831,
+    -0.081055
+   ],
+   "to": [
+    115.605962,
+    -0.146865
+   ],
+   "from_name": "Linggang Tering Seberang",
+   "to_name": "Linggang Purwodadi",
+   "from_place": "village",
+   "to_place": "village",
+   "straight_km": 8.44
+  },
+  {
+   "id": "k-short-06",
+   "group": "short",
+   "from": [
+    117.057531,
+    -0.386892
+   ],
+   "to": [
+    116.992753,
+    -0.435508
+   ],
+   "from_name": "Tanjung Batu",
+   "to_name": "Timbau",
+   "from_place": "village",
+   "to_place": "village",
+   "straight_km": 9.01
+  },
+  {
+   "id": "k-short-07",
+   "group": "short",
+   "from": [
+    116.856973,
+    1.052634
+   ],
+   "to": [
+    116.903028,
+    1.04285
+   ],
+   "from_name": "Nehes Liah Bing",
+   "to_name": "Karya Bhakti",
+   "from_place": "village",
+   "to_place": "village",
+   "straight_km": 5.23
+  },
+  {
+   "id": "k-short-08",
+   "group": "short",
+   "from": [
+    115.240005,
+    0.523095
+   ],
+   "to": [
+    115.281632,
+    0.448353
+   ],
+   "from_name": "Ujoh Bilang",
+   "to_name": "Long Melaham",
+   "from_place": "town",
+   "to_place": "village",
+   "straight_km": 9.51
+  },
+  {
+   "id": "k-short-09",
+   "group": "short",
+   "from": [
+    117.160086,
+    -0.517711
+   ],
+   "to": [
+    117.088079,
+    -0.553252
+   ],
+   "from_name": "Selili",
+   "to_name": "Sengkotek",
+   "from_place": "village",
+   "to_place": "village",
+   "straight_km": 8.93
+  },
+  {
+   "id": "k-short-10",
+   "group": "short",
+   "from": [
+    117.21059,
+    -0.581065
+   ],
+   "to": [
+    117.150459,
+    -0.519006
+   ],
+   "from_name": "Bukuan",
+   "to_name": "Mesjid",
+   "from_place": "village",
+   "to_place": "village",
+   "straight_km": 9.61
+  },
+  {
+   "id": "k-medium-01",
+   "group": "medium",
+   "from": [
+    116.821447,
+    -1.237526
+   ],
+   "to": [
+    116.392261,
+    -1.530308
+   ],
+   "from_name": "Marga Sari",
+   "to_name": "Gunung Makmur",
+   "from_place": "village",
+   "to_place": "village",
+   "straight_km": 57.76
+  },
+  {
+   "id": "k-medium-02",
+   "group": "medium",
+   "from": [
+    117.071237,
+    -0.953825
+   ],
+   "to": [
+    117.158945,
+    -0.487931
+   ],
+   "from_name": "Beringin Agung",
+   "to_name": "Pelita",
+   "from_place": "village",
+   "to_place": "village",
+   "straight_km": 52.71
+  },
+  {
+   "id": "k-medium-03",
+   "group": "medium",
+   "from": [
+    116.822696,
+    0.683352
+   ],
+   "to": [
+    116.815122,
+    1.044331
+   ],
+   "from_name": "Batu Timbau Ulu",
+   "to_name": "Dabeq",
+   "from_place": "village",
+   "to_place": "village",
+   "straight_km": 40.15
+  },
+  {
+   "id": "k-medium-04",
+   "group": "medium",
+   "from": [
+    115.930256,
+    -0.478211
+   ],
+   "to": [
+    115.717383,
+    -0.19152
+   ],
+   "from_name": "Tanah Mea",
+   "to_name": "Ombau Asa",
+   "from_place": "village",
+   "to_place": "village",
+   "straight_km": 39.71
+  },
+  {
+   "id": "k-medium-05",
+   "group": "medium",
+   "from": [
+    115.895297,
+    -0.571016
+   ],
+   "to": [
+    116.246016,
+    -0.766183
+   ],
+   "from_name": "Muara Kelawit",
+   "to_name": "Bukit Harapan",
+   "from_place": "village",
+   "to_place": "village",
+   "straight_km": 44.63
+  },
+  {
+   "id": "k-medium-06",
+   "group": "medium",
+   "from": [
+    118.229815,
+    1.453606
+   ],
+   "to": [
+    118.635617,
+    1.524177
+   ],
+   "from_name": "Tunggal Bumi",
+   "to_name": "Balikukup",
+   "from_place": "village",
+   "to_place": "village",
+   "straight_km": 45.79
+  },
+  {
+   "id": "k-medium-07",
+   "group": "medium",
+   "from": [
+    117.433296,
+    -0.355252
+   ],
+   "to": [
+    117.175868,
+    -0.536923
+   ],
+   "from_name": "Muara Badak Ulu",
+   "to_name": "Sungai Kapih",
+   "from_place": "village",
+   "to_place": "village",
+   "straight_km": 35.03
+  },
+  {
+   "id": "k-medium-08",
+   "group": "medium",
+   "from": [
+    115.743585,
+    -1.000293
+   ],
+   "to": [
+    115.909009,
+    -0.537188
+   ],
+   "from_name": "Sambung",
+   "to_name": "Muhur",
+   "from_place": "village",
+   "to_place": "village",
+   "straight_km": 54.68
+  },
+  {
+   "id": "k-medium-09",
+   "group": "medium",
+   "from": [
+    116.732904,
+    -0.367252
+   ],
+   "to": [
+    117.137035,
+    -0.497701
+   ],
+   "from_name": "Lebaho Ulaq",
+   "to_name": "Jawa",
+   "from_place": "village",
+   "to_place": "village",
+   "straight_km": 47.22
+  },
+  {
+   "id": "k-medium-10",
+   "group": "medium",
+   "from": [
+    116.067705,
+    -0.321257
+   ],
+   "to": [
+    115.603941,
+    -0.21043
+   ],
+   "from_name": "Muara Baroh",
+   "to_name": "Juhan Asa",
+   "from_place": "village",
+   "to_place": "village",
+   "straight_km": 53.02
+  },
+  {
+   "id": "k-long-01",
+   "group": "long",
+   "from": [
+    115.876022,
+    -0.421049
+   ],
+   "to": [
+    116.947225,
+    1.189955
+   ],
+   "from_name": "Jerang Melayu",
+   "to_name": "Miau Baru",
+   "from_place": "village",
+   "to_place": "village",
+   "straight_km": 215.12
+  },
+  {
+   "id": "k-long-02",
+   "group": "long",
+   "from": [
+    115.615192,
+    -0.173723
+   ],
+   "to": [
+    116.554726,
+    -0.240443
+   ],
+   "from_name": "Linggang Mapan",
+   "to_name": "Sangkuliman",
+   "from_place": "village",
+   "to_place": "village",
+   "straight_km": 104.73
+  },
+  {
+   "id": "k-long-03",
+   "group": "long",
+   "from": [
+    115.872015,
+    -0.695797
+   ],
+   "to": [
+    116.98631,
+    -0.395062
+   ],
+   "from_name": "Kiaq",
+   "to_name": "Baru",
+   "from_place": "village",
+   "to_place": "village",
+   "straight_km": 128.33
+  },
+  {
+   "id": "k-long-04",
+   "group": "long",
+   "from": [
+    117.361724,
+    0.007264
+   ],
+   "to": [
+    116.189446,
+    -0.49678
+   ],
+   "from_name": "Santan Ulu",
+   "to_name": "Pulau Lanting",
+   "from_place": "village",
+   "to_place": "village",
+   "straight_km": 141.89
+  },
+  {
+   "id": "k-long-05",
+   "group": "long",
+   "from": [
+    117.006819,
+    -0.439464
+   ],
+   "to": [
+    115.414348,
+    0.388445
+   ],
+   "from_name": "Teluk Dalam",
+   "to_name": "Rukun Damai",
+   "from_place": "village",
+   "to_place": "village",
+   "straight_km": 199.58
+  },
+  {
+   "id": "k-long-06",
+   "group": "long",
+   "from": [
+    116.957342,
+    -0.162906
+   ],
+   "to": [
+    115.793944,
+    -0.477306
+   ],
+   "from_name": "Manunggal Daya",
+   "to_name": "Dingin",
+   "from_place": "village",
+   "to_place": "village",
+   "straight_km": 134.0
+  },
+  {
+   "id": "k-long-07",
+   "group": "long",
+   "from": [
+    114.930902,
+    0.905227
+   ],
+   "to": [
+    115.559474,
+    -0.554218
+   ],
+   "from_name": "Liu Mulang",
+   "to_name": "Besiq",
+   "from_place": "village",
+   "to_place": "village",
+   "straight_km": 176.69
+  },
+  {
+   "id": "k-long-08",
+   "group": "long",
+   "from": [
+    116.195073,
+    -1.914923
+   ],
+   "to": [
+    116.221281,
+    -0.377733
+   ],
+   "from_name": "Tanah Grogot",
+   "to_name": "Penyinggahan Ulu",
+   "from_place": "village",
+   "to_place": "village",
+   "straight_km": 170.95
+  },
+  {
+   "id": "k-long-09",
+   "group": "long",
+   "from": [
+    116.898207,
+    1.09399
+   ],
+   "to": [
+    114.761715,
+    0.922294
+   ],
+   "from_name": "Wanasari",
+   "to_name": "Long Tuyoq",
+   "from_place": "village",
+   "to_place": "village",
+   "straight_km": 238.3
+  },
+  {
+   "id": "k-long-10",
+   "group": "long",
+   "from": [
+    116.987068,
+    -0.501005
+   ],
+   "to": [
+    116.492319,
+    -1.476495
+   ],
+   "from_name": "Sumber Sari",
+   "to_name": "Labangka Barat",
+   "from_place": "village",
+   "to_place": "village",
+   "straight_km": 121.62
+  },
+  {
+   "id": "k-very-long-01",
+   "group": "very-long",
+   "from": [
+    118.62269,
+    2.188684
+   ],
+   "to": [
+    115.957401,
+    -1.995839
+   ],
+   "from_name": "Bohe Silian",
+   "to_name": "Suweto",
+   "from_place": "village",
+   "to_place": "village",
+   "straight_km": 551.67
+  },
+  {
+   "id": "k-very-long-02",
+   "group": "very-long",
+   "from": [
+    116.514885,
+    -1.52169
+   ],
+   "to": [
+    117.174427,
+    1.7084
+   ],
+   "from_name": "Babulu Laut",
+   "to_name": "Upt Hti Muara Lesan",
+   "from_place": "village",
+   "to_place": "village",
+   "straight_km": 366.58
+  },
+  {
+   "id": "k-very-long-03",
+   "group": "very-long",
+   "from": [
+    118.138308,
+    1.539917
+   ],
+   "to": [
+    115.872015,
+    -0.695797
+   ],
+   "from_name": "Purna Sari Jaya",
+   "to_name": "Kiaq",
+   "from_place": "village",
+   "to_place": "village",
+   "straight_km": 353.98
+  },
+  {
+   "id": "k-very-long-04",
+   "group": "very-long",
+   "from": [
+    116.095004,
+    -1.835142
+   ],
+   "to": [
+    117.273429,
+    1.505639
+   ],
+   "from_name": "Klempang Sari",
+   "to_name": "Merabu",
+   "from_place": "village",
+   "to_place": "village",
+   "straight_km": 393.91
+  },
+  {
+   "id": "k-very-long-05",
+   "group": "very-long",
+   "from": [
+    118.229815,
+    1.453606
+   ],
+   "to": [
+    115.612977,
+    -0.503214
+   ],
+   "from_name": "Tunggal Bumi",
+   "to_name": "Mantar",
+   "from_place": "village",
+   "to_place": "village",
+   "straight_km": 363.33
+  },
+  {
+   "id": "k-very-long-06",
+   "group": "very-long",
+   "from": [
+    116.99932,
+    1.053094
+   ],
+   "to": [
+    116.185319,
+    -1.989545
+   ],
+   "from_name": "Kombeng Indah",
+   "to_name": "Keresik Bura",
+   "from_place": "village",
+   "to_place": "village",
+   "straight_km": 350.22
+  },
+  {
+   "id": "k-very-long-07",
+   "group": "very-long",
+   "from": [
+    117.198816,
+    2.086761
+   ],
+   "to": [
+    114.272565,
+    0.773619
+   ],
+   "from_name": "Bukit Makmur",
+   "to_name": "Tiong Ohang",
+   "from_place": "village",
+   "to_place": "village",
+   "straight_km": 356.55
+  },
+  {
+   "id": "k-very-long-08",
+   "group": "very-long",
+   "from": [
+    117.749023,
+    1.366756
+   ],
+   "to": [
+    116.224164,
+    -1.768512
+   ],
+   "from_name": "Mukti Lestari",
+   "to_name": "Pasir Mayang",
+   "from_place": "village",
+   "to_place": "village",
+   "straight_km": 387.67
+  },
+  {
+   "id": "k-very-long-09",
+   "group": "very-long",
+   "from": [
+    116.27629,
+    -1.336594
+   ],
+   "to": [
+    117.174427,
+    1.7084
+   ],
+   "from_name": "Muara Toyu",
+   "to_name": "Upt Hti Muara Lesan",
+   "from_place": "village",
+   "to_place": "village",
+   "straight_km": 353.01
+  },
+  {
+   "id": "k-very-long-10",
+   "group": "very-long",
+   "from": [
+    117.600406,
+    2.186892
+   ],
+   "to": [
+    116.845937,
+    -1.254359
+   ],
+   "from_name": "Gurimbang",
+   "to_name": "Gunung Sari Ulu",
+   "from_place": "village",
+   "to_place": "village",
+   "straight_km": 391.74
+  }
  ]
 }

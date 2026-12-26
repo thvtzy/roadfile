@@ -1,0 +1,1360 @@
+c	Balikpapan	116.8593	-1.2399
+c	Bontang	117.4717	0.1237
+c	Nusantara	116.7087	-0.9731	IKN	Ibu Kota Negara
+c	Samarinda	117.1393	-0.5018
+c	Sangatta	117.5355	0.4980
+c	Sendawar	115.6947	-0.2368
+c	Tanah Grogot	116.1980	-1.9139	Tana Paser
+c	Tanjung Redeb	117.4957	2.1531
+t	Penajam	116.7274	-1.3093
+t	Tenggarong	116.9785	-0.4335
+t	Ujoh Bilang	115.2400	0.5231
+a	Bandar Udara Aji Pangeran Tumenggung Pranoto	117.2572	-0.3710	Aji Pangeran Tumenggung Pranoto International Airport	Bandar Udara Udara Aji Pangeran Tumenggung Pranoto	Bandara APT Pranoto	Bandara Sungai Siring	Bandara Internsional Samarinda	AAP
+a	Bandar Udara Datah Dawai	114.5309	0.8080	Datah Dawai Airport	DTD
+a	Bandar Udara Internasional Sultan Aji Muhammad Sulaiman Sepinggan	116.8984	-1.2622	Sultan Aji Muhammad Sulaiman Sepinggan International Airport	BPN
+a	Bandar Udara Kalimarau	117.4339	2.1482	Kalimarau Airport	BEJ
+a	Bandar Udara LNG Badak	117.4728	0.1192	LNG Badak Airport	Bandar Udara Bontang	BXT
+a	Bandar Udara Maratua	118.5968	2.1977	Maratua Airport	RTU
+a	Bandar Udara Melalan	115.7600	-0.2038	Melalan Airport	GHS
+a	Bandar Udara Tanjung Santan	117.4405	-0.0909	TSX
+a	Eks Bandar Udara Kota Bangun	116.5991	-0.2525	KOD
+a	Sangkimah Airstrip	117.5418	0.3833	SGQ
+a	Tanah Grogot Airstrip	116.2565	-1.8849	TNB
+f	Bontang	117.4925	0.1147
+f	Dermaga Handil II	117.2513	-0.8268
+f	Dermaga Wisata Sanggam	117.5048	2.1590
+f	Kampung Baru	116.8142	-1.2191
+f	Nunukan	117.6664	4.1467
+f	Pare-Pare	119.6211	-4.0027
+f	Pelabuhan Awerange	119.6150	-4.2193	Awerange Port
+f	Pelabuhan Feri GM	117.8636	1.1830
+f	Pelabuhan Ferry Taipa	119.8580	-0.7796	Taipa ferry port
+f	Pelabuhan Loktuan Bontang	117.4876	0.1646	Bontang Loktuan Port
+f	Pelabuhan Mamuju	118.8932	-2.6670
+f	Pelabuhan Maridan	116.7035	-1.0904
+f	Pelabuhan Nusantara Pare-Pare	119.6202	-4.0126	Pare-Pare Nusantara Port
+f	Pelabuhan Pantoloan	119.8560	-0.7112	Pantoloan Port
+f	Pelabuhan Penyeberangan Sempayau	117.8838	1.1372
+f	Pelabuhan Semayang Balikpapan	116.8054	-1.2734	Semayang Balikpapan Port
+f	Pelabuhan Tanjung Perak	112.7331	-7.1964	Tanjung Perak port
+f	Pelabuhan ferry Kariangau	116.8175	-1.2009
+f	Pelabuhan ferry Mamuju	118.8678	-2.6746	Mamuju ferry port
+f	Penajam	116.7768	-1.2416
+f	Penyeberangan Loa Pari	116.9925	-0.3820
+f	Samarinda	117.1548	-0.5081
+f	Surabaya D3	112.7351	-7.1986	Ujung
+f	Tarakan	117.5849	3.2889
+m	Akper Pemprov Kaltim	117.1416	-0.4824
+m	Apotek Ibnu Rusyd	117.1197	-0.4679
+m	Apotik Bidan Rusda	117.6584	1.3516
+m	BAPELKES	117.1438	-0.4841
+m	Balai Pengobat Santa Familia	115.6795	-0.2362
+m	Clinic Batu Kajang	115.9303	-1.8305
+m	Dokter Praktek	116.8381	-1.2549
+m	Eks RS Muhammadiyah Tana Paser	116.1858	-1.9003
+m	HSSE Center Pertamina (Unit Demo Room)	116.8274	-1.2394
+m	Hospital Building	116.1787	-1.8735
+m	IGD RS Meloy	117.5348	0.5047
+m	Klinik FK Unmul	117.1563	-0.4672
+m	Klinik Ibnu Rusyd	117.1196	-0.4681
+m	Klinik Ibnu Sina	116.8347	-1.2429
+m	Lab Konservasi Tanah, air dan iklim	117.1530	-0.4717
+m	Laboratorium Rekayasa dan Pengujian bahan berkayu	117.1533	-0.4716
+m	Mayapada Hospital	116.6776	-0.9813
+m	Omni Hospital	116.8726	-1.2432
+m	PMI	117.5363	0.4972
+m	Paviliun Santo Gabriel RS Dirgahayu	117.1368	-0.4972
+m	Pavilyun Gemma RS Dirgahayu	117.1370	-0.4966
+m	Perawatan Anak St Theresia RS Dirgahayu	117.1372	-0.4970
+m	Poltekkes Kemenkes Kalimantan Timur;Universitas/Politeknik/D1-D36;Poltekes Kemenkes Kaltim	117.1440	-0.4842
+m	Pos Kesehatan Desa	116.7521	-1.3134
+m	Poskesdes	116.7002	2.1987
+m	Posyandu RT 42 Kelurahan Sungai Nangka	116.8822	-1.2587
+m	Puskesmas	116.6989	2.2003
+m	Puskesmas Gunung Bahagia	116.8834	-1.2424
+m	Puskesmas Lok Bahu	117.0863	-0.4933
+m	Puskesmas Long Apari	114.2722	0.7733
+m	Puskesmas Pembantu	115.7047	-0.1330
+m	Puskesmas Pembantu	116.4174	-1.7710
+m	Puskesmas Pembantu Desa Kelekat	116.3063	0.2087
+m	Puskesmas Pembantu Kelurahan Sungai Parit	116.7521	-1.3136
+m	Puskesmas Rapak Mahang	116.9902	-0.4432
+m	Puskesmas Sepinggan	116.9078	-1.2584
+m	Puskesmas Teluk Bayur	117.4229	2.1377
+m	RS Amalia Bontang	117.4912	0.1350
+m	RS Bersalin Kasih Ibu	116.8422	-1.2554
+m	RS Bersalin Qurrataayun	117.1832	-0.4623
+m	RS Bhayangkara Balikpapan	116.8197	-1.2798
+m	RS Dirgahayu Samarinda	117.1369	-0.4975
+m	RS Haji Darjad	117.1488	-0.4948
+m	RS Hermina	116.7131	-0.9711	Rumah Sakit Hermina
+m	RS Hermina Balikpapan	116.8745	-1.2298
+m	RS Hermina Samarinda	117.1092	-0.5074
+m	RS Islam Bontang	117.4651	0.1386
+m	RS Kemenkes Nusantara	116.7039	-0.9704	Rumah Sakit Kementerian Kesehatan Nusantara	RS Kemenkes
+m	RS Medika Sangatta	117.5280	0.5231
+m	RS Meloy	117.5349	0.5047
+m	RS PKT (Kaltim Medika Utama)	117.4704	0.1806
+m	RS Pertamedika Aulia	117.5376	0.4999
+m	RS Pratama	115.6269	-0.1586
+m	RS Pratama Nawa Cita	114.5466	0.8122
+m	RS Siaga Al Munawarah Samarinda	117.1420	-0.4741
+m	RSIA Cahaya Sangatta	117.5351	0.5170
+m	RSJD Atma Husada Mahakam	117.1599	-0.5056
+m	RST Dr Hardjanto	116.8289	-1.2740
+m	RSU Samarinda Medika Citra	117.1246	-0.4723
+m	RSUD A.M. Parikesit	116.9898	-0.4214
+m	RSUD Abdul Wahab Sjahranie	117.1439	-0.4812
+m	RSUD Aji Batara Agung Dewa Sakti	117.0443	-1.0118	Aji Batara Agung Dewa Sakti Hospital
+m	RSUD Aji Muhammad Parikesit	117.0137	-0.4387
+m	RSUD Beriman Balikpapan	116.8472	-1.2632
+m	RSUD Dayaku Raja	116.6208	-0.2494
+m	RSUD Dr. Kanujoso Djatiwibowo Balikpapan	116.8689	-1.2240
+m	RSUD Harapan Insan Sendawar	115.7158	-0.2487	RSUD HIS	RSUD Harapan Insan
+m	RSUD I.A. Moeis	117.1106	-0.5587	I.A. Moeis Hospital	RSUD IA Moeis
+m	RSUD Korpri Abdul Wahab Sjahranie	117.1504	-0.4927
+m	RSUD Kudungga	117.5656	0.5313
+m	RSUD Panglima Sebaya	116.1797	-1.8733
+m	RSUD Ratu Aji Putri Botung	116.7340	-1.3092
+m	RSUD dr. Abdul Rivai	117.4921	2.1468
+m	Rsud Bontang	117.4479	0.1428
+m	Rumah Sakit Bhakti Nugraha	117.1472	-0.4960
+m	Rumah Sakit Islam Samarinda	117.1595	-0.5068
+m	Rumah Sakit Pertamina Balikpapan	116.8177	-1.2786
+m	Rumah Sakit Pratama Sangkulirang	117.9754	0.9870
+m	Rumah Sakit Pupuk Kaltim Prima Sangata	117.5279	0.4933
+m	Rumah Sakit Restu Ibu	116.8372	-1.2724	Restu Ibu Hospital
+m	Rumah Sakit Tentara	117.1429	-0.5016
+m	Rumah Sakit Tk. IV	117.1429	-0.5014
+m	Rumah Sakit Umum Daerah dr. Abdul Rivai	117.4921	2.1469
+m	Siloam Hospital	116.8703	-1.2523
+m	Spesialis Mata (SMEC)	117.1556	-0.4784
+m	UGD	116.8347	-1.2430
+m	UPT BLUD Pusat Kesehatan Masyarakat Palaran	117.1810	-0.5672
+m	UPT Puskesmas Kongbeng	116.9578	1.2000
+m	UPT. Puskesmas Mangkurawang	116.9890	-0.3909
+m	doctors	116.4611	-1.5362
+m	eMKA Hospital	116.9957	-0.4477
+m	lapangan	117.4842	0.1262
+v	Abit	116.0101	-0.2357
+v	Adang Jaya	116.3347	-1.6392
+v	Air Hitam	117.1346	-0.4652
+v	Air Putih	117.1272	-0.4838
+v	Amborawang Laut	117.0282	-1.1195
+v	Ampen Medang	118.5144	1.3469
+v	Anah	115.6053	-0.0378
+v	Anan Jaya	115.6809	-0.8897
+v	Anggana	117.2872	-0.5682
+v	Api-api	116.5610	-1.4339	Api Api
+v	Api-api	117.4929	0.1316
+v	Argo Mulyo	116.8517	-0.9260
+v	Argo Sari	117.0185	-1.0881	Argosari
+v	Asa	115.6717	-0.2056
+v	Atang Pait	116.1874	-1.6034
+v	Awai	115.5863	-0.2501
+v	Baay	117.6752	1.2627
+v	Babulu Darat	116.4513	-1.5058
+v	Babulu Laut	116.5149	-1.5217
+v	Badak Baru	117.4198	-0.3227
+v	Badak Mekar	117.2620	-0.3001
+v	Bai Jaya	116.2422	-2.0950
+v	Bakung	116.2872	-0.3794
+v	Bakungan	117.0301	-0.5909
+v	Balabalakang Barat	117.3758	-2.4603
+v	Balabalakang Timur	117.9438	-2.5395
+v	Balaimea	116.2852	-2.3753
+v	Balikukup	118.6356	1.5242	Balik Kukup
+v	Balok Asa	115.6464	-0.2073
+v	Bandara	117.1538	-0.4830
+v	Bangun Jaya	117.8671	0.8753
+v	Bangun Mulya	116.6063	-1.3768
+v	Bangun Rejo	117.1138	-0.3546
+v	Bantuas	117.2140	-0.6465
+v	Baqa	117.1376	-0.5119
+v	Barong Tongkok	115.6846	-0.2307
+v	Baru	116.9863	-0.3951
+v	Baru Ilir	116.8266	-1.2334
+v	Baru Tengah	116.8153	-1.2314
+v	Baru Ulu	116.8103	-1.2249
+v	Batoq Kelo	115.0159	0.7628
+v	Batu Ampar	116.8462	-1.2178
+v	Batu Balai	116.7875	0.5260
+v	Batu Botuk	115.8169	-1.6995
+v	Batu Kajang	115.9141	-1.8225
+v	Batu Lepoq	117.7057	1.3525
+v	Batu Majang	115.2163	0.5510
+v	Batu Putih	118.4336	1.3704
+v	Batu Rajang	117.0846	2.0359
+v	Batu Timbau	116.8298	0.6769
+v	Batu Timbau Ulu	116.8227	0.6834
+v	Batu-Batu	117.3692	-0.3248	Batu Batu
+v	Batu-Batu	117.7224	2.1903
+v	Batuah	117.0588	-0.7392
+v	Batuq	116.3266	-0.3534
+v	Bebanir	117.5673	2.1645
+v	Bekokong Makmur	116.1265	-0.6549
+v	Bekoso	116.1037	-1.9444
+v	Belempung Ulaq	115.7379	-0.2321
+v	Belimbing	116.1733	-1.4138
+v	Belimbing	117.4677	0.1470
+v	Beloro	116.9222	-0.3188
+v	Bena Baru	117.3958	2.0407
+v	Bendang Raya	116.9185	-0.3718
+v	Benggeris	115.7405	-0.4548
+v	Benhes	116.7658	1.0781	Bea Nehas
+v	Beno Harapan	116.8946	0.6794
+v	Bentas	115.8819	-0.5746
+v	Bente Tualan	116.3327	-1.4613
+v	Benua Baru	116.6988	-0.4112
+v	Benua Baru	116.7232	0.4585
+v	Benua Baru Ilir	117.9842	0.9818
+v	Benua Baru Ulu	117.9790	0.9919
+v	Benua Puhun	116.7989	-0.2766
+v	Benung	115.6591	-0.3399
+v	Berbas Pantai	117.4851	0.1149	Berebas Pantai
+v	Berbas Tengah	117.4777	0.1147
+v	Beringin Agung	117.0712	-0.9538
+v	Bermai	115.5650	-0.5563
+v	Besiq	115.5595	-0.5542
+v	Betung	115.8628	-0.6506
+v	Betung	116.2296	-2.3595
+v	Bhuana Jaya	117.1213	-0.2517	Buana Jaya
+v	Biatan Bapinang	117.9535	1.7098
+v	Biatan Baru	117.9971	1.7017
+v	Biatan Ilir	118.0289	1.6653
+v	Biatan Lempake	118.0162	1.6739
+v	Biatan Ulu	118.0119	1.5828
+v	Biduk-Biduk	118.6992	1.2587
+v	Bila Talang	116.0201	0.5668
+v	Binangon	115.7630	-1.6196
+v	Binuang	116.6646	-1.0739
+v	Birang	117.4697	2.2045
+v	Biu	115.9313	-1.9868
+v	Bohe Silian	118.6227	2.1887	Maratua Bohesilian	Bohesilian
+v	Bontang Baru	117.4935	0.1449
+v	Bontang Kuala	117.5075	0.1381
+v	Bontang Lestari	117.4532	0.0766
+v	Brewe	116.1227	-1.5634
+v	Budaya Pampang	117.2298	-0.3783
+v	Bugis	117.1446	-0.4979
+v	Bugis	117.5017	2.1571
+v	Bukit Biru	116.9904	-0.4642
+v	Bukit Harapan	116.2460	-0.7662
+v	Bukit Harapan	117.8406	0.8680
+v	Bukit Jering	116.6588	-0.1840
+v	Bukit Layang	116.2314	0.2521
+v	Bukit Makmur	117.1988	2.0868
+v	Bukit Makmur	117.8350	0.8968
+v	Bukit Makmur Jaya	117.9312	1.6400
+v	Bukit Merdeka	117.0072	-0.9399
+v	Bukit Pariaman	117.1212	-0.2750
+v	Bukit Permata	117.7654	1.0850
+v	Bukit Pinang	117.1091	-0.4671
+v	Bukit Raya	116.7613	-0.9161
+v	Bukit Raya	117.0557	-0.9764
+v	Bukit Raya	117.0709	-0.4103
+v	Bukit Saloka	116.2639	-1.6176	Bukit Seloka
+v	Bukit Subur	116.5477	-1.1344
+v	Bukuan	117.2106	-0.5811
+v	Buluminung	116.6393	-1.2292
+v	Buluq Sen	116.0753	0.4232
+v	Bumi Etam	117.8554	1.0826
+v	Bumi Harapan	116.7387	-0.9504
+v	Bumi Jaya	117.8520	1.0065
+v	Bumi Jaya	118.2489	1.4964
+v	Bumi Rapak	117.8494	1.0372
+v	Bumi Sejahtera	117.9107	0.8979
+v	Bunga Jadi	116.8751	-0.1886
+v	Bunga Putih	117.4098	-0.1453
+v	Busui	115.8306	-1.7440
+v	Buyung-Buyung	117.8117	1.8809
+v	Campur Sari	118.2881	1.4761
+v	Capuak	118.0821	1.6381
+v	Cempedas	115.7527	-0.4853
+v	Cipari Makmur	116.9262	-0.1599
+v	Cipta Graha	117.8807	0.9972
+v	Citra Manunggal Jaya	117.8863	0.8840	Cipta Manunggal Jaya
+v	Dabeq	116.8151	1.0443	Dea Beq
+v	Dadi Mulya	117.1443	-0.4887
+v	Damai	116.8577	-1.2610
+v	Damai Bahagia	116.8630	-1.2661
+v	Damai Baru	116.8654	-1.2495
+v	Damai Kota	115.6977	-0.4535
+v	Damai Seberang	115.6941	-0.4568
+v	Damit	116.1673	-1.9325
+v	Danau Redan	117.3612	0.0443
+v	Danum Paroy	115.4002	0.3076
+v	Dasaq	115.9042	-0.4058
+v	Datah Bilang Baru	115.4543	0.2336
+v	Datah Bilang Ilir	115.4639	0.2271
+v	Datah Bilang Ulu	115.4585	0.2314
+v	Datah Naha	114.6394	0.8359
+v	Delang Kerohong	114.4546	0.7624
+v	Dempar	115.5128	-0.3467
+v	Deraya	116.1563	-0.9145
+v	Diaq Lay	116.7904	1.0614
+v	Dilang Puti	115.7643	-0.7152
+v	Dingin	115.7939	-0.4773
+v	Dondang	117.2267	-0.7906
+v	Dumaring	118.2055	1.5754
+v	Eka Sapta	118.1024	1.5559
+v	Embalut	117.0886	-0.3368
+v	Empakuq	115.8565	-0.2834
+v	Empas	115.7856	-0.3031
+v	Enggelam	116.1911	-0.1106
+v	Engkuni Pasek	115.6456	-0.3101
+v	Gabung Baru	115.7128	-0.0257
+v	Gadur	115.9028	-0.2698
+v	Gas Alam Badak I	117.4342	-0.3269
+v	Gayam	117.5014	2.1459
+v	Geleo Asa	115.7416	-0.1508
+v	Geleo Baru	115.7442	-0.1707
+v	Gemar Baru	116.6394	0.6422
+v	Gemuhan Asa	115.7598	-0.1911
+v	Gemuruh	115.8816	-0.2140
+v	Genting Tanah	116.4321	0.0794
+v	Gersik	116.7382	-1.1795
+v	Gerunggung	116.1043	-1.0027
+v	Giri Agung	117.0624	-0.2045
+v	Giri Mukti	116.6861	-1.3423	Girimukti
+v	Giri Purwa	116.6615	-1.3394	Giripurwa
+v	Giring-giring	118.7517	1.2131
+v	Graha Indah	116.8660	-1.1994
+v	Guntung	117.4740	0.1943
+v	Gunung Bahagia	116.8821	-1.2389
+v	Gunung Bayan	115.9694	-0.3969
+v	Gunung Elai	117.4863	0.1392
+v	Gunung Intan	116.4219	-1.5116
+v	Gunung Kelua	117.1470	-0.4684
+v	Gunung Lingai	117.1754	-0.4479
+v	Gunung Makmur	116.3923	-1.5303
+v	Gunung Mulia	116.4107	-1.5306
+v	Gunung Panjang	117.1255	-0.5292
+v	Gunung Panjang	117.4842	2.1388
+v	Gunung Putar	116.3488	-1.5077
+v	Gunung Rampah	115.8872	-0.1717
+v	Gunung Samarinda	116.8448	-1.2337
+v	Gunung Samarinda Baru	116.8652	-1.2343
+v	Gunung Sari	116.1331	0.3673
+v	Gunung Sari	117.1103	2.1894
+v	Gunung Sari Ilir	116.8398	-1.2670
+v	Gunung Sari Ulu	116.8459	-1.2544
+v	Gunung Seteleng	116.7645	-1.2479
+v	Gunung Tabur	117.4814	2.1631
+v	Gunung Telihan	117.4539	0.1395
+v	Gurimbang	117.6004	2.1869
+v	Hambau	116.3980	0.1209
+v	Handil Bakti	117.1770	-0.5906
+v	Handil Baru	117.1935	-0.9297
+v	Handil Baru Darat	117.2020	-0.8928
+v	Handil Terusan	117.3832	-0.5525
+v	Harapan Baru	116.4161	-1.7832
+v	Harapan Baru	117.1064	-0.5439
+v	Harapan Jaya	117.1123	2.1450
+v	Harapan Maju	117.9082	1.7316
+v	Himba Lestari	117.0122	0.6489
+v	Inaran	117.4199	2.0377
+v	Intu Lingau	115.3507	-0.2342
+v	Jahab	116.9582	-0.4655
+v	Jak Luay	116.8671	1.0156
+v	Jambuk	116.3078	-0.7027
+v	Jambuk Makmur	116.2697	-0.7387
+v	Janju	116.1469	-1.8490
+v	Jantur	116.2902	-0.4157
+v	Jantur Baru	116.2819	-0.4101
+v	Jantur Selatan	116.2891	-0.4196
+v	Jawa	117.1370	-0.4977
+v	Jawa	117.2243	-0.6776
+v	Jelmu Sibak	115.7467	-0.8795
+v	Jembayan	117.0180	-0.5537
+v	Jembayan Dalam	116.9364	-0.5819
+v	Jembayan Tengah	116.9814	-0.5466
+v	Jemparing	116.2554	-1.5587
+v	Jenebora	116.7637	-1.1830
+v	Jengan	115.8625	-0.1513
+v	Jengan Danum	115.7048	-0.3687
+v	Jerang Dayak	115.8513	-0.4541
+v	Jerang Melayu	115.8760	-0.4210
+v	Jone	116.2087	-1.8681
+v	Jonggon Desa	116.7597	-0.6150
+v	Jonggon Jaya	116.7901	-0.5656
+v	Jongkang	117.0184	-0.4623
+v	Jontai	115.4945	-0.3357
+v	Juaq Asa	115.6805	-0.1771
+v	Juhan Asa	115.6039	-0.2104
+v	Juk Ayaq	116.8640	0.8841	Juk Ayak
+v	Kabo Jaya	117.4910	0.5330
+v	Kadungan Jaya	117.8345	1.1893
+v	Kahala	116.3636	-0.0086
+v	Kahala Ilir	116.3664	-0.0215
+v	Kaliorang	117.8445	0.9210
+v	Kaliq	115.9230	-0.4867
+v	Kampung Baru	116.0268	0.5822
+v	Kampung Baru	116.7576	-1.3532
+v	Kampung Lama	117.0906	-1.0107
+v	Kanaan	117.4525	0.1292
+v	Kandolo	117.4778	0.2856
+v	Karang Ambun	117.5046	2.1387
+v	Karang Anyar	117.1149	-0.4998
+v	Karang Asam Ilir	117.1149	-0.5104
+v	Karang Asam Ulu	117.1120	-0.5189
+v	Karang Jati	116.8328	-1.2491
+v	Karang Jinawi	116.7938	-0.8606
+v	Karang Joang	116.8779	-1.1302
+v	Karang Mumus	117.1561	-0.5040
+v	Karang Rejo	116.8401	-1.2432
+v	Karang Tunggal	117.0913	-0.3951
+v	Karangan	115.8526	-0.1949
+v	Karangan	118.0546	1.6641
+v	Karangan Dalam	117.6474	1.3352
+v	Karangan Hilir	117.6599	1.3559
+v	Karangan Seberang	117.6612	1.3491
+v	Kariangau	116.8039	-1.1743
+v	Karya Bhakti	116.9030	1.0429	Karya Bakti
+v	Karya Jaya	117.0526	-1.0307
+v	Karya Merdeka	116.9440	-1.0509
+v	Kasai	117.9119	2.2085
+v	Kasungai	115.9173	-1.8083
+v	Kayu Batu	116.4023	-0.3550
+v	Kayu Indah	118.3141	1.4315
+v	Kayungo	116.2239	-1.5707
+v	Kayungo Sari	116.1982	-1.5343
+v	Keay	115.7024	-0.3271
+v	Kebon Agung	117.2781	0.6122
+v	Kedang Ipil	116.6367	-0.4108
+v	Kedang Murung	116.5864	-0.2887
+v	Keladen	116.4473	-2.3325
+v	Kelekat	116.3043	0.2083
+v	Kelian	115.5896	-0.3876
+v	Kelian Dalam	115.5269	-0.0475
+v	Kelian Luar	115.5299	0.0165
+v	Kelinjau Ilir	116.6825	0.4254
+v	Kelinjau Tengah	116.6737	0.4353
+v	Kelinjau Ulu	116.6770	0.4444
+v	Keliwai	115.6080	0.0126	Keliway
+v	Keluang Paser Jaya	116.1166	-1.8816
+v	Kelumpang	115.8232	-0.1627
+v	Kendarom	116.0981	-1.7763
+v	Kendesiq	115.9582	-0.8856
+v	Kenyanyan	115.9343	-0.6282
+v	Kepala Telake	115.9577	-1.2385
+v	Keraitan	117.5654	0.8316
+v	Kerang	116.0748	-2.2389
+v	Kerang Dayo	116.0379	-2.3034
+v	Kerayaan	118.0234	0.8346
+v	Keresik Bura	116.1853	-1.9895
+v	Kernyanyan	116.8278	0.7925
+v	Kersik	117.4828	-0.0529
+v	Kerta Bhakti	116.1606	-1.5434
+v	Kerta Buana	117.1073	-0.3119
+v	Kerta Bumi	116.0752	-1.7433
+v	Kiaq	115.8720	-0.6958
+v	Klandasan Ilir	116.8430	-1.2744
+v	Klandasan Ulu	116.8283	-1.2748
+v	Klempang Sari	116.0950	-1.8351
+v	Kolek	117.9248	0.9999
+v	Kombeng Indah	116.9993	1.0531	Kongbeng Indah
+v	Kota Bangun I	116.5855	-0.3548
+v	Kota Bangun II	116.5638	-0.3728
+v	Kota Bangun III	116.5336	-0.4045
+v	Kota Bangun Ilir	116.5688	-0.2502
+v	Kota Bangun Seberang	116.5906	-0.2763
+v	Kota Bangun Ulu	116.5866	-0.2650
+v	Krayan Bahagia	116.2110	-1.5884
+v	Krayan Jaya	116.2583	-1.5816
+v	Krayan Makmur	116.2398	-1.6147
+v	Krayan Sentosa	116.2653	-1.5989
+v	Kuala Samboja	117.1172	-1.0158
+v	Kuaro	116.0853	-1.8234
+v	Kupang Baru	116.6889	0.0853
+v	Kutai Lama	117.3152	-0.5670
+v	Labanan Jaya	117.3022	2.0648
+v	Labanan Makarti	117.2733	2.0504
+v	Labanan Makmur	117.3074	2.0691
+v	Labangka	116.5072	-1.4518
+v	Labangka Barat	116.4923	-1.4765
+v	Labuangkallo	116.4928	-2.1211	Labuang Kallo
+v	Laburan	116.3372	-1.9970
+v	Laburan Baru	116.3104	-1.9703
+v	Laham	115.3964	0.3630
+v	Lakan Bilem	115.4142	-0.1368
+v	Lamaru	116.9910	-1.1906
+v	Lambing	115.7602	-0.4594
+v	Lamin Pulut	116.2571	0.0209
+v	Lamin Telihan	116.2235	0.0281
+v	Langgai	116.2183	-2.1527
+v	Lawe-lawe	116.6976	-1.3302	Lawe Lawe
+v	Lebaho Ulaq	116.7329	-0.3673
+v	Lebak Cilong	116.5300	-0.4443
+v	Lebak Mantan	116.5000	-0.4290
+v	Legai	115.9330	-1.8718
+v	Lekaq Kidau	116.8212	-0.3069
+v	Leleng	115.8028	-0.2531
+v	Lembonah	116.0849	-0.5731
+v	Lempake	117.1833	-0.4182
+v	Lemper	116.1636	-0.9154
+v	Lempesu	116.0625	-1.9591
+v	Lendian Liang Nayuk	115.8668	-0.9640
+v	Lendian Liang Nayuq	115.8674	-0.9647	Lendian Liang Nayuk
+v	Lesan Dayak	117.1528	1.6616
+v	Liang	116.5922	-0.2252
+v	Liang Buaya	116.7605	0.0982
+v	Liang Ulu	116.5776	-0.2361
+v	Libur Dinding	115.9257	-2.0847
+v	Linggang Amer	115.6569	-0.1453
+v	Linggang Bangunsari	115.6445	-0.1497	Linggang Bangun Sari
+v	Linggang Banjarejo	115.6528	-0.0973
+v	Linggang Bigung	115.6248	-0.1457
+v	Linggang Bigung Baru	115.5783	-0.1434
+v	Linggang Jelemuq	115.6680	-0.0681
+v	Linggang Kebut	115.6420	-0.1204
+v	Linggang Kelubaq	115.6127	-0.0608
+v	Linggang Mapan	115.6152	-0.1737
+v	Linggang Marimun	115.7788	-0.0875
+v	Linggang Melapeh	115.5866	-0.1614
+v	Linggang Melapeh Baru	115.5631	-0.1448
+v	Linggang Mencelew	115.6518	-0.1105
+v	Linggang Muara Batuq	115.7762	0.0309
+v	Linggang Muara Leban	115.6007	-0.0339
+v	Linggang Muara Mujan	115.6024	-0.0553
+v	Linggang Muyub Ilir	115.7386	-0.0616
+v	Linggang Purwodadi	115.6060	-0.1469
+v	Linggang Purworejo	115.6416	-0.0906
+v	Linggang Tering Seberang	115.6438	-0.0811
+v	Linggang Tutung	115.4569	-0.0819
+v	Lintang Jaya	116.3473	-2.3605
+v	Lirung Ubing	114.5958	0.8250
+v	Liu Mulang	114.9309	0.9052
+v	Loa Bakung	117.0955	-0.5279
+v	Loa Buah	117.0732	-0.5536
+v	Loa Deras	116.2944	-0.3651
+v	Loa Duri Ilir	116.8874	-0.8128
+v	Loa Duri Ilir	117.0686	-0.5974
+v	Loa Duri Ulu	117.0581	-0.5883
+v	Loa Ipuh	116.9664	-0.4242
+v	Loa Ipuh Darat	116.8905	-0.4567
+v	Loa Janan Ulu	117.0887	-0.5876
+v	Loa Kulu Kota	117.0265	-0.5278
+v	Loa Lepu	117.0136	-0.4525
+v	Loa Pari	116.9931	-0.3774
+v	Loa Raya	116.9955	-0.3932
+v	Loa Sakoh	116.4092	0.1066
+v	Loa Tebu	117.0070	-0.3518
+v	Loa Ulung	117.0075	-0.3597
+v	Lobang Kelatak	118.4741	1.3379
+v	Loh Sumber	117.0168	-0.5189
+v	Lok Bahu	117.0959	-0.4971
+v	Lok Tuan	117.4773	0.1679
+v	Loleng	116.6543	-0.2651
+v	Lolo	116.0845	-1.8767
+v	Lombok	116.1563	-1.6160
+v	Lomu	116.2673	-2.2979
+v	Long Apari	114.0804	0.9213
+v	Long Ayan	116.9593	2.2769
+v	Long Ayap	116.8418	2.3043
+v	Long Bagun Ilir	115.2115	0.5467
+v	Long Bagun Ulu	115.2066	0.5467
+v	Long Beleh Haloq	116.1665	0.2800
+v	Long Beleh Modang	116.1540	0.3464
+v	Long Beliu	117.0611	1.7166
+v	Long Bentuq	116.6295	0.7311	Long Bentuk
+v	Long Daliq	115.6134	0.0170
+v	Long Duhung	116.9544	1.8527
+v	Long Gelang	116.1463	-1.5162
+v	Long Gelawang	115.3621	0.2923
+v	Long Hubung	115.4387	0.2644
+v	Long Hubung Ulu	115.4336	0.2651
+v	Long Hurai	115.4351	0.3723
+v	Long Ikis	116.1996	-1.5818
+v	Long Iram Bayan	115.6242	-0.0084
+v	Long Iram Ilir	115.6228	-0.0265
+v	Long Iram Kota	115.6285	-0.0169
+v	Long Iram Seberang	115.6097	-0.0200
+v	Long Isun	114.5899	0.9181
+v	Long Kali	116.3235	-1.5214
+v	Long Keluh	116.8701	1.8374
+v	Long Kerioq	114.3656	0.9179	Long Keriok
+v	Long La'ai	116.7595	2.2304	Long Laai
+v	Long Lalang	116.0784	0.3696
+v	Long Lamcin	116.6338	1.9178
+v	Long Lanuk	117.3347	1.9624
+v	Long Lees	116.5609	0.8188
+v	Long Lunuk	114.5324	0.8096
+v	Long Lunuk Baru	114.5336	0.8060
+v	Long Melaham	115.2816	0.4484
+v	Long Merah	115.4220	0.3875
+v	Long Nah	116.6459	0.6244
+v	Long Noran	116.8193	0.7595
+v	Long Nyelong	116.4357	1.0802
+v	Long Nyelong	116.5538	0.8257
+v	Long Pahangai I	114.6921	0.8852	Long Pahangai Satu
+v	Long Pahangai II	114.6672	0.8746	Long Pahangai Dua
+v	Long Pakaq	114.4559	0.7674
+v	Long Pakaq Baru	114.4628	0.7681
+v	Long Pejeng	116.5675	0.7915
+v	Long Pelay	116.6978	1.9341
+v	Long Penaneh I	114.2728	0.7772	Long Penaneh Satu
+v	Long Penaneh II	114.2761	0.7754	Long Penaneh Dua
+v	Long Penaneh III	114.2795	0.7742	Long Penaneh Tiga
+v	Long Poq Baru	116.4952	0.6805
+v	Long Sayo	115.8642	-1.5320
+v	Long Segar	116.8218	0.7963
+v	Long Sului	116.5324	1.9813
+v	Long Tesak	116.6272	0.6812
+v	Long Tuyoq	114.7617	0.9223
+v	Long Wehea	116.8529	1.0362
+v	Long Yiin	116.6817	2.5028
+v	Lori	116.4004	-2.0786
+v	Lotaq	115.7529	-0.5276
+v	Luan	115.9928	-1.9542
+v	Lumpat Dahuq	115.6372	-0.4409
+v	Lung Anai	116.8910	-0.6115
+v	Lung Melah	116.8092	0.8475
+v	Lusan	115.7336	-1.5367
+v	Lutan	115.4983	0.2080
+v	Makarti	117.3360	-0.1120
+v	Makmur Jaya	116.2712	-1.4676
+v	Makmur Jaya	116.9338	1.1164
+v	Makroman	117.2268	-0.5393
+v	Maloy	117.9837	0.9183
+v	Maluang	117.5194	2.1798
+v	Maluhu	116.9583	-0.4095
+v	Mancong	116.0791	-0.5350
+v	Mandu Dalam	118.0000	1.0992
+v	Mandu Pantai Sejahtera	117.9903	1.0625
+v	Manggar	116.9502	-1.2269
+v	Manggar Baru	116.9701	-1.2091
+v	Mangkupalas	117.1475	-0.5261
+v	Mangkurawang	116.9872	-0.3893
+v	Mantar	115.6130	-0.5032
+v	Manubar	118.4973	0.8294
+v	Manubar Dalam	118.4938	0.8769
+v	Manunggal Daya	116.9573	-0.1629
+v	Manunggal Jaya	117.1030	-0.3808
+v	Manunggal Jaya	117.2620	0.6517
+v	Manunggal Jaya	118.0130	1.6845
+v	Mapulu	117.3034	1.5638
+v	Marah Haloq	116.8062	0.8426
+v	Marga Jaya	116.0004	-2.3401	Margajaya
+v	Marga Mulya	116.9239	1.0890	Marga Mulia
+v	Marga Sari	116.8214	-1.2375	Margasari
+v	Margahayu	116.8425	-0.5018
+v	Margo Mulyo	116.8254	-1.2232
+v	Margo Mulyo	117.2951	0.6183
+v	Margomulyo	117.0073	-1.0516
+v	Maridan	116.6888	-1.0956
+v	Martadinata	117.4425	0.1823
+v	Maruat	116.5021	-1.5791
+v	Marukangan	118.3246	0.8641
+v	Masalap Raya	117.3032	0.5889
+v	Mata Air	117.7943	1.0797
+v	Matalibaq	115.5225	0.2431	Mata Libaq
+v	Mawai Indah	116.8637	0.5715
+v	Mayang Sari	116.0209	-2.3330
+v	Mekar Baru	116.3942	0.7725
+v	Mekar Jaya	116.9753	-0.1454
+v	Mekar Sari	116.8344	-1.2589
+v	Melak Ilir	115.8332	-0.2376
+v	Melak Ulu	115.8086	-0.2334
+v	Melan	116.6440	0.6686
+v	Melapeh Baru	115.1293	0.0078
+v	Melati Jaya	117.6582	2.2395
+v	Melayu	116.9863	-0.4204
+v	Melintang	116.4051	-0.2851
+v	Memahak Besar	115.4059	0.4502	Mamahak Ilir
+v	Memahak Teboq	115.5184	0.1585
+v	Memahak Ulu	115.4039	0.4538	Mamahak Ulu
+v	Menamang Kanan	116.9560	0.2276
+v	Menamang Kiri	116.8925	0.2217
+v	Mencimai	115.6720	-0.2823
+v	Mendik	116.3108	-1.4493
+v	Mendik Bhakti	116.2435	-1.4495
+v	Mendik Karya	116.2667	-1.4298
+v	Mendik Makmur	116.2800	-1.4557
+v	Mendika	115.7114	-0.4562
+v	Mendung	115.8715	-0.4310
+v	Mengkudu	116.1631	-2.2804
+v	Mentawir	116.7684	-1.0217
+v	Merabu	117.2734	1.5056
+v	Merancang Ilir	117.6806	2.2001
+v	Merancang Ulu	117.6624	2.2085
+v	Merapun	117.1986	1.4853
+v	Merasa	117.2419	1.8074
+v	Merayaq	115.8122	-0.1371
+v	Mesjid	117.1505	-0.5190
+v	Miau Baru	116.9472	1.1900
+v	Minta	116.2593	-0.3691
+v	Modang	116.1305	-1.7258
+v	Mu'ut	115.5855	-0.2742	Muut
+v	Muai	116.2320	0.2746
+v	Muara Adang	116.3099	-1.6707
+v	Muara Adang II	116.3647	-1.6337
+v	Muara Aloh	116.3510	-0.4327
+v	Muara Andeh	115.9025	-2.2639
+v	Muara Asa	115.7052	-0.1318
+v	Muara Badak Ilir	117.4402	-0.3426
+v	Muara Badak Ulu	117.4333	-0.3553
+v	Muara Badak Ulu	117.5021	-0.3631
+v	Muara Badak Ulu	117.5232	-0.3672
+v	Muara Baroh	116.0677	-0.3213
+v	Muara Begai	115.7096	-0.5838
+v	Muara Belinau	115.9841	0.5858
+v	Muara Beloan	115.9388	-0.3298
+v	Muara Benangaq	115.7665	-0.1353
+v	Muara Bengalon	117.7031	0.6289
+v	Muara Bengkal Ilir	116.7112	0.4315
+v	Muara Bengkal Ulu	116.7184	0.4391
+v	Muara Bomboy	115.6781	-0.4658
+v	Muara Bunyut	115.8618	-0.2940
+v	Muara Dun	116.6512	0.6380
+v	Muara Enggelam	116.3306	-0.2460
+v	Muara Gusik	116.3166	-0.6951
+v	Muara Jawa Ilir	117.2112	-0.8637
+v	Muara Jawa Pesisir	117.2321	-0.8355
+v	Muara Jawa Tengah	117.2192	-0.8485
+v	Muara Jawa Ulu	117.2337	-0.8248
+v	Muara Jawaq	115.9209	-0.2613
+v	Muara Kalaq	115.7728	-0.1039
+v	Muara Kaman Ilir	116.7209	-0.1605
+v	Muara Kaman Ulu	116.7213	-0.1504
+v	Muara Kebaq	115.9763	0.5850
+v	Muara Kedang	116.2966	-0.5708
+v	Muara Kelawit	115.8953	-0.5710
+v	Muara Kembang	117.2846	-0.7605
+v	Muara Komam	115.8174	-1.6827
+v	Muara Kuaro	115.8053	-1.6303
+v	Muara Lambakan	116.1194	-1.2884
+v	Muara Langon	115.7071	-1.6882
+v	Muara Lawa	115.7567	-0.4683
+v	Muara Leka	116.4293	-0.5088
+v	Muara Lesan	117.1708	1.6864
+v	Muara Muntai Ilir	116.3959	-0.3612
+v	Muara Muntai Ulu	116.3889	-0.3565
+v	Muara Nayan	116.0859	-0.5646
+v	Muara Niliq	115.5709	-0.5415	Muara Nilik
+v	Muara Nyahing	115.6170	-0.4729
+v	Muara Ohong	116.1254	-0.4371
+v	Muara Pantuan	117.5168	-0.5765
+v	Muara Pantuan	117.5680	-0.5813
+v	Muara Pantun	116.8624	0.8944
+v	Muara Pasir	116.3991	-1.8747
+v	Muara Payang	115.8342	-1.5277
+v	Muara Pedohon	116.0306	0.5782
+v	Muara Pias	116.2649	-1.3925
+v	Muara Ponaq	115.9598	-0.6761
+v	Muara Rapak	116.8377	-1.2270
+v	Muara Ratah	115.4035	0.3055
+v	Muara Ritan	116.0465	0.3954
+v	Muara Salung	115.9785	0.5841
+v	Muara Sembilang	117.2057	-0.8807
+v	Muara Siram	116.1799	-0.7478
+v	Muara Siran	116.6385	-0.1282
+v	Muara Tae	116.0136	-0.5945
+v	Muara Telake	116.5134	-1.6178
+v	Muara Tiq	115.9813	0.5842
+v	Muara Tokong	115.6299	-0.4037
+v	Muara Toyu	116.2763	-1.3366
+v	Muara Tuboq	115.9741	0.5864
+v	Muara Wahau	116.8473	1.0442
+v	Muara Wis	116.4868	-0.3149
+v	Mugi Rahayu	117.0946	0.7114
+v	Mugirejo	117.2059	-0.4784
+v	Muhur	115.9090	-0.5372
+v	Muhuran	116.5456	-0.2053
+v	Mukti Jaya	117.2960	0.5982
+v	Mukti Lestari	117.7490	1.3668
+v	Mukti Utama	116.7082	0.5899
+v	Mulawarman	117.1436	-0.1919
+v	Mulupan	116.7820	0.2303
+v	Mulyoharjo	116.3207	-2.3515
+v	Munggu	116.2715	-1.4121
+v	Muser	115.9351	-2.0177
+v	Muyub Aket	115.7166	-0.0230
+v	Muyub Ulu	115.7068	-0.0199
+v	Naha Aru	114.6603	0.8690
+v	Naha Buan	114.1658	0.8000
+v	Naha Silat	114.0648	0.8428
+v	Naha Tifab	114.0781	0.9160
+v	Nehes Liah Bing	116.8570	1.0526	Nehas Liah Bing
+v	Nenang	116.7508	-1.2771
+v	Ngayau	116.7065	0.4061
+v	Ngenyan Asa	115.7322	-0.2157
+v	Nipah-Nipah	116.7412	-1.2953	Nipah Nipah
+v	Nyaribungan	115.0865	0.1440
+v	Olong Pinang	116.1240	-1.9359
+v	Olung	116.1970	-1.5684
+v	Ombau Asa	115.7174	-0.1915
+v	Ongko Asa	115.6943	-0.1702
+v	Padang Jaya	116.0578	-1.7942
+v	Padang Pengrapat	116.2422	-1.8448
+v	Pait	116.1675	-1.6051
+v	Panaan	117.3015	1.5736
+v	Panca Jaya	116.9082	-0.1723
+v	Pandan Sari	117.2339	2.0815
+v	Panji	116.9862	-0.4072
+v	Pantai Harapan	118.6550	1.2854
+v	Pantai Lango	116.7491	-1.1606
+v	Parianum	116.7161	0.4515
+v	Pasar Pagi	117.1476	-0.5011
+v	Pasir Belengkong	116.2109	-1.9524	Paser Belengkong
+v	Pasir Mayang	116.2242	-1.7685
+v	Payang	115.7498	-0.5006
+v	Payung-Payung	118.5989	2.1946	Maratua Payung-payung	Payung Payung
+v	Pegat	117.7406	2.1704
+v	Pegat	117.7618	2.1307
+v	Pegat	117.8640	2.1416
+v	Pegat	117.8829	2.1742
+v	Pegat	117.8902	1.9423
+v	Pegat Bukur	117.4290	2.0493
+v	Pejala	116.7397	-1.3670
+v	Pela	116.5430	-0.2398
+v	Pelabuhan	117.1526	-0.5036
+v	Pelawan	117.8819	1.1932
+v	Pelita	117.1589	-0.4879
+v	Pemaluan	116.6626	-1.0444
+v	Penajam	116.7760	-1.2449	Kel. Penajam
+v	Penarung	115.7254	-0.6428
+v	Penawai	116.2420	-0.6545
+v	Penawang	115.9022	-0.7749
+v	Pendingin	117.2768	-0.6628
+v	Pengadan	117.7567	1.2516
+v	Pengadan Baru	117.8144	1.2010
+v	Pengguren Jaya	116.3392	-2.3335
+v	Pentat	116.0928	-0.5783
+v	Penyinggahan Ilir	116.2237	-0.3853
+v	Penyinggahan Ulu	116.2213	-0.3777
+v	Pepara	116.2281	-1.9294
+v	Pepas Asa	115.6895	-0.1507
+v	Pepas Eheng	115.6033	-0.2795
+v	Perdana	116.2104	0.2609
+v	Pereng Taliq	116.2586	-0.8161	Pereng Talik
+v	Perepat	116.4519	-1.9907
+v	Perian	116.4198	-0.5320
+v	Peridan	118.0077	0.9953
+v	Perigiq	116.0643	-0.4950
+v	Perjiwa	117.0004	-0.4109
+v	Perkuwen	116.1546	-1.3298	Perkuwin
+v	Persiapan Jabdan	116.8587	1.1128
+v	Persiapan Jembayan Ilir	117.0127	-0.5742
+v	Persiapan Pinang Raya	117.5020	0.4953
+v	Persiapan Sekurau Atas	117.6888	0.8207
+v	Persiapan Sembulo Mandiri	117.7853	0.8847
+v	Persiapan Sungai Payang Ilir	116.9117	-0.6251
+v	Perumahan Dinas PKT	117.4580	0.1490
+v	Perupuk	118.1429	0.9001
+v	Pesayan	117.6783	2.0101
+v	Petangis	116.1031	-2.1097
+v	Petiku	116.4589	-1.6157
+v	Petung	116.6674	-1.3542
+v	Pilanjau	117.7521	1.9930
+v	Pinang Jatus	116.1473	-1.3811
+v	Pondong Baru	116.2478	-1.8086
+v	Ponoragan	117.0160	-0.5055
+v	Prangat Baru	117.3127	-0.2027	Perangat Baru
+v	Prangat Selatan	117.3302	-0.1457	Perangat Selatan
+v	Prapatan	116.8170	-1.2687
+v	Prayon	115.8325	-1.6157
+v	Puan Cepak	116.9060	-0.0561
+v	Pulau Atas	117.1939	-0.5500
+v	Pulau Besing	117.6600	2.1957
+v	Pulau Harapan	116.3846	-0.3558
+v	Pulau Lanting	116.1894	-0.4968
+v	Pulau Miang	118.0118	0.7275
+v	Pulau Pinang	116.1809	0.2677
+v	Pulau Rantau	116.2629	-1.8956
+v	Pulung Sari	117.2963	0.6318
+v	Punan Mahkam	116.6993	2.1997
+v	Punan Malinau	117.0331	2.2623
+v	Punan Segah	116.6947	2.3045
+v	Purna Sari Jaya	118.1383	1.5399	Purnasari Jaya
+v	Purwajaya	117.0806	-0.6152
+v	Putang	116.2863	-1.5367
+v	Rambayan	115.9231	-0.2705
+v	Randa Empas	115.7507	-1.0517
+v	Random	116.5244	-2.3551
+v	Rangan	116.0991	-1.7953
+v	Rantau Atas	115.9174	-2.1475
+v	Rantau Bintungan	115.9361	-1.9308
+v	Rantau Buta	115.9615	-1.7413
+v	Rantau Hempang	116.7838	-0.2156
+v	Rantau Layung	115.9997	-1.6211
+v	Rantau Makmur	117.2820	0.5735
+v	Rantau Panjang	116.2520	-1.9098
+v	Rantau Panjang	116.8559	0.9410
+v	Rantau Panjang	117.4528	2.1061
+v	Rantau Sentosa	116.6258	0.7431
+v	Rapak Dalam	117.1325	-0.5357
+v	Rapak Lambur	116.9493	-0.3471
+v	Rawa Makmur	117.1773	-0.5690
+v	Rawa Mulia	116.4731	-1.5691
+v	Rebaq Rinding	116.3823	-0.3468
+v	Rejo Basuki	115.6771	-0.2713
+v	Rempanga	117.0073	-0.4829
+v	Resak	116.1809	-0.7026
+v	Riko	116.6332	-1.1298
+v	Rikong	115.9460	-0.7036
+v	Rinding	117.4502	2.1662
+v	Rintik	116.3852	-1.4995
+v	Ritan Baru	116.0529	0.3931
+v	Riwang	116.3115	-2.2483
+v	Rukun Damai	115.4143	0.3884
+v	Sabintulung	116.7782	-0.0694
+v	Saing Prupuk	116.1208	-2.0522
+v	Saka	118.0007	1.0442
+v	Sakaq Lotoq	115.8967	-0.1817
+v	Sakaq Tada	115.8854	-0.2506
+v	Saliki	117.4197	-0.4018
+v	Sallo Cela	117.3453	-0.2408	Salo Cella
+v	Salo Loang	116.7046	-1.3767	Saloloang
+v	Salok Api Darat	116.9761	-1.1139
+v	Salok Api Laut	117.0102	-1.1290
+v	Salok Palai	117.4290	-0.3782	Salo Palai
+v	Sambakungan	117.5981	2.2114
+v	Sambaliung	117.5063	2.1643
+v	Sambera Baru	117.3804	-0.1936
+v	Sambung	115.7436	-1.0003
+v	Samburakat	117.5494	2.1743
+v	Sambutan	117.1821	-0.5093
+v	Samurangau	115.9335	-1.9068
+v	Sandaran	118.8678	0.8788
+v	Sandeley	116.1457	-1.6768
+v	Sang-Sang	115.9216	-0.4932	Sangsang
+v	Sanga-Sanga Dalam	117.2291	-0.6606	Sangasanga Dalam
+v	Sanga-Sanga Muara	117.2718	-0.5996	Sangasanga Muara
+v	Sangatta Selatan	117.5271	0.4765
+v	Sangatta Utara	117.5434	0.4959
+v	Sanggulan	116.8411	-0.3254
+v	Sangkima	117.5139	0.3785
+v	Sangkuliman	116.5547	-0.2404
+v	Sangkuriman	116.1766	-1.9384
+v	Sanipah	117.1535	-0.9704
+v	Santan Ilir	117.4879	-0.0077
+v	Santan Tengah	117.4689	-0.0204
+v	Santan Ulu	117.3617	0.0073
+v	Sari Jaya	117.2422	-0.6344	Sarijaya
+v	Sari Nadi	116.7319	-0.3952	Sarinadi
+v	Satimpo	117.4714	0.1122
+v	Sawit Jaya	116.1575	-1.5870
+v	Sebakung	116.3386	-1.5579
+v	Sebakung Jaya	116.4618	-1.5401
+v	Sebakung Makmur	116.3877	-1.5623
+v	Sebakung Taka	116.4228	-1.5858
+v	Sebelang	116.0691	-0.3141
+v	Sebelimbingan	116.5068	-0.1734
+v	Sebemban	116.4608	-0.2957
+v	Sebulu Ilir	117.0093	-0.2741
+v	Sebulu Moderen	116.9831	-0.2875	Sebulu Modern
+v	Sebulu Ulu	116.9904	-0.2777
+v	Sebuntal	117.4329	-0.1133
+v	Sedulang	116.6613	-0.3839
+v	Sedulang	116.8120	0.1271
+v	Segendang	116.3895	-2.3179
+v	Segihan	117.0175	-0.2919
+v	Segoy Makmur	116.6873	0.6322
+v	Sekayu Baru	116.1874	-2.3170
+v	Sekerat	117.7723	0.7779
+v	Sekolaq Darat	115.7487	-0.2841
+v	Sekolaq Joleq	115.7206	-0.2612
+v	Sekolaq Muliaq	115.7789	-0.2498
+v	Sekolaq Oday	115.7725	-0.2339
+v	Sekuan Makmur	115.7090	-1.6350
+v	Sekurou Jaya	116.1421	-1.5601
+v	Selangkau	117.8557	0.8141
+v	Selengot	116.5165	-2.1552
+v	Selerong	115.7779	-1.6721
+v	Selerong	116.8027	-0.3254
+v	Selili	117.1601	-0.5177
+v	Semangko	117.4647	-0.0924
+v	Semayang	116.4535	-0.1794
+v	Sembuan	115.4903	-0.3267
+v	Semoi Dua	116.8834	-0.9479
+v	Sempaja Barat	117.1495	-0.4457
+v	Sempaja Selatan	117.1546	-0.4570
+v	Sempaja Timur	117.1609	-0.4356
+v	Sempaja Utara	117.1707	-0.3945
+v	Sempatn	115.6909	-0.4445
+v	Sempayau	117.8819	1.1374
+v	Sempulang	116.1536	-1.8582
+v	Semuntai	116.1538	-1.6468
+v	Semurut	117.8239	1.8529
+v	Senaken	116.2174	-1.8962
+v	Senambah	116.7806	0.3125
+v	Sendawar	115.7835	-0.2112
+v	Sengkotek	117.0881	-0.5533
+v	Senipah	116.5536	-2.4073
+v	Seniung Jaya	116.2241	-2.0228
+v	Senoni	116.8266	-0.3340
+v	Sentalar	115.5392	-0.3892
+v	Senyiur	116.6242	0.3115
+v	Sepakat	117.0153	-0.4953
+v	Sepaku	116.7658	-0.9015
+v	Sepan	116.6206	-1.1647
+v	Separi	117.0661	-0.3068
+v	Sepaso	117.5799	0.7500
+v	Sepaso Barat	117.5508	0.7616
+v	Sepaso Selatan	117.5729	0.7368
+v	Sepaso Timur	117.5895	0.7422
+v	Sepatin	117.4586	-0.6947
+v	Sepatin	117.4969	-0.6655
+v	Sepatin	117.5927	-0.7803
+v	Sepinggan	116.9201	-1.2431
+v	Sepinggan Baru	116.8962	-1.2408
+v	Sepinggan Raya	116.8956	-1.2576
+v	Sesulu	116.5922	-1.4075
+v	Sesumpu	116.7475	-1.3449
+v	Sido Bangen	117.0784	1.6924
+v	Sidodadi	117.1411	-0.4806
+v	Sidodamai	117.1642	-0.5024
+v	Sidomukti	116.9208	-0.1485
+v	Sidomulyo	116.0181	0.5709
+v	Sidomulyo	116.9415	1.0607
+v	Sidomulyo	117.1632	-0.4951
+v	Sidomulyo	117.2728	-0.5410
+v	Sidorejo	116.6838	-1.3650
+v	Siduung Indah	117.1788	1.9916
+v	Sika Makmur	116.6934	0.6637
+v	Simpang Pasir	117.1396	-0.5753
+v	Simpang Raya	115.6864	-0.2409
+v	Simpang Tiga	117.0937	-0.5741
+v	Sindang Sari	117.2328	-0.5582
+v	Singa Gembara	117.5317	0.5426
+v	Singa Geweh	117.5403	0.4795
+v	Siram Jaya	116.2120	-0.7418
+v	Siram Makmur	116.2219	-0.7558
+v	Sirau	115.5130	0.1969
+v	Songka	115.8821	-1.8288
+v	Sotek	116.6143	-1.1945
+v	Sri Pantun	116.9659	1.0580	Sripantun
+v	Sri Raharja	116.4555	-1.5669
+v	Srimulyo	115.7587	-0.2781	Sri Mulyo
+v	Suakong	115.7641	-0.7780
+v	Suaran	117.6499	2.0140
+v	Suatang	116.1503	-2.0149
+v	Suatang Keteban	116.1943	-1.9565
+v	Suka Bumi	116.6875	-0.3665	Sukabumi
+v	Suka Damai	117.2642	-0.2448
+v	Suka Damai	117.3820	0.0905
+v	Suka Maju	117.0822	-0.2372	Sukamaju
+v	Suka Murya	118.1593	1.5659
+v	Suka Rahmat	117.4270	0.1388
+v	Suka Raja	116.7895	-0.9124	Sukaraja
+v	Sukamaju	116.9675	1.0900	Suka Maju
+v	Sukan Tengah	117.6676	2.1719
+v	Sukarame	116.9863	-0.4011
+v	Suko Mulyo	116.8935	-0.9213
+v	Sukomulyo	115.6414	-0.0055
+v	Suliliran	116.2419	-1.9610
+v	Suliliran Baru	116.2554	-1.9871
+v	Sumber Agung	116.7535	0.5578
+v	Sumber Agung	118.3174	1.4643
+v	Sumber Bangun	115.7243	-0.2474
+v	Sumber Mulya	118.0925	1.5639
+v	Sumber Rejo	115.7671	-0.2907
+v	Sumber Rejo	116.8500	-1.2457
+v	Sumber Sari	115.7121	-0.2418
+v	Sumber Sari	116.4273	-1.5593
+v	Sumber Sari	116.6652	-0.3143
+v	Sumber Sari	116.7141	0.5754
+v	Sumber Sari	116.9801	-0.1700
+v	Sumber Sari	116.9871	-0.5010
+v	Sungai Bawang	117.2446	-0.3514
+v	Sungai Bedungun	117.4607	2.1550
+v	Sungai Dama	117.1608	-0.5071
+v	Sungai Kapih	117.1759	-0.5369
+v	Sungai Keledang	117.1251	-0.5180
+v	Sungai Langir	116.4555	-2.0339
+v	Sungai Merdeka	116.9771	-0.9978
+v	Sungai Meriam	117.2625	-0.5732	Sungai Mariam
+v	Sungai Parit	116.7515	-1.3107
+v	Sungai Payang	116.8876	-0.6013
+v	Sungai Pinang Dalam	117.1745	-0.4819
+v	Sungai Pinang Luar	117.1540	-0.4928
+v	Sungai Seluang	117.0430	-1.0114
+v	Sungai Siring	117.2587	-0.3926
+v	Sungai Terik	115.9478	-1.8370
+v	Sungai Tuak	116.2082	-1.9184
+v	Sungainangka	116.8770	-1.2559	Sungai Nangka
+v	Sunge Batu	116.4388	-1.9398
+v	Susuk Dalam	118.2137	0.9150
+v	Susuk Luar	118.2004	0.8755
+v	Susuk Tengah	118.2054	0.8985
+v	Suweto	115.9574	-1.9958
+v	Swan Slutung	115.8770	-1.4030
+v	Swarga Bara	117.5133	0.5403
+v	Tabalar Muara	117.9796	1.7570
+v	Tabalar Ulu	117.8592	1.7667
+v	Tabang Lama	116.0269	0.5875
+v	Tadoan	118.5464	0.9917
+v	Tajer Mulya	116.2460	-1.5509
+v	Tajur	116.2006	-1.6308
+v	Talisayan	118.1782	1.6033
+v	Tama Pole	117.2442	-0.7709	Tamapole
+v	Tanah Abang	116.7350	0.5568
+v	Tanah Datar	117.2827	-0.3383
+v	Tanah Grogot	116.1951	-1.9149
+v	Tanah Mea	115.9303	-0.4782
+v	Tanah Merah	117.2192	-0.4369
+v	Tanah Periuk	116.2087	-1.9358	Desa Tanah Periuk
+v	Tani Aman	117.0987	-0.5844
+v	Tani Baru	117.5703	-0.5123
+v	Tani Bhakti	116.9560	-1.0886
+v	Tani Bhakti	117.1208	-0.6261	Tani Bakti
+v	Tani Harapan	117.1236	-0.7281
+v	Tanjung Aru	116.5849	-2.1734
+v	Tanjung Batu	117.0575	-0.3869
+v	Tanjung Batu	118.0927	2.2777
+v	Tanjung Batuq Harapan	116.3210	-0.3354
+v	Tanjung Harapan	116.8691	-0.3191
+v	Tanjung Harapan	117.0907	-1.0530
+v	Tanjung Haur	116.2265	-0.3928
+v	Tanjung Isuy	116.1422	-0.5134
+v	Tanjung Jan	116.1846	-0.5009
+v	Tanjung Jone	116.1439	-0.4619
+v	Tanjung Labu	117.2320	0.6208
+v	Tanjung Laong	116.0545	-0.3263
+v	Tanjung Laut	117.4912	0.1269
+v	Tanjung Laut Indah	117.4969	0.1169
+v	Tanjung Limau	117.4365	-0.2989
+v	Tanjung Mangkaliat	118.9777	1.0065	Tanjung Mangkalihat
+v	Tanjung Manis	118.0629	0.9102
+v	Tanjung Pagar	115.9826	-0.2916
+v	Tanjung Perangat	117.6120	2.2091
+v	Tanjung Pinang	115.9222	-2.1610
+v	Tanjung Prepat	118.6117	1.3179	Tanjung Perepat
+v	Tanjung Sari	116.2424	-0.7026
+v	Tanjung Soke	116.1477	-0.9898
+v	Tanjung Tengah	116.6800	-1.3867
+v	Tapis	116.1960	-1.8768
+v	Tasuk	117.4201	2.1661
+v	Tator	117.5313	0.5358
+v	Tebangan Lembak	117.4850	0.8078
+v	Tebisaq	115.9470	-0.4530
+v	Tebru Paser Damai	116.1076	-2.1582
+v	Telaga	116.8283	0.6535
+v	Telaga Sari	116.8308	-1.2681
+v	Telemow	116.6850	-1.0801
+v	Teluk Alulu	118.5994	2.2719	Maratua Teluk Alulu
+v	Teluk Baru	116.6648	0.6108
+v	Teluk Bayur	117.4199	2.1403
+v	Teluk Bingkai	116.3688	0.0281
+v	Teluk Dalam	117.0068	-0.4395
+v	Teluk Dalam	117.1926	-0.8041
+v	Teluk Harapan	118.5642	2.2455	Maratua Teluk Harapan
+v	Teluk Lerong Ilir	117.1332	-0.4940
+v	Teluk Lerong Ulu	117.1261	-0.4985
+v	Teluk Lingga	117.5420	0.5152
+v	Teluk Muda	116.4502	-0.1232
+v	Teluk Pandan	117.4598	0.2266
+v	Teluk Pemedas	117.1359	-0.9956
+v	Teluk Semanting	117.9554	2.1884
+v	Teluk Singkama	117.5308	0.3403
+v	Teluk Sulaiman	118.7607	1.1612
+v	Teluk Sumbang	118.8356	1.0499
+v	Teluk Tempudau	116.0655	-0.3243
+v	Teluk Waru	116.2948	-1.6500
+v	Tembudan	118.3517	1.4142
+v	Temindung Permai	117.1631	-0.4720
+v	Tempakan	116.1232	-2.2611
+v	Temula	115.5394	-0.2956
+v	Tende	115.7640	-1.0160
+v	Tendiq	115.8839	-0.7295
+v	Tengin Baru	116.8178	-0.9144
+v	Tenun	117.1477	-0.5147
+v	Tepian Baru	117.2898	0.7082
+v	Tepian Batang	116.1738	-1.8801
+v	Tepian Buah	117.1173	2.1814
+v	Tepian Indah	117.3074	0.6786
+v	Tepian Langsat	117.4489	0.7711
+v	Tepian Makmur	117.2594	0.6819
+v	Tepian Terap	117.9091	1.2156
+v	Tepian Ulaq	116.0895	-0.3410
+v	Tepulang	115.6805	-0.3561
+v	Terajuk	115.5719	-0.2840
+v	Teratak	116.8366	-0.2919
+v	Tering Baru	115.6560	-0.0719
+v	Tering Lama	115.6478	-0.0699
+v	Tering Lama Ulu	115.6426	-0.0701
+v	Teritip	117.0012	-1.1435
+v	Timbau	116.9928	-0.4355
+v	Tiong Bu'u	114.2301	0.7979	Tiong Buu
+v	Tiong Ohang	114.2726	0.7736
+v	Tiwei	116.1394	-1.4855
+v	Tondoh	115.9350	-0.2551
+v	Tri Pariq Makmur	115.4874	0.3321
+v	Tuana Tuha	116.4249	-0.0217
+v	Tubaan	117.8685	1.8112
+v	Tubuhan	116.4132	-0.1350
+v	Tukul	115.6862	-0.0029
+v	Tukung Ritan	116.0570	0.3873
+v	Tukuq	115.7347	-1.0605
+v	Tumbit Dayak	117.3214	1.9921
+v	Tumbit Melayu	117.3116	1.9972
+v	Tunggal Bumi	118.2298	1.4536
+v	Tunjungan	116.7660	-0.0013
+v	Ujoh Bilang	115.2389	0.5253
+v	Ujoh Halang	115.5514	0.0231
+v	Uko	115.8203	-1.6758
+v	Umaq Bekuay	116.0109	0.5689	Umaq Bekuai
+v	Umaq Dian	116.0345	0.5814
+v	Umaq Tukung	116.0302	0.5889
+v	Upt Hti Muara Lesan	117.1744	1.7084
+v	Wahau Baru	116.8877	1.0678
+v	Wana Pariq	115.5299	0.2812
+v	Wanasari	116.8982	1.0940
+v	Waru	116.6212	-1.3878
+v	Wono Sari	116.8169	-0.9651	Wonosari
+v	Wonosari	116.5808	-0.4034
+v	Wonotirto	117.0736	-1.0222
+s	Perum Total	116.8320	-1.2536
+s	RT 09	116.1963	-1.8792
+u	Akademi Bahasa Asing Balikpapan	116.8455	-1.2360
+u	Akademi Komunitas Negeri Bontang	117.4793	0.1705
+u	Akademi Widya Praja	117.1444	-0.4725
+u	Dekanat FISIP	117.1537	-0.4677
+u	Fakultas Hukum Unmul	117.1593	-0.4689
+u	Fakultas Keguruan & Ilmu Pendidikan	117.1474	-0.4884
+u	Fakultas Kesehatan Masyarakat	117.1602	-0.4689
+u	Gedung D2	117.1531	-0.4680
+u	Gedung D6	117.1530	-0.4682
+u	Gedung D8	117.1529	-0.4686
+u	Gedung D9	117.1528	-0.4690
+u	Gedung Direktorat	116.8848	-1.2021
+u	Gedung Elektro	116.8868	-1.2019
+u	Gedung Kuliah Terpadu	116.8871	-1.2017
+u	Gedung TRKJJ	116.8871	-1.2025
+u	Gedung Workshop Sipil	116.8866	-1.2029
+u	IAIN Samarinda	117.1099	-0.5668
+u	IKIP PGRI Kaltim	117.1475	-0.4623
+u	Institut Teknologi Kalimantan	116.8627	-1.1499	Kalimantan Institute of Technology
+u	Kampus Lamda	117.1686	-0.4704
+u	PIN UNMUL	117.1518	-0.4983
+u	Politeknik Negeri Samarinda	117.1236	-0.5338
+u	Politeknik Pertanian Negeri Samarinda	117.1250	-0.5375
+u	STIEM/ STIKES Muhammadiyah	117.1390	-0.4750
+u	STITEK Bontang	117.4601	0.1406
+u	STMIK Borneo International Balikpapan	116.8447	-1.2203
+u	STMIK Widya Cipta Dharma (WICIDA)	117.1496	-0.4636
+u	Sekolah Tinggi Agama Islam Kutai Timur	117.5964	0.5361	STAI Sangatta
+u	Sekolah Tinggi Ilmu Pertanian Kutai Timur	117.5615	0.5329	Stiper Kutim
+u	Sekolah Tinggi Teknologi Industri Bontang	117.4647	0.1382
+u	Sekolah Tinggi Teologi Tenggarong	116.9810	-0.4134
+u	Stt-Migas Balikpapan	116.8931	-1.1941
+u	TMAB	116.8874	-1.2015
+u	Universitas Balikpapan	116.8668	-1.2654
+u	Universitas Gunadarma IKN	116.6853	-0.9864
+u	Universitas Gunadarma PSDKU Penajam	116.6685	-1.3165
+u	Universitas Kutai Kartanegara	116.9814	-0.4234
+u	Universitas Mulawarman	117.1549	-0.4693
+u	Universitas Mulawarman FKIP	117.1217	-0.4926
+u	Universitas Nahdlatul Ulama Kaltim	117.1314	-0.5412
+u	Universitas Terbuka (Kaltim)	117.1148	-0.5541
+u	Universitas Tri Dharma	116.8440	-1.2189
+u	Universitas Trunajaya	117.4884	0.1313
+u	Universitas Tujuh Belas Agustus Samarinda	117.1342	-0.4799
+u	Universitas Widya Gama Mahakam	117.1492	-0.4613	Widya Gama Mahakam University
+g	Balikpapan Ocean Square	116.8417	-1.2779
+g	Big Mall	117.1158	-0.5261
+g	Citimall Bontang	117.4846	0.1203
+g	City Centrum Mall	117.1519	-0.5034
+g	Giant Ekstra	116.8719	-1.2470
+g	Kandilo Plaza	116.1981	-1.9128
+g	Living Plaza	116.8733	-1.2417
+g	Mall Lembuswana	117.1472	-0.4752
+g	Mesra Indah Mall	117.1465	-0.5011
+g	Pasar Pagi Samarinda	117.1465	-0.5025
+g	Pentacity	116.8570	-1.2744
+g	Plaza Mulia	117.1460	-0.4908
+g	Rapak Plaza	116.8357	-1.2412
+g	Samarinda Central Plaza (SCP)	117.1549	-0.5036
+g	Samarinda Square	117.1468	-0.4696
+g	Sangatta Town Center	117.5326	0.5004
+g	The Plaza Balikpapan	116.8391	-1.2782
+g	Transmart	116.8765	-1.2388
+g	e-Walk	116.8591	-1.2733
+h	Badak Lima	117.4172	-0.3436
+h	Baruk	116.7980	-0.6002
+h	Bato Laga	117.5535	2.5294
+h	Belwen	116.6556	0.6144
+h	Bengkiraq	115.6675	-0.4688
+h	Bensamar	116.9108	-0.4225
+h	Berambai	117.1623	-0.2880
+h	Betumbuk	117.8192	2.1088
+h	Bohoq	115.7762	-0.1848
+h	Bu'un	115.9316	-1.8559
+h	Datar Rawa	117.0480	-0.4897
+h	Donomulyo	116.9013	-0.6020
+h	Durung	116.9736	-0.6153
+h	Gerodek	117.0494	-0.6050
+h	Glara	116.4747	-1.4890
+h	Gunung Habang	117.0246	-0.5846
+h	Gunung Haji	117.4206	-0.3589
+h	HTI PESAB	117.0741	1.2162
+h	Hambur Batu	117.2162	0.8638
+h	Jambe	116.8452	-0.3133
+h	Jangau	115.1240	0.5747
+h	Jonggon C	116.7823	-0.5919
+h	Jonggon D	116.7465	-0.6191
+h	Jonggon Kampung	116.7582	-0.6219
+h	Kampung Baru	116.6043	-0.2277
+h	Kampung Ekowisata Malahing	117.5302	0.1148	Malahing Eco-tourism Village	Kampung Ekowisata Melahing
+h	Kampung Kajang	117.5471	0.4773
+h	Kedang Kepala	116.6802	-0.1407
+h	Kenyamukan	117.6051	0.4884
+h	Ketapang	116.6844	-0.4176
+h	Ketibeh	116.2239	-0.1138
+h	Kuntab	116.9072	-0.6227
+h	Kutai Baru	117.0478	-0.5868
+h	Kuyung	116.4417	-0.3552
+h	Liang Berakit	116.8573	-0.2748
+h	Loa Gagak	117.0490	-0.5373
+h	Loa Kumbar	117.0723	-0.5871
+h	Lombok	116.1539	-1.6293
+h	Long Mahli	116.1784	0.2966
+h	Long Nyaan	114.9832	0.9030
+h	Malong	116.1573	0.0513
+h	Margasari	117.0144	-0.5771
+h	Margomulyo (Loleng Trans 1)	116.6876	-0.2764
+h	Mariango	116.5740	-1.2511
+h	Mariga	115.9188	-1.8258
+h	Meraang	117.4971	2.1165
+h	Merandai	117.0462	-0.5778
+h	Merandai Ilir	117.0577	-0.5799
+h	Murunan	116.6271	-0.2203
+h	Ngadang	116.8998	-0.3278
+h	Nyapa Indah	117.2979	1.8820
+h	Pegat	117.8870	2.0414
+h	Pekasau	116.1303	-1.7639
+h	Pendamaran	116.4156	-0.0961
+h	Perigi	116.1516	-1.6318
+h	Pondok Labu	116.8735	-0.4067
+h	Pongkor	117.0256	-0.5437
+h	Puan Dana	116.4516	-0.4032
+h	Pusung	115.7576	-0.5084
+h	Putak	117.0595	-0.6248
+h	Rajak	116.6194	-0.3147
+h	Rangan Timur	116.1216	-1.7946
+h	Royoq	115.7917	-0.2235
+h	Sekulit	116.3011	-1.3919
+h	Sekurau Bawah	117.7192	0.7505
+h	Sembuting	115.9023	-1.8188
+h	Sidomulyo (Loleng Trans 1)	116.6777	-0.2624
+h	Siduung	117.2533	2.0953
+h	Silva Duta	117.5260	0.4814
+h	Sinar Harapan	116.8773	-0.3367
+h	Sirbaya	116.9718	-0.3085
+h	Sumber Agung	116.7391	-0.2075
+h	Sumber Mulyo	116.7333	-0.1861
+h	Sungai Baru	116.4169	-1.4936
+h	Sungai Beruang	116.4850	-1.4838
+h	Sungai Pimping	117.0424	-0.5742
+h	Takat	118.4310	0.9301
+h	Tambong	116.4443	-1.5197
+h	Tanjung Durung	116.6270	-0.2447
+h	Tanjung Laong	117.0267	-0.5773
+h	Tebalai	116.7303	-0.1685
+h	Teluk Siwo	115.7559	-0.4781
+h	Tokare	115.9144	-1.8189
+h	UPT III Sukan Mekar Jaya	117.6909	2.1531
+h	UPT Trans Sisipan	116.3774	-1.5089
+h	Ukung	116.9828	-0.5731
+h	Ulaq Nanga	117.0378	-0.6087
