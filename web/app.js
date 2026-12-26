@@ -1,4 +1,3 @@
-import * as maplibre from "./vendor/maplibre-gl.mjs";
 import { repaint } from "./look.js";
 import { example, region, regions } from "./regions.js";
 import { NoRoute, RoadFile } from "./roadfile.js";
@@ -18,7 +17,6 @@ const pressing = { click: press, Click: press[0].toUpperCase() + press.slice(1) 
 /** Start and end as [longitude, latitude], once chosen. */
 const places = [null, null];
 const squares = new Squares($("squares"));
-const pins = [pin("start", 0), pin("end", 1)];
 let roads;
 let route;
 let current;
@@ -32,12 +30,21 @@ const plainMap = () => ({
   layers: [{ id: "ground", type: "background", paint: { "background-color": dark.matches ? "#1a2229" : "#e9edf0" } }],
 });
 
-/** Undefined in browsers without WebGL2. Routes work there too, only without a map. */
-const map = createMap();
+/** The map library, and the map. Undefined until they are loaded, and in browsers without WebGL2. */
+let maplibre;
+let map;
+let pins = [];
 
-function createMap() {
+/** Adds the map. It is by far the biggest part of the page, so everything else works before it. */
+async function addMap() {
   try {
-    return new maplibre.Map({
+    maplibre = await import("./vendor/maplibre-gl.mjs");
+  } catch (error) {
+    console.warn(error);
+    return explainNoMap(strings.mapNotLoaded);
+  }
+  try {
+    map = new maplibre.Map({
       container: "map",
       bounds: region.view,
       fitBoundsOptions: { padding: room() },
@@ -47,17 +54,8 @@ function createMap() {
     });
   } catch (error) {
     console.warn(error);
-    $("map").replaceChildren(Object.assign(document.createElement("p"), { textContent: strings.noMap }));
+    return explainNoMap(strings.noMap);
   }
-}
-
-/** Loads the background map in the colours of the moment. */
-function dress() {
-  styled = false;
-  map.setStyle(MAP_STYLE, { diff: false, transformStyle: (before, style) => repaint(style, dark.matches, language) });
-}
-
-if (map) {
   dress();
   map.touchZoomRotate.disableRotation();
   map.addControl(new maplibre.NavigationControl({ showCompass: false }), "top-right");
@@ -70,7 +68,52 @@ if (map) {
     // Routing does not need the background map, so carry on without it.
     if (!styled && String(error?.url).includes("/styles/")) map.setStyle(plainMap());
   });
+  addAim();
+  pins = [pin("start", 0), pin("end", 1)];
+  movePins();
+  if (route) frame(route);
 }
+
+function explainNoMap(text) {
+  $("map").replaceChildren(Object.assign(document.createElement("p"), { textContent: text }));
+}
+
+/** Lets people choose places with the keyboard: the arrows move the map under a cross, Enter takes the place there. */
+function addAim() {
+  const canvas = map.getCanvas();
+  const aim = Object.assign(document.createElement("div"), { className: "aim" });
+  aim.append(Object.assign(document.createElement("span"), { textContent: strings.aim }));
+  canvas.setAttribute("aria-label", strings.mapLabel);
+  canvas.after(aim);
+  // The middle of the part that the panel leaves free.
+  const middle = () => {
+    const { top, right, bottom, left } = room();
+    return [(left + canvas.clientWidth - right) / 2, (top + canvas.clientHeight - bottom) / 2];
+  };
+  const place = () => {
+    const [x, y] = middle();
+    aim.style.left = `${x}px`;
+    aim.style.top = `${y}px`;
+  };
+  place();
+  map.on("resize", place);
+  canvas.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" || event.repeat) return;
+    const { lng, lat } = map.unproject(middle());
+    choose([lng, lat]);
+  });
+}
+
+function movePins() {
+  pins.forEach((marker, i) => (places[i] ? marker.setLngLat(places[i]).addTo(map) : marker.remove()));
+}
+
+/** Loads the background map in the colours of the moment. */
+function dress() {
+  styled = false;
+  map.setStyle(MAP_STYLE, { diff: false, transformStyle: (before, style) => repaint(style, dark.matches, language) });
+}
+
 dark.addEventListener("change", () => {
   if (map) dress();
   squares.draw();
@@ -158,7 +201,7 @@ function tellFile(text, bytes) {
 async function update({ keepView = false } = {}) {
   current?.abort();
   const mine = (current = new AbortController());
-  if (map) places.forEach((place, i) => (place ? pins[i].setLngLat(place).addTo(map) : pins[i].remove()));
+  movePins();
   const [from, to] = places;
   const short = (place) => place.map((x) => x.toFixed(5)).join(",");
   history.replaceState(null, "", from && to ? `#${short(from)};${short(to)}` : location.pathname + location.search);
@@ -238,9 +281,10 @@ function drawRoute() {
 }
 
 function frame({ coordinates }) {
+  if (!map) return;
   const bounds = new maplibre.LngLatBounds();
   for (const point of coordinates) bounds.extend(point);
-  map?.fitBounds(bounds, { padding: room(), maxZoom: 15, duration: calm.matches ? 0 : 600 });
+  map.fitBounds(bounds, { padding: room(), maxZoom: 15, duration: calm.matches ? 0 : 600 });
 }
 
 const number = (value, digits) => value.toLocaleString(language, { minimumFractionDigits: digits, maximumFractionDigits: digits });
@@ -453,6 +497,7 @@ function open() {
 
 write();
 say(strings.opening);
+addMap();
 open().then(
   () => {
     squares.settle();

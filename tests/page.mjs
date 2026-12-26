@@ -1,6 +1,8 @@
 // Tests the demo page in a real browser, with a temporary profile.
 //
-//   node tests/page.mjs <address of the page> <folder for screenshots>
+//   node tests/page.mjs <address of the page> <folder for screenshots> [views | links | trouble]
+//
+// Without the last word it runs all three parts. They can also run at the same time.
 //
 // Needs Google Chrome or Chromium (set CHROME to its path) and nothing else.
 
@@ -9,7 +11,7 @@ import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-const [address, shots] = process.argv.slice(2);
+const [address, shots, only] = process.argv.slice(2);
 mkdirSync(shots, { recursive: true });
 const profile = mkdtempSync(join(tmpdir(), "roadfile-chrome-"));
 const chrome = spawn(process.env.CHROME ?? "google-chrome", [
@@ -115,7 +117,8 @@ const done = `document.querySelectorAll("#legs li").length > 1 && !/^(Working|Me
 const text = (id) => `document.getElementById("${id}").textContent`;
 const wide = `document.documentElement.scrollWidth > innerWidth`;
 
-try {
+/** The page as people see it, on several screens. */
+async function views() {
   for (const [name, size, dark, query] of [
     ["desktop", DESKTOP, false, "?lang=en"],
     ["phone", PHONE, false, "?lang=en"],
@@ -127,6 +130,7 @@ try {
     const tab = await openTab(size, { dark });
     await tab.send("Page.navigate", { url: address + query });
     check("opens the road file", (await tab.until(ready)) < Infinity);
+    check("the map appears", (await tab.until(`!!document.querySelector("#map canvas")`)) < Infinity);
     await wait(2500);
     await tab.shot(`${name}-1-start`);
     check("nothing is wider than the screen", !(await tab.run(wide)));
@@ -154,8 +158,11 @@ try {
     check("no errors in the console", tab.problems.length === 0, tab.problems.slice(0, 3).join(" | "));
     await tab.close();
   }
+}
 
-  console.log("\nother cases");
+/** Addresses that lead to a route, or to an explanation. */
+async function links() {
+  console.log("\nlinks");
   let tab = await openTab(DESKTOP, { block: ["*openfreemap*"] });
   await tab.send("Page.navigate", { url: `${address}?lang=en` });
   await tab.until(ready);
@@ -196,8 +203,12 @@ try {
   await tab.shot("switched-to-dark");
   check("the route stays when the page turns dark", (await tab.run(`document.querySelectorAll("#legs li").length`)) > 1 && tab.problems.length === 0, tab.problems.join(" | "));
   await tab.close();
+}
 
-  tab = await openTab(DESKTOP, { block: ["*.road"] });
+/** Slow, missing and damaged things, and the keyboard. */
+async function trouble() {
+  console.log("\ntrouble");
+  let tab = await openTab(DESKTOP, { block: ["*.road"] });
   await tab.send("Page.navigate", { url: `${address}?lang=en` });
   await tab.until(ready);
   check("a road file that cannot be read is explained", (await tab.run(text("status"))).includes("could not be opened"), await tab.run(text("status")));
@@ -205,6 +216,44 @@ try {
   await tab.run(`document.querySelector(".examples button").click()`);
   check("the next route tries to open it again", (await tab.until(done)) < Infinity);
   await tab.close();
+
+  tab = await openTab(DESKTOP);
+  let release;
+  tab.onPaused = ({ requestId }) => (release = () => tab.send("Fetch.continueRequest", { requestId }));
+  await tab.send("Fetch.enable", { patterns: [{ urlPattern: "*maplibre-gl.mjs" }] });
+  await tab.send("Page.navigate", { url: `${address}?lang=en#-8.61000,41.15000;-7.93000,37.02000` });
+  check("a route appears before the map library has arrived", (await tab.until(done)) < Infinity && !(await tab.run(`!!document.querySelector("#map canvas")`)));
+  await release();
+  await tab.until(`document.querySelectorAll(".pin").length === 2`);
+  await wait(3000);
+  check("the map then shows that route", (await tab.blue()) > 1500, `${await tab.blue()} pixels in its colour`);
+  await tab.close();
+
+  tab = await openTab(DESKTOP, { block: ["*maplibre-gl.mjs"] });
+  await tab.send("Page.navigate", { url: `${address}?lang=en` });
+  await tab.until(ready);
+  await tab.run(`document.querySelector(".examples button").click()`);
+  check("routes work when the map library cannot be loaded", (await tab.until(done)) < Infinity && (await tab.until(`${text("map")}.includes("could not be loaded")`)) < Infinity);
+  await tab.close();
+
+  for (const [name, size] of [["keyboard", DESKTOP], ["keyboard-narrow", { ...PHONE, mobile: false }]]) {
+    tab = await openTab(size);
+    await tab.send("Page.navigate", { url: `${address}?lang=en` });
+    await tab.until(`${ready} && !!document.querySelector("#map canvas")`);
+    await wait(2500);
+    const key = async (key, code) => {
+      for (const type of ["keyDown", "keyUp"]) await tab.send("Input.dispatchKeyEvent", { type, key, code: key, windowsVirtualKeyCode: code });
+      await wait(400);
+    };
+    for (let i = 0; i < 20 && !(await tab.run(`document.activeElement.matches("#map canvas")`)); i++) await key("Tab", 9);
+    check(`${name}: the cross appears`, await tab.run(`getComputedStyle(document.querySelector(".aim")).display === "block"`));
+    await key("Enter", 13);
+    await key("ArrowUp", 38);
+    await tab.shot(name);
+    await key("Enter", 13);
+    check(`${name}: two places give a route`, (await tab.until(done)) < Infinity, await tab.run(`${text("time")} + ", " + location.hash`));
+    await tab.close();
+  }
 
   tab = await openTab(DESKTOP);
   let held = 0;
@@ -227,9 +276,15 @@ try {
   await tab.send("Page.navigate", { url: `${address}?lang=en` });
   await tab.until(ready);
   await tab.run(`document.querySelector(".examples button").click()`);
-  check("routes work in a browser without WebGL", (await tab.until(done)) < Infinity, await tab.run(text("map")));
+  check("routes work in a browser without WebGL", (await tab.until(done)) < Infinity && (await tab.until(`${text("map")}.includes("WebGL2")`)) < Infinity, await tab.run(text("map")));
   await tab.shot("no-webgl");
   await tab.close();
+}
+
+const all = { views, links, trouble };
+try {
+  if (only && !all[only]) throw new Error(`There is no part called ${only}.`);
+  for (const part of only ? [all[only]] : Object.values(all)) await part();
 } finally {
   chrome.kill();
   await wait(500);

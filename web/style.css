@@ -86,6 +86,41 @@ a {
   cursor: crosshair;
 }
 
+/* The cross for choosing places with the keyboard */
+.aim {
+  position: absolute;
+  z-index: 1;
+  display: none;
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  background:
+    linear-gradient(var(--end) 0 0) center / 3px 100% no-repeat,
+    linear-gradient(var(--end) 0 0) center / 100% 3px no-repeat;
+  filter: drop-shadow(0 0 1.5px var(--ground)) drop-shadow(0 0 1.5px var(--ground));
+  pointer-events: none;
+}
+
+#map canvas:focus-visible {
+  outline-offset: -3px;
+}
+
+#map canvas:focus-visible + .aim {
+  display: block;
+}
+
+.aim span {
+  position: absolute;
+  top: 44px;
+  left: 50%;
+  padding: 3px 8px;
+  font-size: 0.8125rem;
+  white-space: nowrap;
+  background: var(--ground);
+  border-radius: 6px;
+  transform: translateX(-50%);
+}
+
 /* Shown in place of the map in browsers that cannot draw it. */
 #map > p {
   max-width: 34ch;
